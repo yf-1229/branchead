@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- branchead mark: ink square, paper route, one ember destination dot. The
+       ember is the family's single decorative accent; difficulty colors stay
+       on the map and never appear in the logo. -->
+  <rect width="512" height="512" rx="112" fill="#0a0a0a"/>
+  <path d="M168 168v92a64 64 0 0 0 64 64h48a64 64 0 0 1 64 64"
+        fill="none" stroke="#fafafa" stroke-width="54" stroke-linecap="round"/>
+  <circle cx="168" cy="168" r="46" fill="#fafafa"/>
+  <circle cx="344" cy="388" r="48" fill="#e7000b"/>
+</svg>
