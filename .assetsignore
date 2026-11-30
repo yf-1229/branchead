@@ -12,3 +12,4 @@ wrangler.jsonc
 # Wranglerのキャッシュ・一時ファイル
 .wrangler
 node_modules
+screenshots
