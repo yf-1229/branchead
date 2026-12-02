@@ -3,6 +3,7 @@ CNAME
 # 内部メモ・ドキュメント
 HANDOFF.md
 README.md
+series
 # デプロイ設定
 wrangler.jsonc
 .assetsignore

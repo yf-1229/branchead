@@ -11,6 +11,7 @@
 | `404.html` | 404 ページ |
 | `assets/css/simple.css` | モノクロ罫線のスタイル（角丸・影・色なし） |
 | `assets/js/main.js` | スクロールで罫線が開くアニメーションと、連絡先のコピー |
+| `series/NAMING.md` | スタジオ名・プロダクト表示名・技術識別子の対応表 |
 
 ## 内容
 
@@ -20,7 +21,7 @@
   - Cycload — cycload.branchead.com（自転車通行困難マップ）
   - mask — mask.branchead.com（LLM 向け PII 匿名化ゲートウェイ）
   - jouhou — jouhou.branchead.com（情報Ⅰ インタラクティブ学習サイト）
-  - branchead-home — branchead.com（このサイト）
+  - branchead — branchead.com（このサイト）
 - 連絡先は X アカウント `@branc_head`（メールアドレスは非公開）
 - 文言は事実のみ。装飾・メニュー・テーマ切替はなし
 - アニメーションは `prefers-reduced-motion` を尊重
