@@ -4,8 +4,8 @@
   "description": "大阪のひとり会社のエンジニアリングスタジオ。",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f4ee",
-  "theme_color": "#f5f4ee",
+  "background_color": "#f5f5f5",
+  "theme_color": "#f5f5f5",
   "lang": "ja",
   "icons": [
     {
