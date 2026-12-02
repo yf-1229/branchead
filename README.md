@@ -13,6 +13,19 @@
 | `assets/js/main.js` | スクロールで罫線が開くアニメーションと、連絡先のコピー |
 | `series/NAMING.md` | スタジオ名・プロダクト表示名・技術識別子の対応表 |
 | `series/AUTH.md` | 系列各サイトの認証方針と、系列 SSO を作らない理由 |
+| `series/DESIGN.md` | 系列のデザイントークンの説明（色・書体・角丸・余白・データ色） |
+| `series/tokens.css` | 系列のデザイントークンの正本。値はここだけ |
+
+## 系列デザイントークン
+
+色・書体・角丸・余白の値は [`series/tokens.css`](./series/tokens.css) が正本で、
+[`series/DESIGN.md`](./series/DESIGN.md) がその説明です。
+
+- 各リポジトリ（Cycload / Oyster / mask / branchead.com）は、必要なトークンを**コピー**して持ちます。
+- 実行時に cross-origin で参照しません（他サイトからこの CSS を `<link>` しない）。
+- 共有 npm パッケージは作りません。
+- コピーしたファイルの冒頭に、参照先 `branchead/series/tokens.css` と「コピーである」ことを書きます。
+- 値の変更は branchead の PR → 各リポジトリの PR の順です。
 
 ## 内容
 
