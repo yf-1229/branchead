@@ -16,7 +16,7 @@
 
 - スタジオ概要: Engineering Studio / Osaka / Est. 2026 / Engineer 1
 - 稼働中のプロジェクト5件のみ掲載
-  - oclabo — oclabo.branchead.com（チーム運営）
+  - Oyster — oclabo.branchead.com（チーム運営）
   - Cycload — cycload.branchead.com（自転車通行困難マップ）
   - mask — mask.branchead.com（LLM 向け PII 匿名化ゲートウェイ）
   - jouhou — jouhou.branchead.com（情報Ⅰ インタラクティブ学習サイト）
