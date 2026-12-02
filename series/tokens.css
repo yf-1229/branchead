@@ -1,0 +1,114 @@
+/* =====================================================================
+   branchead 系列 — デザイントークンの正本（値の唯一の source of truth）
+
+   Canonical source: yf-1229/branchead, series/tokens.css
+   説明: series/DESIGN.md
+
+   配布方法:
+   - 共有 npm パッケージは作らない。
+   - 実行時に cross-origin で読み込まない（他リポジトリから <link> しない）。
+   - 各リポジトリは必要なトークンをコピーして持つ。コピーしたファイルの
+     冒頭に、次のコメントを必ず書く:
+       系列トークン: branchead リポジトリ series/tokens.css（コピー）
+   - 値の変更は branchead の PR → 各リポジトリの PR の順で行う。
+     各リポジトリ側で値を先に変えない。
+
+   色の逸脱検出:
+   - 各リポジトリに「系列で許可した色の一覧」をテストで固定し、一覧外の
+     hex が出たら失敗させる（Cycload の src/styles/designTokens.test.js と
+     同じ方式）。許可するデータ色は DESIGN.md「データ色」に列挙する。
+   - ブランド色は以下の 8 色だけ。データ色・第三者ブランドの色をブランド
+     色として使わない。
+
+   Dark: ライトのみのサイトは :root[data-theme="dark"] ブロックをコピー
+   しない。ダークモードを持つサイト（Cycload / Oyster）だけが使う。
+   ===================================================================== */
+
+:root {
+  /* Colors — canvas → soft → paper の 3 段。ヘアラインで境界を作る。 */
+  --bh-canvas: #f5f5f5;
+  --bh-paper: #ffffff;
+  --bh-surface-alt: #fafafa;
+  --bh-ink: #0a0a0a;
+  --bh-ink-soft: #171717;
+  --bh-mid: #737373;
+  --bh-hairline: #e5e5e5;
+  /* 装飾用の赤。ステータス色ではない（エラー・地図の難易度は各アプリが
+     情報を運ぶ色として別に持つ）。 */
+  --bh-ember: #e7000b;
+
+  /* Typography — families */
+  --bh-font-sans: "Geist", "Zen Kaku Gothic New", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP",
+    "Yu Gothic", "Yu Gothic UI", Meiryo, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --bh-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular",
+    "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Typography — weights */
+  --bh-weight-regular: 400;
+  --bh-weight-medium: 500;
+  --bh-weight-semibold: 600;
+
+  /* Typography — scale */
+  --bh-text-caption: 12px;
+  --bh-leading-caption: 1.33;
+  --bh-tracking-caption: 0.06em;
+  --bh-text-body: 14px;
+  --bh-leading-body: 1.43;
+  --bh-text-body-lg: 16px;
+  --bh-leading-body-lg: 1.5;
+  --bh-text-subheading: 18px;
+  --bh-leading-subheading: 1.56;
+  --bh-text-heading-sm: 24px;
+  --bh-leading-heading-sm: 1.33;
+  --bh-tracking-heading-sm: -0.025em;
+  --bh-text-heading: 30px;
+  --bh-leading-heading: 1.2;
+  --bh-tracking-heading: -0.025em;
+  --bh-text-heading-lg: 36px;
+  --bh-leading-heading-lg: 1.11;
+  --bh-tracking-heading-lg: -0.025em;
+  --bh-text-display: 48px;
+  --bh-leading-display: 1.1;
+  --bh-tracking-display: -0.05em;
+
+  /* Spacing — 4px base */
+  --bh-spacing: 4px;
+  --bh-spacing-4: 4px;
+  --bh-spacing-8: 8px;
+  --bh-spacing-12: 12px;
+  --bh-spacing-16: 16px;
+  --bh-spacing-20: 20px;
+  --bh-spacing-24: 24px;
+  --bh-spacing-48: 48px;
+  --bh-card-padding: 20px;
+  --bh-element-gap: 8px;
+
+  /* Shape — radius が階層を表す。interactive は 18px、container は 24px。 */
+  --bh-r-sm: 6px;
+  --bh-r-nested: 10px;
+  --bh-r-pill: 18px;
+  --bh-r-card: 24px;
+
+  /* Elevation — ヘアライン + ごく薄いオフセット。色付き・大きな影は使わない。 */
+  --bh-shadow-card: 0 0 0 1px rgba(23, 23, 23, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --bh-shadow-pop: 0 0 0 1px rgba(23, 23, 23, 0.05),
+    0 16px 40px -12px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  /* Layout — アプリの本文カラム幅。マーケティング面は各サイトの gutter を使う。 */
+  --bh-page-max: 1016px;
+}
+
+/* Dark — 同じ系を反転したもの。第二のパレットではない。
+   セレクタは各リポジトリの流儀に合わせてよい（Cycload は .dark も併用）。 */
+:root[data-theme="dark"] {
+  --bh-canvas: #0a0a0a;
+  --bh-paper: #171717;
+  --bh-surface-alt: #1f1f1f;
+  --bh-ink: #fafafa;
+  --bh-ink-soft: #ededed;
+  --bh-mid: #a3a3a3;
+  --bh-hairline: rgba(255, 255, 255, 0.2);
+}
