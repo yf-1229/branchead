@@ -173,6 +173,17 @@ section.s { padding-block: clamp(40px, 7vw, 76px); }
   font-weight: 500;
   letter-spacing: -.02em;
 }
+.row__status {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--line-soft);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .06em;
+  line-height: 1.5;
+  color: var(--ink-mid);
+}
 .row__desc {
   color: var(--ink-mid);
   font-size: 13px;
@@ -186,7 +197,8 @@ section.s { padding-block: clamp(40px, 7vw, 76px); }
   text-align: right;
 }
 .rows .row--static .row__url,
-.rows .row__url {
+.rows .row__url,
+.rows .row__repo {
   display: block;
   margin-top: 4px;
   font-family: var(--font-display);
@@ -195,8 +207,18 @@ section.s { padding-block: clamp(40px, 7vw, 76px); }
   color: var(--ink);
   word-break: break-all;
 }
+.rows .row__repo { color: var(--ink-mid); }
 .rows a.row__mainlink { display: block; }
 .rows .row--static { cursor: default; }
+
+/* ---------- About ---------- */
+
+.about {
+  max-width: 66ch;
+  margin-top: 18px;
+}
+.about p { font-size: 14px; }
+.about p + p { margin-top: 12px; }
 
 /* ---------- Contact ---------- */
 
@@ -209,6 +231,12 @@ section.s { padding-block: clamp(40px, 7vw, 76px); }
   padding: 22px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line-soft);
+}
+.contact__item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
 }
 .contact__mail {
   font-family: var(--font-display);
