@@ -279,8 +279,8 @@ deviation test must list them explicitly instead of flagging them.
 | Cycload 難易度 5 段階（快適 / 注意 / 避けたい / 押し歩き / 通れない） | `#16803c` `#eab308` `#ea6a0a` `#dc2626` `#111111` | `cycload/src/lib/difficulty.js` |
 | Cycload 参照レイヤー（公認ルート / 専用道 / 車道レーン / 共用） | `#6a1b9a` `#1565c0` `#0e8a9e` `#607d8b` | `cycload/src/lib/cycleReference.js` |
 | Cycload 通報カバレッジ | `#334155` | `cycload/src/components/MapView.jsx` |
-| Oyster 優先度（高 / 中 / 低） | `#B3453A` `#B4771E` `#8E8B7E` | `oclabo/src/client/Board.tsx` |
-| Oyster Google ログインマーク（第三者ブランド） | `#EA4335` `#4285F4` `#FBBC05` `#34A853` | `oclabo/src/client/AuthPage.tsx` |
+| Oyster 優先度（高 / 中 / 低） | `#B3453A` `#B4771E` `#8E8B7E` | `oyster/src/client/Board.tsx` |
+| Oyster Google ログインマーク（第三者ブランド） | `#EA4335` `#4285F4` `#FBBC05` `#34A853` | `oyster/src/client/AuthPage.tsx` |
 
 - これらをブランド色・装飾色として使わない。地図・優先度・第三者ブランドの文脈に限る。
 - 新しいデータ色を足すときは、先にこの表へ追加してから各リポジトリの許可リストを更新する。

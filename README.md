@@ -31,7 +31,7 @@
 
 - スタジオ概要: Engineering Studio / Osaka / Est. 2026 / Engineer 1
 - 稼働中のプロジェクト5件のみ掲載（各行に状態ラベル）
-  - Oyster — oclabo.branchead.com（チーム運営、無料β・先着5組織、GitHub: `oclabo`）
+  - Oyster — oclabo.branchead.com（チーム運営、無料β・先着5組織、GitHub: `oyster`）
   - Cycload — cycload.branchead.com（自転車通行困難マップ、Android アプリは Play 公開準備中、GitHub: `cycload`）
   - mask — mask.branchead.com（LLM 向け PII 匿名化ゲートウェイ、v1.0.0・MIT、install.sh / .deb / cargo で配布、GitHub: `mask`）
   - jouhou — jouhou.branchead.com（情報Ⅰ インタラクティブ学習サイト）
