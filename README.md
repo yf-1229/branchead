@@ -7,7 +7,7 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| `index.html` | 唯一のページ。スタジオ概要 / プロジェクト5件 / 連絡先（X） |
+| `index.html` | 唯一のページ。スタジオ概要 / プロダクト5件 / About / 連絡先（X・メール） |
 | `404.html` | 404 ページ |
 | `assets/css/simple.css` | モノクロ罫線のスタイル（角丸・影・色なし） |
 | `assets/js/main.js` | スクロールで罫線が開くアニメーションと、連絡先のコピー |
@@ -30,13 +30,14 @@
 ## 内容
 
 - スタジオ概要: Engineering Studio / Osaka / Est. 2026 / Engineer 1
-- 稼働中のプロジェクト5件のみ掲載
-  - Oyster — oclabo.branchead.com（チーム運営）
-  - Cycload — cycload.branchead.com（自転車通行困難マップ）
-  - mask — mask.branchead.com（LLM 向け PII 匿名化ゲートウェイ）
+- 稼働中のプロジェクト5件のみ掲載（各行に状態ラベル）
+  - Oyster — oclabo.branchead.com（チーム運営、無料β・先着5組織、GitHub: `oclabo`）
+  - Cycload — cycload.branchead.com（自転車通行困難マップ、Android アプリは Play 公開準備中、GitHub: `cycload`）
+  - mask — mask.branchead.com（LLM 向け PII 匿名化ゲートウェイ、v1.0.0・MIT、install.sh / .deb / cargo で配布、GitHub: `mask`）
   - jouhou — jouhou.branchead.com（情報Ⅰ インタラクティブ学習サイト）
   - branchead — branchead.com（このサイト）
-- 連絡先は X アカウント `@branc_head`（メールアドレスは非公開）
+- About: 何を作っているか（小規模チーム・個人向けのウェブアプリと CLI ツール）と開発手法（Cloudflare Workers / Rust、個人スタジオでの長期運用）
+- 連絡先は X アカウント `@branc_head` とメール `branchead@zohomail.jp`（どちらもコピー可）
 - 文言は事実のみ。装飾・メニュー・テーマ切替はなし
 - アニメーションは `prefers-reduced-motion` を尊重
 

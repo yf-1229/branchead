@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>branchead — Engineering Studio / Osaka</title>
-  <meta name="description" content="稼働中のプロジェクト5件と、連絡先（X アカウント）を記載した1ページ。">
+  <meta name="description" content="大阪のエンジニアリングスタジオ branchead。稼働中のプロダクト5件（Oyster / Cycload / mask / jouhou / branchead）と、X・メールの連絡先を掲載した1ページ。">
   <link rel="canonical" href="https://branchead.com/">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="branchead">
   <meta property="og:title" content="branchead — Engineering Studio / Osaka">
-  <meta property="og:description" content="稼働中のプロジェクト一覧と連絡先（X）。">
+  <meta property="og:description" content="稼働中5件のプロダクト（Oyster / Cycload / mask / jouhou / branchead）と、X・メールの連絡先。">
   <meta property="og:url" content="https://branchead.com/">
   <meta property="og:image" content="https://branchead.com/assets/img/og.png">
   <meta property="og:locale" content="ja_JP">
@@ -26,7 +26,14 @@
       "@type": "ProfessionalService",
       "name": "branchead",
       "url": "https://branchead.com/",
-      "sameAs": "https://x.com/branc_head",
+      "sameAs": [
+        "https://x.com/branc_head",
+        "https://github.com/yf-1229",
+        "https://github.com/yf-1229/oclabo",
+        "https://github.com/yf-1229/cycload",
+        "https://github.com/yf-1229/mask"
+      ],
+      "email": "branchead@zohomail.jp",
       "areaServed": "Worldwide",
       "address": { "@type": "PostalAddress", "addressLocality": "Osaka", "addressCountry": "JP" }
     }
@@ -51,31 +58,31 @@
         <ol class="rows">
           <li>
             <span class="row__num">01</span>
-            <span class="row__name">Oyster</span>
+            <span class="row__name">Oyster<span class="row__status">稼働中 · 無料β・先着5組織</span></span>
             <span class="row__desc">チームの決定事項・タスク・出欠・カレンダー・議事録・共有ファイル・横断検索を1か所で管理するチーム運営アプリ。</span>
-            <span class="row__meta">Workers / D1 / R2 / DO / AI<a class="row__url" href="https://oclabo.branchead.com">oclabo.branchead.com</a></span>
+            <span class="row__meta">Workers / D1 / R2 / DO / AI<a class="row__url" href="https://oclabo.branchead.com">oclabo.branchead.com</a><a class="row__repo" href="https://github.com/yf-1229/oclabo">github.com/yf-1229/oclabo</a></span>
           </li>
           <li class="row--static">
             <span class="row__num">02</span>
-            <span class="row__name">Cycload</span>
+            <span class="row__name">Cycload<span class="row__status">稼働中 · AndroidアプリはPlay公開準備中</span></span>
             <span class="row__desc">自転車通行困難マップ Cycload。走りにくさ報告の集約、自転車ルーティング。</span>
-            <span class="row__meta">Workers / D1 / AI / Cron<a class="row__url" href="https://cycload.branchead.com">cycload.branchead.com/</a></span>
+            <span class="row__meta">Workers / D1 / AI / Cron<a class="row__url" href="https://cycload.branchead.com">cycload.branchead.com/</a><a class="row__repo" href="https://github.com/yf-1229/cycload">github.com/yf-1229/cycload</a></span>
           </li>
           <li>
             <span class="row__num">03</span>
-            <span class="row__name">mask</span>
-            <span class="row__desc">実名・電話番号・住所を記号に置き換えて LLM へ送り、応答を復元するローカルゲートウェイ。</span>
-            <span class="row__meta">Rust / OpenAI / Anthropic<a class="row__url" href="https://mask.branchead.com">mask.branchead.com</a></span>
+            <span class="row__name">mask<span class="row__status">稼働中 · v1.0.0 公開済み・MIT</span></span>
+            <span class="row__desc">実名・電話番号・住所を記号に置き換えて LLM へ送り、応答を復元するローカルゲートウェイ。install.sh・.deb・cargo で配布。</span>
+            <span class="row__meta">Rust / OpenAI / Anthropic<a class="row__url" href="https://mask.branchead.com">mask.branchead.com</a><a class="row__repo" href="https://github.com/yf-1229/mask">github.com/yf-1229/mask</a></span>
           </li>
           <li>
             <span class="row__num">04</span>
-            <span class="row__name">jouhou</span>
+            <span class="row__name">jouhou<span class="row__status">稼働中</span></span>
             <span class="row__desc">情報Ⅰを、図解と操作して理解するインタラクティブデモで学べる学習サイト。全72本の実験を収録。</span>
             <span class="row__meta">Vite SPA<a class="row__url" href="https://jouhou.branchead.com">jouhou.branchead.com</a></span>
           </li>
           <li>
             <span class="row__num">05</span>
-            <span class="row__name">branchead</span>
+            <span class="row__name">branchead<span class="row__status">このサイト</span></span>
             <span class="row__desc">この Web サイト。</span>
             <span class="row__meta">Workers / Static assets<a class="row__url" href="https://branchead.com">branchead.com</a></span>
           </li>
@@ -83,12 +90,28 @@
       </div>
     </section>
 
+    <section class="s" aria-labelledby="about-label">
+      <div class="page">
+        <p class="label" id="about-label">About</p>
+        <div class="about">
+          <p>branchead は大阪の個人スタジオです。小規模チームと個人が日々使う、実用的なウェブアプリと CLI ツールを作っています。稼働中のプロダクトは、チーム運営の Oyster、自転車通行困難マップの Cycload、LLM に送る個人情報を匿名化する mask、情報Ⅰを学ぶ jouhou の4件です。</p>
+          <p>設計・実装・運用は1人で担当し、ウェブアプリは Cloudflare Workers、CLI ツールは Rust を軸に実装しています。利用者層とリスクが異なるため系列共通のアカウント基盤は持たず、各プロダクトを独立させたまま長期運用します。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="s" aria-labelledby="contact-label">
       <div class="page">
         <p class="label" id="contact-label">Contact</p>
         <div class="contact__line">
-          <a class="contact__mail" href="https://x.com/branc_head">@branc_head</a>
-          <button class="copy" type="button" data-copy="@branc_head"><span>コピー</span></button>
+          <div class="contact__item">
+            <a class="contact__mail" href="https://x.com/branc_head">@branc_head</a>
+            <button class="copy" type="button" data-copy="@branc_head" aria-label="@branc_head をコピー"><span>コピー</span></button>
+          </div>
+          <div class="contact__item">
+            <a class="contact__mail" href="mailto:branchead@zohomail.jp">branchead@zohomail.jp</a>
+            <button class="copy" type="button" data-copy="branchead@zohomail.jp" aria-label="branchead@zohomail.jp をコピー"><span>コピー</span></button>
+          </div>
         </div>
       </div>
     </section>
