@@ -9,7 +9,7 @@ branchead シリーズ各サイトの認証方式と、その理由をまとめ�
 
 | サイト | 利用者 | 認証 | アカウント | データの帰属 |
 | --- | --- | --- | --- | --- |
-| Oyster（`oclabo.branchead.com`） | 社内・組織メンバー | Google ログイン / メール OTP + オーナー承認 + 組織ロール | あり（組織単位） | 組織（テナント） |
+| Oyster（`oyster.branchead.com`） | 社内・組織メンバー | Google ログイン / メール OTP + オーナー承認 + 組織ロール | あり（組織単位） | 組織（テナント） |
 | Cycload（`cycload.branchead.com`） | 一般公開 | 匿名 + hCaptcha（投稿時） | なし | 公開データ（運用者が管理） |
 | mask（`mask.branchead.com`） | 本人のみ | ローカルトークン（端末内） | なし | 利用者の端末内のみ |
 | branchead（`branchead.com`） | 一般公開 | なし（静的ページ） | なし | 収集しない |
