@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>branchead — Engineering Studio / Osaka</title>
-  <meta name="description" content="大阪のエンジニアリングスタジオ branchead。稼働中のプロダクト5件（Oyster / Cycload / mask / jouhou / branchead）と、X・メールの連絡先を掲載した1ページ。">
+  <meta name="description" content="大阪のエンジニアリングスタジオ branchead。チーム運営の Oyster、自転車通行困難マップの Cycload、個人情報を隠して LLM に送る mask、情報Ⅰを学ぶ jouhou を作っています。連絡先は X とメール。">
   <link rel="canonical" href="https://branchead.com/">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="branchead">
   <meta property="og:title" content="branchead — Engineering Studio / Osaka">
-  <meta property="og:description" content="稼働中5件のプロダクト（Oyster / Cycload / mask / jouhou / branchead）と、X・メールの連絡先。">
+  <meta property="og:description" content="大阪の1人スタジオ。チーム運営の Oyster、自転車通行困難マップの Cycload、個人情報を隠す mask、情報Ⅰを学ぶ jouhou を作っています。">
   <meta property="og:url" content="https://branchead.com/">
   <meta property="og:image" content="https://branchead.com/assets/img/og.png">
   <meta property="og:locale" content="ja_JP">
@@ -19,6 +19,8 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/simple.css">
   <script type="application/ld+json">
     {
@@ -40,89 +42,171 @@
   </script>
 </head>
 <body>
-  <main id="main">
-    <section class="s mast">
-      <div class="page">
-        <h1 class="mast__name">branchead</h1>
-        <dl class="mast__facts">
-          <div><dt>Base</dt><dd>Osaka, Japan</dd></div>
-          <div><dt>Est.</dt><dd>2026</dd></div>
-          <div><dt>Engineer</dt><dd>1</dd></div>
+  <a class="skip" href="#content">本文へ</a>
+
+  <div class="shell">
+    <header class="head">
+      <div class="head__inner">
+        <a class="head__brand" href="/">branch<span>head</span></a>
+        <nav class="head__nav" aria-label="サイト内">
+          <a href="#products">プロダクト</a>
+          <a href="#studio">スタジオ</a>
+          <a href="#contact">連絡先</a>
+        </nav>
+        <i class="rivet" aria-hidden="true"></i>
+        <i class="rivet rivet--br" aria-hidden="true"></i>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main id="content">
+        <h1 class="title">branchead</h1>
+        <p class="lede">
+          大阪の1人スタジオです。小規模チームと個人が日々使うウェブアプリと CLI ツールを作り、
+          自分で運用しています。作っているものは、下の4件です。
+        </p>
+
+        <dl class="facts">
+          <div><dt>拠点</dt><dd>大阪</dd></div>
+          <div><dt>体制</dt><dd>1人（設計・実装・運用）</dd></div>
+          <div><dt>稼働中</dt><dd>4件</dd></div>
         </dl>
-      </div>
-    </section>
 
-    <section class="s" aria-labelledby="projects-label">
-      <div class="page">
-        <p class="label" id="projects-label">Projects</p>
-        <ol class="rows">
-          <li>
-            <span class="row__num">01</span>
-            <span class="row__name">Oyster<span class="row__status">稼働中 · 無料β・先着5組織</span></span>
-            <span class="row__desc">チームの決定事項・タスク・出欠・カレンダー・議事録・共有ファイル・横断検索を1か所で管理するチーム運営アプリ。</span>
-            <span class="row__meta">Workers / D1 / R2 / DO / AI<a class="row__url" href="https://oyster.branchead.com">oyster.branchead.com</a><a class="row__repo" href="https://github.com/yf-1229/oyster">github.com/yf-1229/oyster</a></span>
-          </li>
-          <li class="row--static">
-            <span class="row__num">02</span>
-            <span class="row__name">Cycload<span class="row__status">稼働中 · AndroidアプリはPlay公開準備中</span></span>
-            <span class="row__desc">自転車通行困難マップ Cycload。走りにくさ報告の集約、自転車ルーティング。</span>
-            <span class="row__meta">Workers / D1 / AI / Cron<a class="row__url" href="https://cycload.branchead.com">cycload.branchead.com/</a><a class="row__repo" href="https://github.com/yf-1229/cycload">github.com/yf-1229/cycload</a></span>
-          </li>
-          <li>
-            <span class="row__num">03</span>
-            <span class="row__name">mask<span class="row__status">稼働中 · v1.0.1 公開済み・MIT</span></span>
-            <span class="row__desc">実名・電話番号・住所を記号に置き換えて LLM へ送り、応答を復元するローカルゲートウェイ。install.sh・.deb・cargo で配布。</span>
-            <span class="row__meta">Rust / OpenAI / Anthropic<a class="row__url" href="https://mask.branchead.com">mask.branchead.com</a><a class="row__repo" href="https://github.com/yf-1229/mask">github.com/yf-1229/mask</a></span>
-          </li>
-          <li>
-            <span class="row__num">04</span>
-            <span class="row__name">jouhou<span class="row__status">稼働中</span></span>
-            <span class="row__desc">情報Ⅰを、図解と操作して理解するインタラクティブデモで学べる学習サイト。全72本の実験を収録。</span>
-            <span class="row__meta">Vite SPA<a class="row__url" href="https://jouhou.branchead.com">jouhou.branchead.com</a></span>
-          </li>
-          <li>
-            <span class="row__num">05</span>
-            <span class="row__name">branchead<span class="row__status">このサイト</span></span>
-            <span class="row__desc">この Web サイト。</span>
-            <span class="row__meta">Workers / Static assets<a class="row__url" href="https://branchead.com">branchead.com</a></span>
-          </li>
-        </ol>
-      </div>
-    </section>
+        <section aria-labelledby="products">
+          <h2 id="products">プロダクト<button class="anchor" type="button" data-anchor="products" aria-label="このセクションへのリンクをコピー">#</button></h2>
+          <p>
+            4件とも公開中で、それぞれ別のサイトとして独立して動いています。
+            名前を押すとそのプロダクトのサイトが開きます。
+          </p>
 
-    <section class="s" aria-labelledby="about-label">
-      <div class="page">
-        <p class="label" id="about-label">About</p>
-        <div class="about">
-          <p>branchead は大阪の個人スタジオです。小規模チームと個人が日々使う、実用的なウェブアプリと CLI ツールを作っています。稼働中のプロダクトは、チーム運営の Oyster、自転車通行困難マップの Cycload、LLM に送る個人情報を匿名化する mask、情報Ⅰを学ぶ jouhou の4件です。</p>
-          <p>設計・実装・運用は1人で担当し、ウェブアプリは Cloudflare Workers、CLI ツールは Rust を軸に実装しています。利用者層とリスクが異なるため系列共通のアカウント基盤は持たず、各プロダクトを独立させたまま長期運用します。</p>
-        </div>
-      </div>
-    </section>
+          <article class="product" id="oyster">
+            <div class="product__head">
+              <h3><a href="https://oyster.branchead.com">Oyster</a></h3>
+              <span class="tag">チーム運営</span>
+            </div>
+            <p class="product__sum">
+              チームの決定事項・タスク・出欠・カレンダー・議事録・共有ファイルを1か所にまとめるアプリ。
+            </p>
+            <ul class="points">
+              <li>決めたことと、やることが同じ場所でつながる</li>
+              <li>出欠・カレンダー・議事録・ファイルをまとめて持てる</li>
+              <li>過去の決定を横断検索でさかのぼれる</li>
+            </ul>
+            <p class="links">
+              <a href="https://oyster.branchead.com">oyster.branchead.com</a>
+              <a class="links__sub" href="https://github.com/yf-1229/oyster">GitHub</a>
+              <span class="note">無料β・先着5組織</span>
+            </p>
+          </article>
 
-    <section class="s" aria-labelledby="contact-label">
-      <div class="page">
-        <p class="label" id="contact-label">Contact</p>
-        <div class="contact__line">
-          <div class="contact__item">
-            <a class="contact__mail" href="https://x.com/branc_head">@branc_head</a>
-            <button class="copy" type="button" data-copy="@branc_head" aria-label="@branc_head をコピー"><span>コピー</span></button>
-          </div>
-          <div class="contact__item">
-            <a class="contact__mail" href="mailto:branchead@zohomail.jp">branchead@zohomail.jp</a>
-            <button class="copy" type="button" data-copy="branchead@zohomail.jp" aria-label="branchead@zohomail.jp をコピー"><span>コピー</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+          <article class="product" id="cycload">
+            <div class="product__head">
+              <h3><a href="https://cycload.branchead.com">Cycload</a></h3>
+              <span class="tag">自転車地図</span>
+            </div>
+            <p class="product__sum">
+              走りにくい道を報告し合い、自転車で通りやすいルートを探せる地図。
+            </p>
+            <ul class="points">
+              <li>通行しづらさを地図上に報告できる</li>
+              <li>集まった報告をもとに、自転車向けのルートを出す</li>
+              <li>Android アプリも準備中</li>
+            </ul>
+            <p class="links">
+              <a href="https://cycload.branchead.com">cycload.branchead.com</a>
+              <a class="links__sub" href="https://github.com/yf-1229/cycload">GitHub</a>
+            </p>
+          </article>
 
-  <footer class="site-footer">
-    <div class="page">
-      <span>© 2026 branchead</span>
-      <span>Osaka, Japan</span>
+          <article class="product" id="mask">
+            <div class="product__head">
+              <h3><a href="https://mask.branchead.com">mask</a></h3>
+              <span class="tag">CLI ツール</span>
+            </div>
+            <p class="product__sum">
+              実名・電話番号・住所を記号に置き換えてから LLM に送り、返ってきた文章を元の名前で復元するツール。
+            </p>
+            <ul class="points">
+              <li>手元で動くので、原文を外部サービスに預けずに済む</li>
+              <li>どの LLM を使っていても同じように挟める</li>
+              <li>MIT ライセンスで公開</li>
+            </ul>
+            <p class="links">
+              <a href="https://mask.branchead.com">mask.branchead.com</a>
+              <a class="links__sub" href="https://github.com/yf-1229/mask">GitHub</a>
+            </p>
+          </article>
+
+          <article class="product" id="jouhou">
+            <div class="product__head">
+              <h3><a href="https://jouhou.branchead.com">jouhou</a></h3>
+              <span class="tag">学習サイト</span>
+            </div>
+            <p class="product__sum">
+              情報Ⅰを、図解と操作できるデモで学べる学習サイト。
+            </p>
+            <ul class="points">
+              <li>全72本の実験を収録</li>
+              <li>ブラウザでそのまま動かして、結果を見ながら読める</li>
+              <li>用語の暗記より、仕組みの理解から入る構成</li>
+            </ul>
+            <p class="links">
+              <a href="https://jouhou.branchead.com">jouhou.branchead.com</a>
+            </p>
+          </article>
+        </section>
+
+        <section aria-labelledby="studio">
+          <h2 id="studio">スタジオ<button class="anchor" type="button" data-anchor="studio" aria-label="このセクションへのリンクをコピー">#</button></h2>
+          <p>
+            設計・実装・運用を1人で担当しています。作るものが増えても、
+            ひとつのアカウント基盤にまとめず、プロダクトごとに独立させたまま長く動かします。
+            利用する人が違えば、守るべきものも違うからです。
+          </p>
+          <ul class="points">
+            <li>公開してから直し続ける前提で、小さく作る</li>
+            <li>プロダクト同士はゆるくつなぎ、片方が止まっても他は動く形にする</li>
+            <li>仕様が固まっていないものは、先に公開して使われ方を見る</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="contact">
+          <h2 id="contact">連絡先<button class="anchor" type="button" data-anchor="contact" aria-label="このセクションへのリンクをコピー">#</button></h2>
+          <p>使ってみたい、直してほしい、一緒にやりたい。どれも X かメールへ。</p>
+          <ul class="contact">
+            <li>
+              <span class="contact__label">X</span>
+              <a class="contact__value" href="https://x.com/branc_head">@branc_head</a>
+              <button class="copy" type="button" data-copy="@branc_head">コピー</button>
+            </li>
+            <li>
+              <span class="contact__label">メール</span>
+              <a class="contact__value" href="mailto:branchead@zohomail.jp">branchead@zohomail.jp</a>
+              <button class="copy" type="button" data-copy="branchead@zohomail.jp">コピー</button>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="toc" aria-labelledby="toc-label">
+        <p class="toc__label" id="toc-label">このページ</p>
+        <ul>
+          <li><a href="#products">プロダクト</a></li>
+          <li class="toc__sub"><a href="#oyster">Oyster</a></li>
+          <li class="toc__sub"><a href="#cycload">Cycload</a></li>
+          <li class="toc__sub"><a href="#mask">mask</a></li>
+          <li class="toc__sub"><a href="#jouhou">jouhou</a></li>
+          <li><a href="#studio">スタジオ</a></li>
+          <li><a href="#contact">連絡先</a></li>
+        </ul>
+      </aside>
     </div>
-  </footer>
+
+    <footer class="foot">
+      <p>© 2026 branchead</p>
+      <p>大阪</p>
+    </footer>
+  </div>
 
   <script src="assets/js/main.js" defer></script>
 </body>

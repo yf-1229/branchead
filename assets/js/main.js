@@ -1,70 +1,107 @@
 /* =========================================================
    branchead — minimal interactions
-   罫線の開放アニメーションと、メールアドレスのコピーのみ。
+   「このページ」の現在地表示と、連絡先・見出しリンクのコピーのみ。
    ========================================================= */
 (() => {
   'use strict';
 
   const doc = document;
 
-  /* ---------- Rule lines released on scroll ---------- */
-  const streakHosts = Array.from(doc.querySelectorAll('main > section'));
-  const footer = doc.querySelector('.site-footer');
-  const streaks = [];
-
-  const makeStreak = (host, index) => {
-    const line = doc.createElement('span');
-    line.className = index % 2 ? 'streak streak--right' : 'streak';
-    line.setAttribute('aria-hidden', 'true');
-    host.prepend(line);
-    streaks.push(line);
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      const temp = doc.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      doc.body.appendChild(temp);
+      temp.select();
+      try { doc.execCommand('copy'); } catch (__) { /* 無視 */ }
+      temp.remove();
+      return true;
+    }
   };
 
-  streakHosts.forEach((host, index) => makeStreak(host, index));
-  if (footer) makeStreak(footer, streakHosts.length);
+  const flash = (button, label) => {
+    if (!label) return;
+    const original = label.textContent;
+    button.classList.add('is-copied');
+    label.textContent = 'コピーしました';
+    window.setTimeout(() => {
+      button.classList.remove('is-copied');
+      label.textContent = original;
+    }, 2000);
+  };
 
-  if ('IntersectionObserver' in window && streaks.length) {
-    const streakObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          observer.unobserve(entry.target);
+  /* ---------- このページ: 現在地 ---------- */
+  const tocLinks = Array.from(doc.querySelectorAll('.toc a[href^="#"]'));
+  const targets = tocLinks
+    .map((link) => doc.getElementById(link.getAttribute('href').slice(1)))
+    .filter(Boolean);
+
+  if (targets.length) {
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const offset = parseFloat(
+        getComputedStyle(doc.documentElement).getPropertyValue('--head-h')
+      ) || 56;
+      const line = offset + 32;
+
+      let current = targets[0];
+      targets.forEach((target) => {
+        if (target.getBoundingClientRect().top <= line) current = target;
+      });
+      // 最後まで到達したら最下部の項目を選ぶ
+      if (window.innerHeight + window.scrollY >= doc.body.scrollHeight - 2) {
+        current = targets[targets.length - 1];
+      }
+
+      tocLinks.forEach((link) => {
+        const active = link.getAttribute('href') === '#' + current.id;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
         }
       });
-    }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
-    streaks.forEach((line) => streakObserver.observe(line));
-  } else {
-    streaks.forEach((line) => line.classList.add('is-in'));
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
   }
 
-  /* ---------- Copy contact handle ---------- */
+  /* ---------- 連絡先のコピー ---------- */
   doc.querySelectorAll('[data-copy]').forEach((button) => {
-    const label = button.querySelector('span');
     button.addEventListener('click', async () => {
       const text = button.dataset.copy || '';
       if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (_) {
-        const temp = doc.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        doc.body.appendChild(temp);
-        temp.select();
-        try { doc.execCommand('copy'); } catch (__) {}
-        temp.remove();
-      }
-      if (label) {
-        const original = label.textContent;
-        button.classList.add('is-copied');
-        label.textContent = 'コピーしました';
-        window.setTimeout(() => {
-          button.classList.remove('is-copied');
-          label.textContent = original;
-        }, 2000);
-      }
+      await copyText(text);
+      flash(button, button.querySelector('span') || button);
+    });
+  });
+
+  /* ---------- 見出しのリンクをコピー ---------- */
+  doc.querySelectorAll('[data-anchor]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const id = button.dataset.anchor;
+      const url = location.origin + location.pathname + '#' + id;
+      history.replaceState(null, '', '#' + id);
+      await copyText(url);
+      button.classList.add('is-copied');
+      window.setTimeout(() => button.classList.remove('is-copied'), 1200);
     });
   });
 })();
