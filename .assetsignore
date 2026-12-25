@@ -4,6 +4,8 @@ CNAME
 HANDOFF.md
 README.md
 series
+# 実装中・未公開のコード（認証モジュールの検討中ファイル）
+auth
 # デプロイ設定
 wrangler.jsonc
 .assetsignore
