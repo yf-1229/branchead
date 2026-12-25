@@ -1,0 +1,9 @@
+{
+  "name": "branchead-auth",
+  "private": true,
+  "type": "module",
+  "description": "branchead 系列共通の認証モジュール（series/AUTH-HYBRID-PROPOSAL.md の実装部分）",
+  "scripts": {
+    "test": "node --test"
+  }
+}
