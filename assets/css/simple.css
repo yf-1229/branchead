@@ -193,6 +193,38 @@ img, svg { display: block; max-width: 100%; }
 }
 .facts dd { margin-top: 2px; font-size: 13px; }
 
+/* ---------- ファーストビューのCTA ---------- */
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.cta__btn {
+  display: inline-block;
+  border: 1px solid var(--line);
+  padding: 8px 18px;
+  font-size: 13px;
+  letter-spacing: .04em;
+  line-height: 1.6;
+  transition: background-color .15s ease, color .15s ease;
+}
+.cta__btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.cta__btn--ghost {
+  border-color: var(--line-soft);
+  color: var(--ink-mid);
+}
+.cta__btn--ghost:hover {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
 /* ---------- セクション ---------- */
 
 main > section {

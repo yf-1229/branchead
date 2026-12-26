@@ -63,6 +63,17 @@
               <p class="log__sum">解答のたびに間隔反復の次回出題日を localStorage の学習記録に保存し（不正解は1日後、正解で3日後→7日後と伸び、上限は7日ごと、再度不正解なら1日後に戻る）、期限が来た問題を「今日の復習」としてまとめた。ホームに「今日の復習 N問」を表示し、そこから <code>/quiz?status=due</code> の復習キューへ遷移できる。演習一覧の「記録で絞り込む」にも「今日の復習（N）」を追加し、学習記録ページの「復習」セクションからも遷移できる。間隔の決め方は <code>src/lib/spacedRepetition.ts</code> の定数（<code>REVIEW_INTERVALS_DAYS</code>）と純粋関数（<code>nextReviewState</code> / <code>isReviewDue</code> / <code>dueQuestionIds</code>）に切り出し、単体テスト（期限判定・間隔の伸縮・旧形式データの読み込み）を <code>tests/spacedRepetition.test.ts</code> に追加した。localStorage の既存記録（<code>jouhou.store.v1</code>、schemaVersion 1）は <code>reviews</code> フィールドを default で補う後方互換の拡張のみで、既存ユーザーの記録・エクスポート／インポート形式は変えていない。「間違えた問題だけ」（最新の解答が不正解のもの）とは意味が異なり、両方を併存させている。</p>
               <p class="log__effect">利用理由への効果: 「今日やる分」が毎日自動で決まるため、毎日サイトを開く理由になる。間違いが自動で間隔を空けて再出題されるため、復習のタイミングを自分で管理しなくてよくなる。</p>
             </li>
+            <li class="log__item" id="log-20261226-Issue-16-実験の体験記録と-体験済み-バッジ">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #16</span>
+              </p>
+              <h3 class="log__title">Issue #16: 実験の体験記録と「体験済み」バッジ</h3>
+              
+              <p class="log__sum">実験ページ（<code>/labs/:id</code>）で初めて操作（クリック・入力・スライダー等）したとき、その実験を「体験済み」として localStorage の学習記録に保存する（<code>labExperiences</code> に初回操作日時 <code>firstTriedAt</code> を記録。同じ実験では初回の記録を上書きしない）。実験ページのヘッダーと、ホーム・実験一覧・分野ページの実験カードに「体験済み」バッジを表示し、ホームのリード文と学習記録ページ（<code>/records</code>）の「実験の体験」セクションに「体験済み X / 全 Y 本」を表示する（X は現存する実験のIDだけを数えるため Y を超えない）。学習記録ページからは未体験の実験・実験一覧への導線を置く。localStorage の既存記録（<code>jouhou.store.v1</code>、schemaVersion 1）は <code>labExperiences</code> フィールドを default で補う後方互換の追加のみで、既存ユーザーの記録・エクスポート／インポート形式は変えていない。</p>
+              <p class="log__effect">利用理由への効果: 情報Iを動かして理解する学習サイトでは、実験を「体験した」という記録が達成感につながり、毎日開いて続ける理由になる。</p>
+            </li>
             <li class="log__item" id="log-20261226-Issue-25-各プロダクトの-feature-log-を集約した開発ログペー">
               <p class="log__meta">
                 <span class="tag">branchead</span>
@@ -74,16 +85,49 @@
               <p class="log__sum">各プロダクトのリポジトリの docs/feature-log.md（Cycload / jouhou / Oyster / branchead）を集約し、branchead.com に開発ログページとして日付の新しい順で表示する。生成スクリプト tools/build_dev_log.py が各リポジトリの feature-log を取得して静的 HTML を生成し、生成物をコミットする方式のためサイトの実行時には外部リポジトリに依存しない。トップページのヘッダーナビとスタジオセクションから開発ログへ導線を追加した。デザインは既存トークン（モノクロ・ヘアライン）を維持する。</p>
               <p class="log__effect">利用理由への効果: 「今も育っている」ことが訪問者に一目で伝わり、問い合わせの判断材料になる。素材は改善ループで既に自動的に増えているため、更新は生成スクリプトの再実行だけで済む。</p>
             </li>
-            <li class="log__item" id="log-20261226-走行後レポート-Issue-60">
+            <li class="log__item" id="log-20261226-Issue-28-ファーストビューにCTAを追加">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #28</span>
+              </p>
+              <h3 class="log__title">Issue #28: ファーストビューにCTAを追加</h3>
+              
+              <p class="log__sum">ヒーロー（facts 直下）に「プロダクトを見る」（<code>#products</code>）と「問い合わせ」（<code>#contact</code>）の2つのCTAを追加。リンク先はいずれも index.html 内に既存するアンカーを使用し、新規アンカーや連絡先は作っていない。</p>
+              
+            </li>
+            <li class="log__item" id="log-20261226-Issue-59-home-が全て-0-件のときに次の一手への-CTA-カードを">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #59</span>
+              </p>
+              <h3 class="log__title">Issue #59: /home が全て 0 件のときに次の一手への CTA カードを表示</h3>
+              
+              <p class="log__sum">ログイン後の /home で、参加グループのタスクが 1 件もない全て 0 件の状態のとき、次の一手を 1 つ明確に示す CTA カードを統計タイルの直下に表示する。グループ未参加なら「グループを作成する」(グループタブの作成・招待コード参加の既存導線へ)、グループ参加済みなら「最初のタスクを作成」(そのグループのボードの既存導線へ)。タスクが 1 件でもあれば従来どおり CTA は出さない。</p>
+              <p class="log__effect">利用理由への効果: 新規登録直後の「すべて 0」のホームで行き止まりにならず、最初の 1 件 (グループ作成・メンバー招待・最初のタスク) に迷わず進める。</p>
+            </li>
+            <li class="log__item" id="log-20261226-Issue-56-議事録からの決定事項・タスク候補の-AI-抽出">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #56</span>
+              </p>
+              <h3 class="log__title">Issue #56: 議事録からの決定事項・タスク候補の AI 抽出</h3>
+              
+              <p class="log__sum">議事録の詳細画面に「AIで抽出」を追加し、<code>POST /api/logs/minutes/:id/extract</code> が議事録本文から決定事項とタスクの候補を抽出して返す。LLM (Workers AI clef-flash) は行の分類 (決定かタスクか) だけを担い、期限日・担当者の特定は <code>src/shared/minute-extract.ts</code> の純粋関数が行の文字列から決定的に行う。抽出結果は登録されず候補一覧のダイアログに表示され、人が確認・取捨選択してから既存の決定事項/タスク登録に進む。LLM が使えない場合やユーザーが AI 利用を無効にしている場合はキーワード一致のフォールバック候補を返す (<code>source: &quot;keyword&quot;</code>)。</p>
+              <p class="log__effect">利用理由への効果: 手書きの議事録から決定事項とタスクを起こす手間が減り、「議事録を残すだけでタスク化まで進む」体験が導入理由の「会議の成果を次につなげる」に直結する。抽出は必ず人の確認を挟むため、AI の誤抽出がそのまま登録されるリスクを抑えつつ時短できる。</p>
+            </li>
+            <li class="log__item" id="log-20261226-Issue-65-道路投稿フォームに選択区間の距離・点数を表示">
               <p class="log__meta">
                 <span class="tag">Cycload</span>
                 <time class="log__date" datetime="2026-12-26">2026-12-26</time>
-                <span class="log__issue">Issue #60</span>
+                <span class="log__issue">Issue #65</span>
               </p>
-              <h3 class="log__title">走行後レポート (Issue #60)</h3>
-              <p class="log__name">機能名: 走行後レポート（After-ride report）</p>
-              <p class="log__sum">メニューから「走行後レポート」を開き、時刻情報つきの走行記録GPXを端末内で解析して、速度が落ちた区間・止まった場所を候補一覧として表示する。候補を選ぶと既存の道路投稿フローに引き継ぎ、その区間の報告をそのまま投稿できる。走行記録（GPX）はサーバーに送信されず、端末内でのみ解析される。</p>
-              <p class="log__effect">利用理由への効果: 「走ったあとに走りにくかった場所を報告したい」という利用動機に対し、いちから地図をタップして区間をなぞる手間なしに、走行ログから候補を選ぶだけで投稿まで進めるようになる。記録が端末内に留まることで、走行ログを共有したくない層の心理的ハードルも下げる。</p>
+              <h3 class="log__title">Issue #65: 道路投稿フォームに選択区間の距離・点数を表示</h3>
+              
+              <p class="log__sum">道路投稿フォーム（ReportModal）の「地図で選んだ区間」の直下に、選んだ区間の距離（約{distance}。1km以上はkm表示）と選択した点の数を表示する行を追加した。距離は既存の <code>src/lib/distance.js</code> の <code>pathDistanceMeters()</code> で算出し、保存・描画されるスナップ済みジオメトリ（<code>roadGeometry</code>）を優先し、ルート解決中はタップした点から計算する。表示フォーマットは既存の <code>distanceLabel()</code>（&quot;350 m&quot; / &quot;1.2 km&quot;）に合わせた。道路名は既存データ・取得手段に無理なく乗る手段がないため、距離と点数のみの表示とした。あわせて、地図上の選択区間ラインにルート線と同じ白いケーシングを敷き、報告ラインと見分けやすくした。追加文言は i18n 辞書（<code>form.stretchSummary</code>）に ja/en 両方を追加。既存機能・データ・API・URL の互換性は維持し、投稿フローの挙動は変更していない。</p>
+              <p class="log__effect">利用理由への効果: 投稿前に「本当にこの区間でよいか」を距離と点数で確認できるため、誤選択に気づけないまま投稿してしまう不安が減り、安心して投稿できることが「走行後に投稿したくなる理由」につながる。</p>
             </li>
             <li class="log__item" id="log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加">
               <p class="log__meta">
@@ -118,6 +162,17 @@
               <p class="log__sum">ログイン前の公開ページは、ブラウザ言語が日本語 (<code>navigator.language</code> が <code>ja</code> 系) なら日本語、それ以外は英語で表示する動作を確認・明示した。保存済みの言語設定 (localStorage / マイ設定の <code>locale</code>) がある場合はそちらを優先する。あわせて、ログイン後の画面は日本語のみという設計に揃え、ページタイトル (<code>document.title</code>) とヘッダー項目 (検索 / 使い方 / 通知など) が英語のまま残るねじれを解消した。</p>
               <p class="log__effect">利用理由への効果: 日本語環境のチームが導入判断のためにログイン前の概要・料金・ガイドページを開いたとき、英語表示から「日本語対応していない」と誤解して離脱するのを防ぐ。英語を選んでいるユーザーの表示は変わらない。</p>
             </li>
+            <li class="log__item" id="log-20261225-Issue-57-初回訪問時の案内カードと開始導線">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-25">2026-12-25</time>
+                <span class="log__issue">Issue #57</span>
+              </p>
+              <h3 class="log__title">Issue #57: 初回訪問時の案内カードと開始導線</h3>
+              
+              <p class="log__sum">初回訪問時のみ表示される案内カード（初回訪問ガイド）に、サイトの目的（サイクリストが走りにくい道を共有する地図であること）と「最初の一手」の導線を追加した。導線は既存UIの操作に直結する4つのボタン（近くの報告を見る／ルートを作る／走りにくい道を投稿する／使い方を見る）で構成され、それぞれ既存の「近くの報告」パネルを開く・ルート作成を開始する・道路投稿を開始する・使い方ドキュメント（docs/usage.md）を開く動作に接続している。カードは×で閉じられ、閉じたことは localStorage（<code>cycload_intro_seen</code>）に保存され再訪時には表示されない。判定ロジックは <code>src/lib/firstVisitGuide.js</code> に切り出し、<code>src/lib/firstVisitGuide.test.js</code> で初回表示・閉じた後の非表示・storage不可時のフェイルオープンをテストしている。また、使い方への導線を「…」メニューの外からも辿れるよう、トップバーに小さな「使い方」ボタン（？アイコン）を追加し、案内カードをいつでも開き直せるようにした。文言は既存の i18n 辞書に ja/en 両方を追加。地図操作・投稿・ルート作成など既存機能の挙動は変更していない。モバイル幅ではカードは従来どおり高さ上限つき・スクロール可能なので地図操作を塞がない。</p>
+              <p class="log__effect">利用理由への効果: 初回訪問者が「何のサイトか」「まず何をすればよいか」を一目で掴めるようになり、地図・凡例・ボタンだけの画面からの離脱を防ぐ。最初の一手が card 上に明示されることで、走行前の確認（近くの報告を見る）と走行後の投稿（走りにくい道を投稿する）の両方へ迷わず進める。</p>
+            </li>
           </ol>
         </section>
 
@@ -130,8 +185,8 @@
           </p>
           <ul class="points">
             <li>branchead — <a href="https://github.com/yf-1229/branchead/blob/main/docs/feature-log.md">yf-1229/branchead/docs/feature-log.md</a>（このリポジトリの docs/feature-log.md、取得日 2026-12-26）</li>
-            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（ローカルコピー（未マージPRの内容を含む）、取得日 2026-12-26）</li>
-            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（ローカルコピー（未マージPRの内容を含む）、取得日 2026-12-26）</li>
+            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（GitHub main (yf-1229/cycload)、取得日 2026-12-26）</li>
+            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（GitHub main (yf-1229/jouhou)、取得日 2026-12-26）</li>
             <li>Oyster — <a href="https://github.com/yf-1229/oyster/blob/main/docs/feature-log.md">yf-1229/oyster/docs/feature-log.md</a>（GitHub main (yf-1229/oyster)、取得日 2026-12-26）</li>
           </ul>
           <p>
@@ -147,11 +202,16 @@
         <ul>
           <li><a href="#log">記録</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-11-間隔反復の復習キュー-今日の復習">12-26 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-16-実験の体験記録と-体験済み-バッジ">12-26 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-25-各プロダクトの-feature-log-を集約した開発ログペー">12-26 branchead</a></li>
-          <li class="toc__sub"><a href="#log-20261226-走行後レポート-Issue-60">12-26 Cycload</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-28-ファーストビューにCTAを追加">12-26 branchead</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-59-home-が全て-0-件のときに次の一手への-CTA-カードを">12-26 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-56-議事録からの決定事項・タスク候補の-AI-抽出">12-26 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-65-道路投稿フォームに選択区間の距離・点数を表示">12-26 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加">12-25 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261225-Issue-22-プロダクト紹介にスクリーンショットと-試してみる-CTAを追加">12-25 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261225-Issue-53-公開ページの言語判定とログイン後のタイトル-ヘッダーの統一">12-25 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261225-Issue-57-初回訪問時の案内カードと開始導線">12-25 Cycload</a></li>
           <li><a href="#sources">このログについて</a></li>
         </ul>
       </aside>
