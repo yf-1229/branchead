@@ -315,6 +315,37 @@ main > section > p {
   color: var(--ink-mid);
 }
 
+/* 「試してみる」導線。コピーボタンと同じモノクロの枠線。 */
+.links .try {
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  line-height: 1.6;
+  transition: background-color .15s ease, color .15s ease;
+}
+.links .try:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--line);
+  text-decoration: none;
+}
+
+/* プロダクトのスクリーンショット。ヘアライン枠のみで色・影は足さない。 */
+.shot {
+  margin: 16px 0 0;
+  max-width: 56ch;
+}
+.shot a {
+  display: block;
+  border: 1px solid var(--line-soft);
+  transition: border-color .15s ease;
+}
+.shot a:hover { border-color: var(--line); }
+.shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+}
+
 /* ---------- 連絡先 ---------- */
 
 .contact {
