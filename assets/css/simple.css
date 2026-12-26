@@ -70,6 +70,7 @@ button { font: inherit; color: inherit; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 dl, dd, dt, p, h1, h2, h3 { margin: 0; }
 img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
 
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 
@@ -406,6 +407,42 @@ code {
   color: var(--ink-mid);
 }
 .log__date { font-variant-numeric: tabular-nums; }
+.log__site {
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: 1px;
+}
+.log__site:hover { border-bottom-color: var(--ink); text-decoration: none; }
+
+/* 記録のプロダクト別絞り込み。選択状態は aria-pressed と見た目の両方で示す。 */
+.logfilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 20px;
+}
+.logfilter__btn {
+  border: 1px solid var(--line-soft);
+  background: transparent;
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.logfilter__btn:hover { border-color: var(--line); }
+.logfilter__btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--line);
+}
+.logfilter__count {
+  flex-basis: 100%;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-mid);
+}
 .log__title {
   margin-top: 8px;
   font-family: var(--font-display);
@@ -427,6 +464,39 @@ code {
 .log__effect { font-size: 12px; }
 
 /* ---------- 連絡先 ---------- */
+
+/* 問い合わせの種類選択。fieldset のデフォルト枠は消し、ヘアラインのみ。 */
+.inq {
+  margin-top: 20px;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.inq__legend {
+  padding: 0;
+  font-size: 10px;
+  letter-spacing: .13em;
+  color: var(--ink-mid);
+}
+.inq__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+}
+.inq__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-mid);
+  cursor: pointer;
+}
+.inq__label:hover { color: var(--ink); }
+.inq__radio {
+  margin: 0;
+  accent-color: var(--ink);
+}
 
 .contact {
   margin-top: 20px;

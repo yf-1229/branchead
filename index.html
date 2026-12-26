@@ -201,6 +201,15 @@
         <section aria-labelledby="contact">
           <h2 id="contact">連絡先<button class="anchor" type="button" data-anchor="contact" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <p>使ってみたい、直してほしい、一緒にやりたい。どれも X かメールへ。</p>
+          <fieldset class="inq">
+            <legend class="inq__legend">メールでの問い合わせの種類</legend>
+            <ul class="inq__list">
+              <li><label class="inq__label"><input class="inq__radio" type="radio" name="inq-type" value="try" checked><span>使ってみたい</span></label></li>
+              <li><label class="inq__label"><input class="inq__radio" type="radio" name="inq-type" value="fix"><span>直してほしい</span></label></li>
+              <li><label class="inq__label"><input class="inq__radio" type="radio" name="inq-type" value="together"><span>一緒にやりたい</span></label></li>
+              <li><label class="inq__label"><input class="inq__radio" type="radio" name="inq-type" value="other"><span>その他</span></label></li>
+            </ul>
+          </fieldset>
           <ul class="contact">
             <li>
               <span class="contact__label">X</span>
@@ -209,7 +218,7 @@
             </li>
             <li>
               <span class="contact__label">メール</span>
-              <a class="contact__value" href="mailto:branchead@zohomail.jp">branchead@zohomail.jp</a>
+              <a class="contact__value" id="inq-mail" href="mailto:branchead@zohomail.jp">branchead@zohomail.jp</a>
               <button class="copy" type="button" data-copy="branchead@zohomail.jp">コピー</button>
             </li>
           </ul>
