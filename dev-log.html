@@ -51,122 +51,165 @@
 
         <section aria-labelledby="log">
           <h2 id="log">記録<button class="anchor" type="button" data-anchor="log" aria-label="このセクションへのリンクをコピー">#</button></h2>
+          <div class="logfilter" role="group" aria-label="プロダクトで絞り込む">
+            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（13）</button>
+            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（4）</button>
+            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（3）</button>
+            <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（3）</button>
+            <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（3）</button>
+            <p class="logfilter__count" aria-live="polite">全 13 件を表示中</p>
+          </div>
           <ol class="log">
-            <li class="log__item" id="log-20261226-Issue-11-間隔反復の復習キュー-今日の復習">
+            <li class="log__item" id="log-20261226-Issue-11-間隔反復の復習キュー-今日の復習" data-product="jouhou">
               <p class="log__meta">
                 <span class="tag">jouhou</span>
                 <time class="log__date" datetime="2026-12-26">2026-12-26</time>
                 <span class="log__issue">Issue #11</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #11: 間隔反復の復習キュー（今日の復習）</h3>
               
               <p class="log__sum">解答のたびに間隔反復の次回出題日を localStorage の学習記録に保存し（不正解は1日後、正解で3日後→7日後と伸び、上限は7日ごと、再度不正解なら1日後に戻る）、期限が来た問題を「今日の復習」としてまとめた。ホームに「今日の復習 N問」を表示し、そこから <code>/quiz?status=due</code> の復習キューへ遷移できる。演習一覧の「記録で絞り込む」にも「今日の復習（N）」を追加し、学習記録ページの「復習」セクションからも遷移できる。間隔の決め方は <code>src/lib/spacedRepetition.ts</code> の定数（<code>REVIEW_INTERVALS_DAYS</code>）と純粋関数（<code>nextReviewState</code> / <code>isReviewDue</code> / <code>dueQuestionIds</code>）に切り出し、単体テスト（期限判定・間隔の伸縮・旧形式データの読み込み）を <code>tests/spacedRepetition.test.ts</code> に追加した。localStorage の既存記録（<code>jouhou.store.v1</code>、schemaVersion 1）は <code>reviews</code> フィールドを default で補う後方互換の拡張のみで、既存ユーザーの記録・エクスポート／インポート形式は変えていない。「間違えた問題だけ」（最新の解答が不正解のもの）とは意味が異なり、両方を併存させている。</p>
               <p class="log__effect">利用理由への効果: 「今日やる分」が毎日自動で決まるため、毎日サイトを開く理由になる。間違いが自動で間隔を空けて再出題されるため、復習のタイミングを自分で管理しなくてよくなる。</p>
             </li>
-            <li class="log__item" id="log-20261226-Issue-16-実験の体験記録と-体験済み-バッジ">
+            <li class="log__item" id="log-20261226-Issue-16-実験の体験記録と-体験済み-バッジ" data-product="jouhou">
               <p class="log__meta">
                 <span class="tag">jouhou</span>
                 <time class="log__date" datetime="2026-12-26">2026-12-26</time>
                 <span class="log__issue">Issue #16</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #16: 実験の体験記録と「体験済み」バッジ</h3>
               
               <p class="log__sum">実験ページ（<code>/labs/:id</code>）で初めて操作（クリック・入力・スライダー等）したとき、その実験を「体験済み」として localStorage の学習記録に保存する（<code>labExperiences</code> に初回操作日時 <code>firstTriedAt</code> を記録。同じ実験では初回の記録を上書きしない）。実験ページのヘッダーと、ホーム・実験一覧・分野ページの実験カードに「体験済み」バッジを表示し、ホームのリード文と学習記録ページ（<code>/records</code>）の「実験の体験」セクションに「体験済み X / 全 Y 本」を表示する（X は現存する実験のIDだけを数えるため Y を超えない）。学習記録ページからは未体験の実験・実験一覧への導線を置く。localStorage の既存記録（<code>jouhou.store.v1</code>、schemaVersion 1）は <code>labExperiences</code> フィールドを default で補う後方互換の追加のみで、既存ユーザーの記録・エクスポート／インポート形式は変えていない。</p>
               <p class="log__effect">利用理由への効果: 情報Iを動かして理解する学習サイトでは、実験を「体験した」という記録が達成感につながり、毎日開いて続ける理由になる。</p>
             </li>
-            <li class="log__item" id="log-20261226-Issue-25-各プロダクトの-feature-log-を集約した開発ログペー">
+            <li class="log__item" id="log-20261226-Issue-31-27-開発ログの行き止まり解消と-種類を選べる問い合わせ" data-product="branchead">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #31（#27 は種類選択つき mailto までの部分対応）</span>
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #31 / #27: 開発ログの行き止まり解消と、種類を選べる問い合わせ</h3>
+              <p class="log__name">機能名: 開発ログのプロダクト別絞り込み・プロダクトサイトへの導線・末尾CTA / 問い合わせ種別選択つき mailto</p>
+              <p class="log__sum">開発ログページ（dev-log.html）の各記録に data-product 属性と対象プロダクトのサイトへの「サイトを見る」リンクを付け、記録一覧の前にプロダクト別絞り込みUI（すべて＋記録があるプロダクトのボタン、aria-pressed と件数表示つき。JS無効時は全件表示）を追加した。ページ末尾に /#products「プロダクトを見る」と /#contact「問い合わせ」のCTAを追加。これらは tools/build_dev_log.py 側で生成するため再生成しても消えない。トップページの連絡先には問い合わせの種類（使ってみたい／直してほしい／一緒にやりたい／その他）を選ぶラジオボタンを追加し、選択に応じて branchead@zohomail.jp への mailto リンクの件名・本文テンプレートが切り替わる（JS無効時は素の mailto とコピーボタンのまま）。料金・受託可否・返信目安など未確定の事実は文言に含めていない。</p>
+              <p class="log__effect">利用理由への効果: 開発ログから各プロダクトのサイトやプロダクト一覧・問い合わせへ迷わず進める導線ができ、「試す・問い合わせる」一歩に進みやすくなる。問い合わせでは種類を選ぶだけでメールの書き出しが始まるため、連絡の心理的負担が減る。</p>
+            </li>
+            <li class="log__item" id="log-20261226-Issue-25-各プロダクトの-feature-log-を集約した開発ログペー" data-product="branchead">
               <p class="log__meta">
                 <span class="tag">branchead</span>
                 <time class="log__date" datetime="2026-12-26">2026-12-26</time>
                 <span class="log__issue">Issue #25</span>
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #25: 各プロダクトの feature-log を集約した開発ログページを追加</h3>
               <p class="log__name">機能名: 開発ログページ（dev-log.html）</p>
               <p class="log__sum">各プロダクトのリポジトリの docs/feature-log.md（Cycload / jouhou / Oyster / branchead）を集約し、branchead.com に開発ログページとして日付の新しい順で表示する。生成スクリプト tools/build_dev_log.py が各リポジトリの feature-log を取得して静的 HTML を生成し、生成物をコミットする方式のためサイトの実行時には外部リポジトリに依存しない。トップページのヘッダーナビとスタジオセクションから開発ログへ導線を追加した。デザインは既存トークン（モノクロ・ヘアライン）を維持する。</p>
               <p class="log__effect">利用理由への効果: 「今も育っている」ことが訪問者に一目で伝わり、問い合わせの判断材料になる。素材は改善ループで既に自動的に増えているため、更新は生成スクリプトの再実行だけで済む。</p>
             </li>
-            <li class="log__item" id="log-20261226-Issue-28-ファーストビューにCTAを追加">
+            <li class="log__item" id="log-20261226-Issue-28-ファーストビューにCTAを追加" data-product="branchead">
               <p class="log__meta">
                 <span class="tag">branchead</span>
                 <time class="log__date" datetime="2026-12-26">2026-12-26</time>
                 <span class="log__issue">Issue #28</span>
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #28: ファーストビューにCTAを追加</h3>
               
               <p class="log__sum">ヒーロー（facts 直下）に「プロダクトを見る」（<code>#products</code>）と「問い合わせ」（<code>#contact</code>）の2つのCTAを追加。リンク先はいずれも index.html 内に既存するアンカーを使用し、新規アンカーや連絡先は作っていない。</p>
               
             </li>
-            <li class="log__item" id="log-20261226-Issue-59-home-が全て-0-件のときに次の一手への-CTA-カードを">
+            <li class="log__item" id="log-20261226-Issue-59-home-が全て-0-件のときに次の一手への-CTA-カードを" data-product="oyster">
               <p class="log__meta">
                 <span class="tag">Oyster</span>
                 <time class="log__date" datetime="2026-12-26">2026-12-26</time>
                 <span class="log__issue">Issue #59</span>
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #59: /home が全て 0 件のときに次の一手への CTA カードを表示</h3>
               
               <p class="log__sum">ログイン後の /home で、参加グループのタスクが 1 件もない全て 0 件の状態のとき、次の一手を 1 つ明確に示す CTA カードを統計タイルの直下に表示する。グループ未参加なら「グループを作成する」(グループタブの作成・招待コード参加の既存導線へ)、グループ参加済みなら「最初のタスクを作成」(そのグループのボードの既存導線へ)。タスクが 1 件でもあれば従来どおり CTA は出さない。</p>
               <p class="log__effect">利用理由への効果: 新規登録直後の「すべて 0」のホームで行き止まりにならず、最初の 1 件 (グループ作成・メンバー招待・最初のタスク) に迷わず進める。</p>
             </li>
-            <li class="log__item" id="log-20261226-Issue-56-議事録からの決定事項・タスク候補の-AI-抽出">
+            <li class="log__item" id="log-20261226-Issue-56-議事録からの決定事項・タスク候補の-AI-抽出" data-product="oyster">
               <p class="log__meta">
                 <span class="tag">Oyster</span>
                 <time class="log__date" datetime="2026-12-26">2026-12-26</time>
                 <span class="log__issue">Issue #56</span>
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #56: 議事録からの決定事項・タスク候補の AI 抽出</h3>
               
               <p class="log__sum">議事録の詳細画面に「AIで抽出」を追加し、<code>POST /api/logs/minutes/:id/extract</code> が議事録本文から決定事項とタスクの候補を抽出して返す。LLM (Workers AI clef-flash) は行の分類 (決定かタスクか) だけを担い、期限日・担当者の特定は <code>src/shared/minute-extract.ts</code> の純粋関数が行の文字列から決定的に行う。抽出結果は登録されず候補一覧のダイアログに表示され、人が確認・取捨選択してから既存の決定事項/タスク登録に進む。LLM が使えない場合やユーザーが AI 利用を無効にしている場合はキーワード一致のフォールバック候補を返す (<code>source: &quot;keyword&quot;</code>)。</p>
               <p class="log__effect">利用理由への効果: 手書きの議事録から決定事項とタスクを起こす手間が減り、「議事録を残すだけでタスク化まで進む」体験が導入理由の「会議の成果を次につなげる」に直結する。抽出は必ず人の確認を挟むため、AI の誤抽出がそのまま登録されるリスクを抑えつつ時短できる。</p>
             </li>
-            <li class="log__item" id="log-20261226-Issue-65-道路投稿フォームに選択区間の距離・点数を表示">
+            <li class="log__item" id="log-20261226-TypeScript-移行-src-と-worker-を-strict-な-TS" data-product="cycload">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">TypeScript 移行（src/ と worker/ を strict な TS へ）</h3>
+              
+              <p class="log__sum">フロントエンド（<code>src/</code>）と Cloudflare Worker（<code>worker/</code>）を JavaScript から TypeScript へ移行した。<code>tsconfig.json</code>（フロント、<code>strict: true</code>）と <code>tsconfig.worker.json</code>（Worker、<code>@cloudflare/workers-types</code>）を分離し、<code>npm run typecheck</code> で両方の <code>tsc --noEmit</code> を一括実行できるようにした。共通の型は <code>src/lib/types.ts</code> に集約し、フロントと Worker の双方から参照する。移行時点で型エラーは両 tsconfig とも 0 件。挙動・機能の変更はなく、型付けのための最小限の修正（関数引数の型拡張と呼び出し側のキャスト）のみを行った。</p>
+              
+            </li>
+            <li class="log__item" id="log-20261226-Issue-65-道路投稿フォームに選択区間の距離・点数を表示" data-product="cycload">
               <p class="log__meta">
                 <span class="tag">Cycload</span>
                 <time class="log__date" datetime="2026-12-26">2026-12-26</time>
                 <span class="log__issue">Issue #65</span>
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #65: 道路投稿フォームに選択区間の距離・点数を表示</h3>
               
               <p class="log__sum">道路投稿フォーム（ReportModal）の「地図で選んだ区間」の直下に、選んだ区間の距離（約{distance}。1km以上はkm表示）と選択した点の数を表示する行を追加した。距離は既存の <code>src/lib/distance.js</code> の <code>pathDistanceMeters()</code> で算出し、保存・描画されるスナップ済みジオメトリ（<code>roadGeometry</code>）を優先し、ルート解決中はタップした点から計算する。表示フォーマットは既存の <code>distanceLabel()</code>（&quot;350 m&quot; / &quot;1.2 km&quot;）に合わせた。道路名は既存データ・取得手段に無理なく乗る手段がないため、距離と点数のみの表示とした。あわせて、地図上の選択区間ラインにルート線と同じ白いケーシングを敷き、報告ラインと見分けやすくした。追加文言は i18n 辞書（<code>form.stretchSummary</code>）に ja/en 両方を追加。既存機能・データ・API・URL の互換性は維持し、投稿フローの挙動は変更していない。</p>
               <p class="log__effect">利用理由への効果: 投稿前に「本当にこの区間でよいか」を距離と点数で確認できるため、誤選択に気づけないまま投稿してしまう不安が減り、安心して投稿できることが「走行後に投稿したくなる理由」につながる。</p>
             </li>
-            <li class="log__item" id="log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加">
+            <li class="log__item" id="log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加" data-product="jouhou">
               <p class="log__meta">
                 <span class="tag">jouhou</span>
                 <time class="log__date" datetime="2026-12-25">2026-12-25</time>
                 <span class="log__issue">Issue #8</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #8: 演習一覧に「未回答だけ」「間違えた問題だけ」の絞り込みを追加</h3>
               
               <p class="log__sum">演習一覧（<code>/quiz</code>）に「記録で絞り込む」フィルタを追加し、「未回答だけ」「間違えた問題だけ」（該当件数つき）を選択できるようにした。既存の分野・難易度フィルタとは併用でき、URL パラメータ <code>?status=unanswered</code> / <code>?status=wrong</code> で直接開ける。0件のときはフィルタごとの空状態文言を表示する。「間違えた問題」は各問題の最新の解答結果が不正解のものを指す。学習記録ページ（<code>/records</code>）の「復習」セクションから、間違えた問題だけの一覧へ遷移できるリンクを追加した。既存の解答記録（localStorage の <code>jouhou.store.v1</code>）の形式・保存方法は変更していない。</p>
               <p class="log__effect">利用理由への効果: 毎回72問の中から自分で問題を選ぶ負担がなくなり、「未回答だけ」で今日やる問題をすぐ見つけられる。また「間違えた問題だけ」で復習が回せるため、間違いを放置せず継続して演習に戻ってくる理由ができる。</p>
             </li>
-            <li class="log__item" id="log-20261225-Issue-22-プロダクト紹介にスクリーンショットと-試してみる-CTAを追加">
+            <li class="log__item" id="log-20261225-Issue-22-プロダクト紹介にスクリーンショットと-試してみる-CTAを追加" data-product="branchead">
               <p class="log__meta">
                 <span class="tag">branchead</span>
                 <time class="log__date" datetime="2026-12-25">2026-12-25</time>
                 <span class="log__issue">Issue #22</span>
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #22: プロダクト紹介にスクリーンショットと「試してみる」CTAを追加</h3>
               
               <p class="log__sum">各プロダクト紹介に、既存素材のスクリーンショット（Cycload / mask / jouhou のホーム画面）を追加。Oyster は素材がないため画像なしで CTA のみ追加。</p>
               
             </li>
-            <li class="log__item" id="log-20261225-Issue-53-公開ページの言語判定とログイン後のタイトル-ヘッダーの統一">
+            <li class="log__item" id="log-20261225-Issue-53-公開ページの言語判定とログイン後のタイトル-ヘッダーの統一" data-product="oyster">
               <p class="log__meta">
                 <span class="tag">Oyster</span>
                 <time class="log__date" datetime="2026-12-25">2026-12-25</time>
                 <span class="log__issue">Issue #53</span>
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #53: 公開ページの言語判定とログイン後のタイトル/ヘッダーの統一</h3>
               
               <p class="log__sum">ログイン前の公開ページは、ブラウザ言語が日本語 (<code>navigator.language</code> が <code>ja</code> 系) なら日本語、それ以外は英語で表示する動作を確認・明示した。保存済みの言語設定 (localStorage / マイ設定の <code>locale</code>) がある場合はそちらを優先する。あわせて、ログイン後の画面は日本語のみという設計に揃え、ページタイトル (<code>document.title</code>) とヘッダー項目 (検索 / 使い方 / 通知など) が英語のまま残るねじれを解消した。</p>
               <p class="log__effect">利用理由への効果: 日本語環境のチームが導入判断のためにログイン前の概要・料金・ガイドページを開いたとき、英語表示から「日本語対応していない」と誤解して離脱するのを防ぐ。英語を選んでいるユーザーの表示は変わらない。</p>
             </li>
-            <li class="log__item" id="log-20261225-Issue-57-初回訪問時の案内カードと開始導線">
+            <li class="log__item" id="log-20261225-Issue-57-初回訪問時の案内カードと開始導線" data-product="cycload">
               <p class="log__meta">
                 <span class="tag">Cycload</span>
                 <time class="log__date" datetime="2026-12-25">2026-12-25</time>
                 <span class="log__issue">Issue #57</span>
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
               </p>
               <h3 class="log__title">Issue #57: 初回訪問時の案内カードと開始導線</h3>
               
@@ -195,6 +238,11 @@
             <code>dev-log.html</code> を再生成してください。
           </p>
         </section>
+
+        <p class="cta">
+          <a class="cta__btn" href="/#products">プロダクトを見る</a>
+          <a class="cta__btn cta__btn--ghost" href="/#contact">問い合わせ</a>
+        </p>
       </main>
 
       <aside class="toc" aria-labelledby="toc-label">
@@ -203,10 +251,12 @@
           <li><a href="#log">記録</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-11-間隔反復の復習キュー-今日の復習">12-26 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-16-実験の体験記録と-体験済み-バッジ">12-26 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-31-27-開発ログの行き止まり解消と-種類を選べる問い合わせ">12-26 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-25-各プロダクトの-feature-log-を集約した開発ログペー">12-26 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-28-ファーストビューにCTAを追加">12-26 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-59-home-が全て-0-件のときに次の一手への-CTA-カードを">12-26 Oyster</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-56-議事録からの決定事項・タスク候補の-AI-抽出">12-26 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261226-TypeScript-移行-src-と-worker-を-strict-な-TS">12-26 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-65-道路投稿フォームに選択区間の距離・点数を表示">12-26 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加">12-25 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261225-Issue-22-プロダクト紹介にスクリーンショットと-試してみる-CTAを追加">12-25 branchead</a></li>

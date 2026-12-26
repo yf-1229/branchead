@@ -30,30 +30,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "dev-log.html"
 
-# 取得元プロダクト。url は main ブランチの raw URL（記録・リンク表示用）。
+# 取得元プロダクト。url は main ブランチの raw URL（記録取得用）、site は各プロダクトのサイト URL。
 SOURCES = {
     "branchead": {
         "display": "branchead",
         "repo": "yf-1229/branchead",
         "url": "https://raw.githubusercontent.com/yf-1229/branchead/main/docs/feature-log.md",
+        "site": "https://branchead.com/",
         "local": ROOT / "docs" / "feature-log.md",
     },
     "cycload": {
         "display": "Cycload",
         "repo": "yf-1229/cycload",
         "url": "https://raw.githubusercontent.com/yf-1229/cycload/main/docs/feature-log.md",
+        "site": "https://cycload.branchead.com",
         "local": None,
     },
     "jouhou": {
         "display": "jouhou",
         "repo": "yf-1229/jouhou",
         "url": "https://raw.githubusercontent.com/yf-1229/jouhou/main/docs/feature-log.md",
+        "site": "https://jouhou.branchead.com",
         "local": None,
     },
     "oyster": {
         "display": "Oyster",
         "repo": "yf-1229/oyster",
         "url": "https://raw.githubusercontent.com/yf-1229/oyster/main/docs/feature-log.md",
+        "site": "https://oyster.branchead.com",
         "local": None,
     },
 }
@@ -197,6 +201,7 @@ PAGE = """<!doctype html>
 
         <section aria-labelledby="log">
           <h2 id="log">記録<button class="anchor" type="button" data-anchor="log" aria-label="このセクションへのリンクをコピー">#</button></h2>
+{filter}
           <ol class="log">
 {entries}
           </ol>
@@ -218,6 +223,7 @@ PAGE = """<!doctype html>
             <code>dev-log.html</code> を再生成してください。
           </p>
         </section>
+{cta}
       </main>
 
       <aside class="toc" aria-labelledby="toc-label">
@@ -239,11 +245,12 @@ PAGE = """<!doctype html>
 </html>
 """
 
-ENTRY = """            <li class="log__item" id="{id_}">
+ENTRY = """            <li class="log__item" id="{id_}" data-product="{product_key}">
               <p class="log__meta">
                 <span class="tag">{product}</span>
                 <time class="log__date" datetime="{date}">{date}</time>
                 {issue}
+                <a class="log__site" href="{site}">サイトを見る</a>
               </p>
               <h3 class="log__title">{title}</h3>
               {name}
@@ -252,6 +259,20 @@ ENTRY = """            <li class="log__item" id="{id_}">
             </li>"""
 
 SOURCE = """            <li>{display} — <a href="https://github.com/{repo}/blob/main/docs/feature-log.md">{repo}/docs/feature-log.md</a>（{how}、取得日 {gen_date}）</li>"""
+
+FILTER = """          <div class="logfilter" role="group" aria-label="プロダクトで絞り込む">
+            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（{total}）</button>
+{buttons}
+            <p class="logfilter__count" aria-live="polite">全 {total} 件を表示中</p>
+          </div>"""
+
+FILTER_BTN = """            <button class="logfilter__btn" type="button" data-filter="{key}" aria-pressed="false">{display}（{count}）</button>"""
+
+CTA = """
+        <p class="cta">
+          <a class="cta__btn" href="/#products">プロダクトを見る</a>
+          <a class="cta__btn cta__btn--ghost" href="/#contact">問い合わせ</a>
+        </p>"""
 
 
 def main():
@@ -281,6 +302,8 @@ def main():
             continue
         for e in parse_entries(text):
             e["product"] = src["display"]
+            e["product_key"] = key
+            e["site"] = src["site"]
             e["repo"] = src["repo"]
             all_entries.append(e)
         source_lines.append(SOURCE.format(
@@ -288,6 +311,19 @@ def main():
 
     # 日付の新しい順、同じ日付ならプロダクト名順
     all_entries.sort(key=lambda e: (e["date"], e["product"]), reverse=True)
+
+    # 絞り込みボタンは記録が存在するプロダクトのみ、SOURCES の順で
+    counts = {}
+    for e in all_entries:
+        counts[e["product_key"]] = counts.get(e["product_key"], 0) + 1
+    filter_buttons = [
+        FILTER_BTN.format(key=key, display=esc(src["display"]), count=counts[key])
+        for key, src in SOURCES.items() if counts.get(key)
+    ]
+    filter_html = FILTER.format(
+        total=len(all_entries),
+        buttons="\n".join(filter_buttons),
+    )
 
     items = []
     toc = ['          <li><a href="#log">記録</a></li>']
@@ -299,9 +335,11 @@ def main():
                   if e["effect"] else "")
         items.append(ENTRY.format(
             id_=slugify(e["date"], e["title"]),
+            product_key=esc(e["product_key"]),
             product=esc(e["product"]),
             date=esc(e["date"]),
             issue=issue,
+            site=esc(e["site"]),
             title=esc(e["title"]),
             name=name,
             summary=esc(e["summary"] or "（概要の記載なし）"),
@@ -313,9 +351,11 @@ def main():
 
     page = PAGE.format(
         gen_date=gen_date,
+        filter=filter_html,
         entries="\n".join(items),
         sources="\n".join(source_lines),
         toc="\n".join(toc),
+        cta=CTA,
     )
     OUTPUT.write_text(page, encoding="utf-8")
 
