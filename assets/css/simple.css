@@ -378,6 +378,54 @@ main > section > p {
   aspect-ratio: 1280 / 800;
 }
 
+/* ---------- 開発ログ ---------- */
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .92em;
+  border: 1px solid var(--line-soft);
+  padding: 0 4px;
+}
+
+.log {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.log__item {
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--line-soft);
+  scroll-margin-top: calc(var(--head-h) + 24px);
+}
+.log__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--ink-mid);
+}
+.log__date { font-variant-numeric: tabular-nums; }
+.log__title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.log__name { margin-top: 4px; font-size: 12px; color: var(--ink-mid); }
+.log__sum,
+.log__effect {
+  margin-top: 8px;
+  max-width: 62ch;
+  font-size: 13px;
+  color: var(--ink-mid);
+  overflow-wrap: break-word;
+}
+.log__effect { font-size: 12px; }
+
 /* ---------- 連絡先 ---------- */
 
 .contact {
