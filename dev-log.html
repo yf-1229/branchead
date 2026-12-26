@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>開発ログ — branchead</title>
+  <meta name="description" content="branchead の各プロダクト（Oyster / Cycload / mask / jouhou）の開発ログを日付の新しい順にまとめたページ。各プロダクトのリポジトリの docs/feature-log.md から生成しています。">
+  <link rel="canonical" href="https://branchead.com/dev-log.html">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="branchead">
+  <meta property="og:title" content="開発ログ — branchead">
+  <meta property="og:description" content="各プロダクトの開発ログを日付の新しい順にまとめたページ。">
+  <meta property="og:url" content="https://branchead.com/dev-log.html">
+  <meta property="og:image" content="https://branchead.com/assets/img/og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/simple.css">
+</head>
+<body>
+  <a class="skip" href="#content">本文へ</a>
+
+  <div class="shell">
+    <header class="head">
+      <div class="head__inner">
+        <a class="head__brand" href="/">branch<span>ead</span></a>
+        <nav class="head__nav" aria-label="サイト内">
+          <a href="/#products">プロダクト</a>
+          <a href="/#studio">スタジオ</a>
+          <a href="/#contact">連絡先</a>
+          <a href="/dev-log.html">開発ログ</a>
+        </nav>
+        <i class="rivet" aria-hidden="true"></i>
+        <i class="rivet rivet--br" aria-hidden="true"></i>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main id="content">
+        <h1 class="title">開発ログ</h1>
+        <p class="lede">
+          各プロダクトの開発記録を、日付の新しい順にまとめています。
+          素材は各プロダクトのリポジトリにある <code>docs/feature-log.md</code> です。
+        </p>
+
+        <section aria-labelledby="log">
+          <h2 id="log">記録<button class="anchor" type="button" data-anchor="log" aria-label="このセクションへのリンクをコピー">#</button></h2>
+          <ol class="log">
+            <li class="log__item" id="log-20261226-Issue-11-間隔反復の復習キュー-今日の復習">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #11</span>
+              </p>
+              <h3 class="log__title">Issue #11: 間隔反復の復習キュー（今日の復習）</h3>
+              
+              <p class="log__sum">解答のたびに間隔反復の次回出題日を localStorage の学習記録に保存し（不正解は1日後、正解で3日後→7日後と伸び、上限は7日ごと、再度不正解なら1日後に戻る）、期限が来た問題を「今日の復習」としてまとめた。ホームに「今日の復習 N問」を表示し、そこから <code>/quiz?status=due</code> の復習キューへ遷移できる。演習一覧の「記録で絞り込む」にも「今日の復習（N）」を追加し、学習記録ページの「復習」セクションからも遷移できる。間隔の決め方は <code>src/lib/spacedRepetition.ts</code> の定数（<code>REVIEW_INTERVALS_DAYS</code>）と純粋関数（<code>nextReviewState</code> / <code>isReviewDue</code> / <code>dueQuestionIds</code>）に切り出し、単体テスト（期限判定・間隔の伸縮・旧形式データの読み込み）を <code>tests/spacedRepetition.test.ts</code> に追加した。localStorage の既存記録（<code>jouhou.store.v1</code>、schemaVersion 1）は <code>reviews</code> フィールドを default で補う後方互換の拡張のみで、既存ユーザーの記録・エクスポート／インポート形式は変えていない。「間違えた問題だけ」（最新の解答が不正解のもの）とは意味が異なり、両方を併存させている。</p>
+              <p class="log__effect">利用理由への効果: 「今日やる分」が毎日自動で決まるため、毎日サイトを開く理由になる。間違いが自動で間隔を空けて再出題されるため、復習のタイミングを自分で管理しなくてよくなる。</p>
+            </li>
+            <li class="log__item" id="log-20261226-Issue-25-各プロダクトの-feature-log-を集約した開発ログペー">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #25</span>
+              </p>
+              <h3 class="log__title">Issue #25: 各プロダクトの feature-log を集約した開発ログページを追加</h3>
+              <p class="log__name">機能名: 開発ログページ（dev-log.html）</p>
+              <p class="log__sum">各プロダクトのリポジトリの docs/feature-log.md（Cycload / jouhou / Oyster / branchead）を集約し、branchead.com に開発ログページとして日付の新しい順で表示する。生成スクリプト tools/build_dev_log.py が各リポジトリの feature-log を取得して静的 HTML を生成し、生成物をコミットする方式のためサイトの実行時には外部リポジトリに依存しない。トップページのヘッダーナビとスタジオセクションから開発ログへ導線を追加した。デザインは既存トークン（モノクロ・ヘアライン）を維持する。</p>
+              <p class="log__effect">利用理由への効果: 「今も育っている」ことが訪問者に一目で伝わり、問い合わせの判断材料になる。素材は改善ループで既に自動的に増えているため、更新は生成スクリプトの再実行だけで済む。</p>
+            </li>
+            <li class="log__item" id="log-20261226-走行後レポート-Issue-60">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #60</span>
+              </p>
+              <h3 class="log__title">走行後レポート (Issue #60)</h3>
+              <p class="log__name">機能名: 走行後レポート（After-ride report）</p>
+              <p class="log__sum">メニューから「走行後レポート」を開き、時刻情報つきの走行記録GPXを端末内で解析して、速度が落ちた区間・止まった場所を候補一覧として表示する。候補を選ぶと既存の道路投稿フローに引き継ぎ、その区間の報告をそのまま投稿できる。走行記録（GPX）はサーバーに送信されず、端末内でのみ解析される。</p>
+              <p class="log__effect">利用理由への効果: 「走ったあとに走りにくかった場所を報告したい」という利用動機に対し、いちから地図をタップして区間をなぞる手間なしに、走行ログから候補を選ぶだけで投稿まで進めるようになる。記録が端末内に留まることで、走行ログを共有したくない層の心理的ハードルも下げる。</p>
+            </li>
+            <li class="log__item" id="log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-25">2026-12-25</time>
+                <span class="log__issue">Issue #8</span>
+              </p>
+              <h3 class="log__title">Issue #8: 演習一覧に「未回答だけ」「間違えた問題だけ」の絞り込みを追加</h3>
+              
+              <p class="log__sum">演習一覧（<code>/quiz</code>）に「記録で絞り込む」フィルタを追加し、「未回答だけ」「間違えた問題だけ」（該当件数つき）を選択できるようにした。既存の分野・難易度フィルタとは併用でき、URL パラメータ <code>?status=unanswered</code> / <code>?status=wrong</code> で直接開ける。0件のときはフィルタごとの空状態文言を表示する。「間違えた問題」は各問題の最新の解答結果が不正解のものを指す。学習記録ページ（<code>/records</code>）の「復習」セクションから、間違えた問題だけの一覧へ遷移できるリンクを追加した。既存の解答記録（localStorage の <code>jouhou.store.v1</code>）の形式・保存方法は変更していない。</p>
+              <p class="log__effect">利用理由への効果: 毎回72問の中から自分で問題を選ぶ負担がなくなり、「未回答だけ」で今日やる問題をすぐ見つけられる。また「間違えた問題だけ」で復習が回せるため、間違いを放置せず継続して演習に戻ってくる理由ができる。</p>
+            </li>
+            <li class="log__item" id="log-20261225-Issue-22-プロダクト紹介にスクリーンショットと-試してみる-CTAを追加">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-25">2026-12-25</time>
+                <span class="log__issue">Issue #22</span>
+              </p>
+              <h3 class="log__title">Issue #22: プロダクト紹介にスクリーンショットと「試してみる」CTAを追加</h3>
+              
+              <p class="log__sum">各プロダクト紹介に、既存素材のスクリーンショット（Cycload / mask / jouhou のホーム画面）を追加。Oyster は素材がないため画像なしで CTA のみ追加。</p>
+              
+            </li>
+            <li class="log__item" id="log-20261225-Issue-53-公開ページの言語判定とログイン後のタイトル-ヘッダーの統一">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-25">2026-12-25</time>
+                <span class="log__issue">Issue #53</span>
+              </p>
+              <h3 class="log__title">Issue #53: 公開ページの言語判定とログイン後のタイトル/ヘッダーの統一</h3>
+              
+              <p class="log__sum">ログイン前の公開ページは、ブラウザ言語が日本語 (<code>navigator.language</code> が <code>ja</code> 系) なら日本語、それ以外は英語で表示する動作を確認・明示した。保存済みの言語設定 (localStorage / マイ設定の <code>locale</code>) がある場合はそちらを優先する。あわせて、ログイン後の画面は日本語のみという設計に揃え、ページタイトル (<code>document.title</code>) とヘッダー項目 (検索 / 使い方 / 通知など) が英語のまま残るねじれを解消した。</p>
+              <p class="log__effect">利用理由への効果: 日本語環境のチームが導入判断のためにログイン前の概要・料金・ガイドページを開いたとき、英語表示から「日本語対応していない」と誤解して離脱するのを防ぐ。英語を選んでいるユーザーの表示は変わらない。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="sources">
+          <h2 id="sources">このログについて<button class="anchor" type="button" data-anchor="sources" aria-label="このセクションへのリンクをコピー">#</button></h2>
+          <p>
+            このページは <code>tools/build_dev_log.py</code> で生成した静的ページです
+            （生成日: 2026-12-26）。実行時に外部リポジトリを参照しません。
+            取得元と取得方法は以下のとおりです。
+          </p>
+          <ul class="points">
+            <li>branchead — <a href="https://github.com/yf-1229/branchead/blob/main/docs/feature-log.md">yf-1229/branchead/docs/feature-log.md</a>（このリポジトリの docs/feature-log.md、取得日 2026-12-26）</li>
+            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（ローカルコピー（未マージPRの内容を含む）、取得日 2026-12-26）</li>
+            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（ローカルコピー（未マージPRの内容を含む）、取得日 2026-12-26）</li>
+            <li>Oyster — <a href="https://github.com/yf-1229/oyster/blob/main/docs/feature-log.md">yf-1229/oyster/docs/feature-log.md</a>（GitHub main (yf-1229/oyster)、取得日 2026-12-26）</li>
+          </ul>
+          <p>
+            最新の記録は各リポジトリの <code>docs/feature-log.md</code> が正です。
+            更新は <code>python3 tools/build_dev_log.py</code> を実行して
+            <code>dev-log.html</code> を再生成してください。
+          </p>
+        </section>
+      </main>
+
+      <aside class="toc" aria-labelledby="toc-label">
+        <p class="toc__label" id="toc-label">このページ</p>
+        <ul>
+          <li><a href="#log">記録</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-11-間隔反復の復習キュー-今日の復習">12-26 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-25-各プロダクトの-feature-log-を集約した開発ログペー">12-26 branchead</a></li>
+          <li class="toc__sub"><a href="#log-20261226-走行後レポート-Issue-60">12-26 Cycload</a></li>
+          <li class="toc__sub"><a href="#log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加">12-25 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261225-Issue-22-プロダクト紹介にスクリーンショットと-試してみる-CTAを追加">12-25 branchead</a></li>
+          <li class="toc__sub"><a href="#log-20261225-Issue-53-公開ページの言語判定とログイン後のタイトル-ヘッダーの統一">12-25 Oyster</a></li>
+          <li><a href="#sources">このログについて</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="foot">
+      <p>© 2026 branchead</p>
+      <p>大阪</p>
+    </footer>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

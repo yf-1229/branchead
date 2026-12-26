@@ -8,7 +8,9 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| `index.html` | 唯一のページ。概要・数値 / プロダクト4件 / スタジオ / 連絡先（X・メール） |
+| `index.html` | トップページ。概要・数値 / プロダクト4件 / スタジオ / 連絡先（X・メール） |
+| `dev-log.html` | 開発ログページ。各プロダクトの `docs/feature-log.md` を日付順に集約した静的ページ（生成物） |
+| `tools/build_dev_log.py` | 開発ログページの生成スクリプト（後述） |
 | `404.html` | 404 ページ |
 | `assets/css/simple.css` | モノクロ罫線のスタイル（角丸・影・色なし）。固定ヘッダーと2カラム |
 | `assets/js/main.js` | 「このページ」の現在地表示と、連絡先・見出しリンクのコピー |
@@ -42,6 +44,27 @@
 - **バージョン番号と技術スタックは書かない。** 更新が速く、すぐ古くなるため
 - 文言は事実のみ。装飾・テーマ切替はなし
 - 固定ヘッダーは `prefers-reduced-motion` とスクロール位置を尊重し、見出しは `scroll-margin-top` でずらす
+
+## 開発ログページ（dev-log.html）
+
+各プロダクト（Oyster / Cycload / jouhou / branchead）のリポジトリにある
+`docs/feature-log.md` を集約し、日付の新しい順に表示する静的ページ。
+**生成物をコミットする方式**で、サイトの実行時には外部リポジトリに依存しない。
+
+更新手順:
+
+```sh
+# 各プロダクトの main ブランチから GitHub raw で取得して再生成する
+python3 tools/build_dev_log.py
+
+# 未マージ PR の内容も含めたいプロダクトがある場合はローカルファイルを指定する
+python3 tools/build_dev_log.py \
+  --set cycload=/path/to/cycload/docs/feature-log.md \
+  --set jouhou=/path/to/jouhou/docs/feature-log.md
+```
+
+生成された `dev-log.html` をコミットする。ページ内の「このログについて」に
+取得元・取得方法・生成日が記録される。
 
 ## ローカルで確認する
 
