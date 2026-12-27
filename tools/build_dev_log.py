@@ -65,6 +65,8 @@ SOURCES = {
 HEADING_RE = re.compile(r"^##\s+(\d{4}-\d{2}-\d{2})\s+—\s+(.+?)\s*$")
 LABEL_RE = re.compile(r"^-\s+\*\*([^*]+)\*\*\s*[:：]\s*(.+)$")
 BULLET_RE = re.compile(r"^-\s+(.+)$")
+EFFECT_SECTION_RE = re.compile(r"^#{3,}\s*利用理由への効果\s*$")
+ANY_HEADING_RE = re.compile(r"^#{1,6}\s")
 ISSUE_RE = re.compile(r"#(\d+)")
 
 
@@ -93,6 +95,7 @@ def parse_entries(text):
     """feature-log.md を (date, title, summary, effect, issue) のリストにパースする。"""
     entries = []
     current = None
+    in_effect_section = False
     for line in text.splitlines():
         m = HEADING_RE.match(line)
         if m:
@@ -106,8 +109,16 @@ def parse_entries(text):
                 "effect": "",
                 "issue": "",
             }
+            in_effect_section = False
             continue
         if current is None:
+            continue
+        if EFFECT_SECTION_RE.match(line):
+            # 旧形式（ラベルなし）の「### 利用理由への効果」セクション
+            in_effect_section = True
+            continue
+        if ANY_HEADING_RE.match(line):
+            in_effect_section = False
             continue
         m = LABEL_RE.match(line)
         if m:
@@ -122,9 +133,12 @@ def parse_entries(text):
                 current["issue"] = body
             continue
         m = BULLET_RE.match(line)
-        if m and not current["summary"] and not current["name"]:
-            # ラベルなし形式（branchead 本体の旧エントリなど）の最初の bullet を概要として使う
-            current["summary"] = m.group(1).strip()
+        if m:
+            if in_effect_section:
+                current["effect"] = (current["effect"] + " " + m.group(1).strip()).strip()
+            elif not current["summary"] and not current["name"]:
+                # ラベルなし形式（branchead 本体の旧エントリなど）の最初の bullet を概要として使う
+                current["summary"] = m.group(1).strip()
     if current:
         entries.append(current)
     for e in entries:
@@ -263,8 +277,7 @@ ENTRY = """            <li class="log__item" id="{id_}" data-product="{product_k
               </p>
               <h3 class="log__title">{title}</h3>
               {name}
-              <p class="log__sum">{summary}</p>
-              {effect}
+              {body}
             </li>"""
 
 SOURCE = """            <li>{display} — <a href="https://github.com/{repo}/blob/main/docs/feature-log.md">{repo}/docs/feature-log.md</a>（{how}、取得日 {gen_date}）</li>"""
@@ -340,8 +353,19 @@ def main():
         issue = f'<span class="log__issue">Issue {esc(e["issue"])}</span>' if e["issue"] else ""
         name = (f'<p class="log__name">機能名: {esc(e["name"])}</p>'
                 if e["name"] and e["name"] not in e["title"] else "")
-        effect = (f'<p class="log__effect">利用理由への効果: {esc(e["effect"])}</p>'
-                  if e["effect"] else "")
+        summary_html = esc(e["summary"] or "（概要の記載なし）")
+        if e["effect"]:
+            # 「利用理由への効果」を先頭の目立つ要約にし、技術的な概要は折りたたむ
+            body = (
+                f'<p class="log__effect">利用理由への効果: {esc(e["effect"])}</p>\n'
+                f'              <details class="log__details">\n'
+                f'                <summary>技術的な概要</summary>\n'
+                f'                <p class="log__sum">{summary_html}</p>\n'
+                f'              </details>'
+            )
+        else:
+            # 効果の記載がない旧項目は従来どおり概要を表示する
+            body = f'<p class="log__sum">{summary_html}</p>'
         items.append(ENTRY.format(
             id_=slugify(e["date"], e["title"]),
             product_key=esc(e["product_key"]),
@@ -351,8 +375,7 @@ def main():
             site=esc(e["site"]),
             title=esc(e["title"]),
             name=name,
-            summary=esc(e["summary"] or "（概要の記載なし）"),
-            effect=effect,
+            body=body,
         ))
         toc.append(f'          <li class="toc__sub"><a href="#{slugify(e["date"], e["title"])}">'
                    f'{esc(e["date"][5:])} {esc(e["product"])}</a></li>')
