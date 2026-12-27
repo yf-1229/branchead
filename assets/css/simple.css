@@ -483,15 +483,40 @@ code {
   overflow-wrap: break-word;
 }
 .log__name { margin-top: 4px; font-size: 12px; color: var(--ink-mid); }
-.log__sum,
-.log__effect {
+.log__sum {
   margin-top: 8px;
   max-width: 62ch;
   font-size: 13px;
   color: var(--ink-mid);
   overflow-wrap: break-word;
 }
-.log__effect { font-size: 12px; }
+/* 「利用理由への効果」は記録の先頭に置く目立つ要約。モノクロの左罫線で強調する。 */
+.log__effect {
+  margin-top: 8px;
+  max-width: 62ch;
+  padding-left: 10px;
+  border-left: 2px solid var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+/* 技術的な概要の折りたたみ。max-width と折り返しのみで構成し、モバイル幅で横スクロールしない。 */
+.log__details {
+  margin-top: 8px;
+  max-width: 62ch;
+}
+.log__details summary {
+  width: fit-content;
+  max-width: 100%;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-mid);
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+.log__details summary:hover { color: var(--ink); }
+.log__details .log__sum { margin-top: 6px; }
 
 /* ---------- 連絡先 ---------- */
 
