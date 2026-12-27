@@ -34,7 +34,7 @@
 
 - 冒頭: 何をしているスタジオか（大阪・1人・稼働中4件・料金無料）と数値4つ
 - プロダクト4件。どれも「一言で何か」「できること3つ」「サイト / GitHub へのリンク」だけ。料金は4件とも無料
-  - Oyster — oyster.branchead.com（チーム運営、無料β・先着5組織、GitHub: `oyster`）
+  - Oyster — oyster.branchead.com（チーム運営、無料β・自由登録、GitHub: `oyster`）
   - Cycload — cycload.branchead.com（自転車通行困難マップ、Android アプリも準備中、GitHub: `cycload`）
   - mask — mask.branchead.com（LLM に送る前に個人情報を置き換える CLI ツール、MIT、GitHub: `mask`）
   - jouhou — jouhou.branchead.com（情報Ⅰ を図解とデモで学ぶ学習サイト）

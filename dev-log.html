@@ -61,12 +61,12 @@
         <section aria-labelledby="log">
           <h2 id="log">記録<button class="anchor" type="button" data-anchor="log" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <div class="logfilter" role="group" aria-label="プロダクトで絞り込む">
-            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（38）</button>
-            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（8）</button>
+            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（39）</button>
+            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（9）</button>
             <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（8）</button>
             <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（13）</button>
             <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（9）</button>
-            <p class="logfilter__count" aria-live="polite">全 38 件を表示中</p>
+            <p class="logfilter__count" aria-live="polite">全 39 件を表示中</p>
           </div>
           <ol class="log">
             <li class="log__item" id="log-20261227-Issue-21-テーマ分類-分野をまたぐ横断分類" data-product="jouhou">
@@ -187,6 +187,21 @@
               <details class="log__details">
                 <summary>技術的な概要</summary>
                 <p class="log__sum">実験 <code>survey-design</code>（<code>/labs/survey-design</code>、<code>SurveyDesignLab</code>）に、真の値（例: 支持率50%）に対して表示結果（%とバー）が不足チェックの分だけずれるシミュレーション表示を追加した。既存の4チェックはそのままに、チェックを満たすたびにずれが減り、4つそろうと表示結果は真の値と一致する。どのチェックがどれだけずらしたかが一覧（チェック名と「±Nポイント」、合計のずれ）でわかり、「※ここでの数値は説明用の例です」の文言で教育的に誤った断定をしない形にした。計算は <code>src/labs/sim.ts</code> の純粋関数（<code>SURVEY_CHECK_BIASES</code> / <code>SURVEY_TRUE_RATE</code> / <code>simulateSurveyResult</code>）に切り出し、<code>tests/labs.test.ts</code> で単体テスト（4つそろえば一致・不足分だけずれる・0〜100に収まること・SSR描画と例示文言）を固定した。バーとラベルは flex の別アイテムとして配置し、モバイル幅でも重ならない。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261227-Oyster-の自由登録化に合わせて先着制限の表記を撤去" data-product="branchead">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Oyster の自由登録化に合わせて先着制限の表記を撤去</h3>
+              <p class="log__name">機能名: トップページ（index.html）と README.md の Oyster 表記の変更</p>
+              <p class="log__effect">利用理由への効果: 先着制限があるように見える表記がなくなり、「無料βで自由に登録できる」ことがトップページと README の両方から迷わず伝わるため、Oyster を試すかどうかの判断がしやすくなる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">Oyster 本体が自由登録化されたことに合わせ、index.html のプロダクト節冒頭の文を「料金は4件とも無料です。Oyster は無料βで、自由に登録できます。」に直し、Oyster のリンク行の注記を「無料β・自由登録」に変更した。README.md の Oyster 説明に残っていた先着制限の表記も「無料β・自由登録」に合わせて直した。無料β自体の表記は維持している。問い合わせ導線（種類選択つき mailto、X/メールリンク、コピーボタン、#products / #studio / #contact 等のアンカー）とデザイン（モノクロ罫線・既存クラスのみ、新規CSSなし）は変えていない。このログと dev-log.html に過去記録として残る当時の表記は履歴のため書き換えていない。</p>
               </details>
             </li>
             <li class="log__item" id="log-20261227-Issue-43-料金とサポート範囲の判断をトップページに明記" data-product="branchead">
@@ -676,6 +691,7 @@
           <li class="toc__sub"><a href="#log-20261227-Issue-12-誤答パターン診断">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-品質修正-Issue-30-33">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-27-アンケート設計実験に-偏りで結果がゆがむ-シミュレーション表示">12-27 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Oyster-の自由登録化に合わせて先着制限の表記を撤去">12-27 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-43-料金とサポート範囲の判断をトップページに明記">12-27 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-42-開発ログの各記録を-利用理由への効果-が先頭に来る読み物に再構">12-27 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-37-41-404ページの整備-画像の軽量化と配信見直し-文字色のコ">12-27 branchead</a></li>
