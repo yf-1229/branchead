@@ -61,12 +61,12 @@
         <section aria-labelledby="log">
           <h2 id="log">記録<button class="anchor" type="button" data-anchor="log" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <div class="logfilter" role="group" aria-label="プロダクトで絞り込む">
-            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（36）</button>
-            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（7）</button>
-            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（7）</button>
+            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（38）</button>
+            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（8）</button>
+            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（8）</button>
             <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（13）</button>
             <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（9）</button>
-            <p class="logfilter__count" aria-live="polite">全 36 件を表示中</p>
+            <p class="logfilter__count" aria-live="polite">全 38 件を表示中</p>
           </div>
           <ol class="log">
             <li class="log__item" id="log-20261227-Issue-21-テーマ分類-分野をまたぐ横断分類" data-product="jouhou">
@@ -189,6 +189,21 @@
                 <p class="log__sum">実験 <code>survey-design</code>（<code>/labs/survey-design</code>、<code>SurveyDesignLab</code>）に、真の値（例: 支持率50%）に対して表示結果（%とバー）が不足チェックの分だけずれるシミュレーション表示を追加した。既存の4チェックはそのままに、チェックを満たすたびにずれが減り、4つそろうと表示結果は真の値と一致する。どのチェックがどれだけずらしたかが一覧（チェック名と「±Nポイント」、合計のずれ）でわかり、「※ここでの数値は説明用の例です」の文言で教育的に誤った断定をしない形にした。計算は <code>src/labs/sim.ts</code> の純粋関数（<code>SURVEY_CHECK_BIASES</code> / <code>SURVEY_TRUE_RATE</code> / <code>simulateSurveyResult</code>）に切り出し、<code>tests/labs.test.ts</code> で単体テスト（4つそろえば一致・不足分だけずれる・0〜100に収まること・SSR描画と例示文言）を固定した。バーとラベルは flex の別アイテムとして配置し、モバイル幅でも重ならない。</p>
               </details>
             </li>
+            <li class="log__item" id="log-20261227-Issue-43-料金とサポート範囲の判断をトップページに明記" data-product="branchead">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #43（部分対応: 誰向け・実績は未確定のため対象外）</span>
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #43: 料金とサポート範囲の判断をトップページに明記</h3>
+              <p class="log__name">機能名: トップページ（index.html）への料金・サポート範囲の明記</p>
+              <p class="log__effect">利用理由への効果: ファーストビューの facts とプロダクト節で「料金は無料」、連絡先節で「サポートはメールとDMのみ」を迷わず確認でき、訪問者が問い合わせ前に抱く料金・対応範囲への不安を減らせる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">2026-12-27 の判断（branchead の料金は無料。サポートはメールとDMでの対応のみ）の2点を index.html に明記した。冒頭の facts に「料金 無料」を追加し、プロダクト節冒頭の「Oyster のみ無料β・先着5組織です。」を「料金は4件とも無料です。Oyster は無料β・先着5組織です。」に直した（Oyster のリンク行の「無料β・先着5組織」注記は維持）。連絡先節（#contact）には「サポートはメールと X の DM（ダイレクトメッセージ）での対応のみです。」を追記し、既存の X / メール導線と矛盾しない形にした。Issue #43（プロダクトごとの誰向け・料金／無料範囲・サポート範囲の明記）は、料金とサポート範囲だけが確定した部分対応であり、誰向け・実績は未確定のままなので今回は記載していない。返信目安・対応時間・受託可否など、判断に含まれない事柄も新たには書いていない。問い合わせ導線（種類選択つき mailto、X/メールリンク、コピーボタン、#products / #studio / #contact 等のアンカー）とデザイン（モノクロ罫線・既存クラスのみ、新規CSSなし）は変えていない。</p>
+              </details>
+            </li>
             <li class="log__item" id="log-20261227-Issue-42-開発ログの各記録を-利用理由への効果-が先頭に来る読み物に再構" data-product="branchead">
               <p class="log__meta">
                 <span class="tag">branchead</span>
@@ -292,6 +307,21 @@
               <details class="log__details">
                 <summary>技術的な概要</summary>
                 <p class="log__sum">グループ画面の「このグループはあなた 1 人です」バナーで、招待コードを既定でマスク表示 (••••••••) するようにした。「表示」ボタンで明示的に開いたときだけ平文表示し、「隠す」で再度マスクできる (表示/非表示トグル)。コピーボタンはマスク中でも従来どおり実際の招待コードをコピーする。設定＞メンバーの招待コード表示・再発行、承認制、認可・API・データ形式は一切変更していない。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-76-近くの報告が0件のとき最寄りの報告までの距離と導線を表示" data-product="cycload">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #76</span>
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #76: 近くの報告が0件のとき最寄りの報告までの距離と導線を表示</h3>
+              
+              <p class="log__effect">利用理由への効果: 報告が薄い地域でも「最寄りは約○km先」と次の一手が見えるため、空表示のまま離脱せず、そこまで走って確認・投稿しようという動機につながる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">「近くの報告」パネルで半径1.2km内の報告が0件のとき、既に取得済みの報告の中から最寄り1件を距離付きで空状態に提示し（「最寄りの報告は約{distance}先です」）、「最寄りの報告を見る」ボタンのタップで既存の <code>onSelect</code> と同じ挙動（パネルを閉じて地図をその報告へ移動しポップアップを開く）ができるようにした。取得済み範囲に報告が1件もない場合は従来どおり「この範囲に報告はありません」のみを表示する。最寄り算出は純粋関数 <code>nearestReport()</code> として <code>src/lib/nearbyReports.ts</code> に切り出し（座標不正は nearbyReports と同じく除外、情報報告も距離のみで対象、start_lat/start_lng を lat/lng より優先）、<code>src/lib/nearbyReports.test.ts</code> で0件・半径外のみ・座標不正・情報報告の扱いを単体テストで固定した。追加のAPIリクエストはなく、表示中の取得済み報告のみから計算する。文言は i18n 辞書に <code>nearby.emptyNearest</code> / <code>nearby.emptyNearestGo</code> を ja/en 両方で追加。既存の半径・件数・並び順・URL・API・投稿フローは変更していない。</p>
               </details>
             </li>
             <li class="log__item" id="log-20261227-Issue-61-一部-ルートに日没・市民薄明を重ねて表示" data-product="cycload">
@@ -646,6 +676,7 @@
           <li class="toc__sub"><a href="#log-20261227-Issue-12-誤答パターン診断">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-品質修正-Issue-30-33">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-27-アンケート設計実験に-偏りで結果がゆがむ-シミュレーション表示">12-27 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-43-料金とサポート範囲の判断をトップページに明記">12-27 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-42-開発ログの各記録を-利用理由への効果-が先頭に来る読み物に再構">12-27 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-37-41-404ページの整備-画像の軽量化と配信見直し-文字色のコ">12-27 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-66・-67・-69・-70-使い方文言の平易化-規約導線-決定事項">12-27 Oyster</a></li>
@@ -653,6 +684,7 @@
           <li class="toc__sub"><a href="#log-20261227-Issue-57-カレンダー購読-iCal-フィード">12-27 Oyster</a></li>
           <li class="toc__sub"><a href="#log-20261227-ルート遅延読み込みによる初期バンドル削減">12-27 Oyster</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-79-1人だけのグループの招待コードを既定でマスク表示">12-27 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-76-近くの報告が0件のとき最寄りの報告までの距離と導線を表示">12-27 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-61-一部-ルートに日没・市民薄明を重ねて表示">12-27 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-11-間隔反復の復習キュー-今日の復習">12-26 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-16-実験の体験記録と-体験済み-バッジ">12-26 jouhou</a></li>
