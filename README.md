@@ -66,6 +66,13 @@ python3 tools/build_dev_log.py \
 生成された `dev-log.html` をコミットする。ページ内の「このログについて」に
 取得元・取得方法・生成日が記録される。
 
+## ページを更新したとき
+
+- `index.html` / `dev-log.html` / `404.html` を更新したら、`sitemap.xml` の両URLの
+  `lastmod` を現在時刻（JST、例: `TZ=Asia/Tokyo date '+%Y-%m-%dT%H:%M:%S%:z'`）に更新する
+- `docs/feature-log.md` を更新したら、上の手順で `python3 tools/build_dev_log.py` を再実行して
+  `dev-log.html` を再生成し、そのぶんも `sitemap.xml` の `lastmod` を更新する
+
 ## ローカルで確認する
 
 ```sh

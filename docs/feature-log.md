@@ -1,5 +1,12 @@
 # 機能ログ
 
+## 2026-12-27 — Issue #37〜#41: 404ページの整備、画像の軽量化と配信見直し、文字色のコントラスト改善、セキュリティヘッダー追加、メタ・サイトマップ・開発ログ生成の整備
+
+- **機能名**: 404ページの導線整備 / 画像の最適化と未参照ファイルの配信除外 / 系列トークンのライト側文字色改善 / セキュリティヘッダー（_headers） / OGP・Twitterメタ・sitemap・ライブリージョンの整備
+- **概要**: (1) 404.html を favicon・CSS の絶対パス化と canonical 削除、トップ/プロダクト/開発ログ/連絡先への導線追加、スキップリンク＋main の tabindex="-1" 付与で他ページと揃えた（noindex は維持）。(2) Cycload のスクリーンショットを WebP（q75）優先・PNG（192色に量子化）フォールバックの `<picture>` にし、配信ページから参照のない fabcon.svg / gemini-svg.png / 未使用スクリーンショット5枚 / docs/ を理由コメント付きで .assetsignore に追加した（ファイルは削除せず、docs/ は tools/build_dev_log.py が GitHub raw / ローカルから読むため配信不要）。(3) 系列トークン series/tokens.css のライト側 --bh-mid を #737373 から #666666 に変更し（#f5f5f5 上で約5.2:1、WCAG AA 4.5:1 以上）、series/DESIGN.md のライト側の記述も追従した（ダーク側 #a3a3a3 は変更なし）。(4) リポジトリ直下に _headers を新設し /* へ CSP（default-src 'self' ほか全ディレクティブ）・nosniff・Referrer-Policy・Permissions-Policy・X-Frame-Options・COOP を設定した（HSTS と upgrade-insecure-requests は未設定）。(5) index.html と開発ログに og:image の実寸（1200x630・image/png・alt）と twitter:* メタを完備し、sitemap.xml の lastmod を更新、README に更新手順を追記、コピー完了をライブリージョン（aria-live="polite"）へ通知する処理とフッター年号の data-year 自動更新を追加した。料金・受託可否・返信目安など未確定の事実は文言に含めていない。
+- **利用理由への効果**: 404 からでも目的のページへ迷わず戻れ、画像の軽量化で表示が速くなり、本文文字色のコントラスト向上で読みやすくなる。セキュリティヘッダーで配信の安全性が上がり、OGP/Twitter メタの完備で共有時の見え方が整い、コピー完了が読み上げでも伝わるようになる。
+- **Issue**: #37, #38, #39, #40, #41
+
 ## 2026-12-26 — Issue #34 / #35 / #32: プロダクト紹介のテキストカード統一と公開状況の文言修正
 
 - **機能名**: プロダクト紹介カード（Oyster / mask / jouhou のテキストカード統一）

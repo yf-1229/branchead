@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>開発ログ — branchead</title>
-  <meta name="description" content="branchead の各プロダクト（Oyster / Cycload / mask / jouhou）の開発ログを日付の新しい順にまとめたページ。各プロダクトのリポジトリの docs/feature-log.md から生成しています。">
+  <meta name="description" content="branchead と各プロダクト（Oyster / Cycload / jouhou）の開発ログを日付の新しい順にまとめたページ。各プロダクトのリポジトリの docs/feature-log.md から生成しています。">
   <link rel="canonical" href="https://branchead.com/dev-log.html">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:type" content="website">
@@ -13,8 +13,16 @@
   <meta property="og:description" content="各プロダクトの開発ログを日付の新しい順にまとめたページ。">
   <meta property="og:url" content="https://branchead.com/dev-log.html">
   <meta property="og:image" content="https://branchead.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="branchead — Engineering Studio / Osaka">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="開発ログ — branchead">
+  <meta name="twitter:description" content="各プロダクトの開発ログを日付の新しい順にまとめたページ。">
+  <meta name="twitter:image" content="https://branchead.com/assets/img/og.png">
+  <meta name="twitter:image:alt" content="branchead — Engineering Studio / Osaka">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -25,6 +33,7 @@
 </head>
 <body>
   <a class="skip" href="#content">本文へ</a>
+  <p class="visually-hidden" id="live" aria-live="polite"></p>
 
   <div class="shell">
     <header class="head">
@@ -42,7 +51,7 @@
     </header>
 
     <div class="layout">
-      <main id="content">
+      <main id="content" tabindex="-1">
         <h1 class="title">開発ログ</h1>
         <p class="lede">
           各プロダクトの開発記録を、日付の新しい順にまとめています。
@@ -52,14 +61,134 @@
         <section aria-labelledby="log">
           <h2 id="log">記録<button class="anchor" type="button" data-anchor="log" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <div class="logfilter" role="group" aria-label="プロダクトで絞り込む">
-            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（19）</button>
-            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（5）</button>
-            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（5）</button>
-            <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（5）</button>
-            <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（4）</button>
-            <p class="logfilter__count" aria-live="polite">全 19 件を表示中</p>
+            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（30）</button>
+            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（6）</button>
+            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（6）</button>
+            <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（10）</button>
+            <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（8）</button>
+            <p class="logfilter__count" aria-live="polite">全 30 件を表示中</p>
           </div>
           <ol class="log">
+            <li class="log__item" id="log-20261227-Issue-21-テーマ分類-分野をまたぐ横断分類" data-product="jouhou">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #21</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #21: テーマ分類（分野をまたぐ横断分類）</h3>
+              
+              <p class="log__sum">4分野（society / network / programming / data）とは別に、10個のテーマ（デジタル表現・情報社会・モラル・情報デザイン・問題解決・ネットワーク・セキュリティ・プログラミング・アルゴリズム・コンピュータ・データ活用）を <code>src/lib/themes.ts</code> に定義し、各実験に <code>themeId</code> を付けた。分野ページに「テーマで探す」セクションを追加し、テーマチップから <code>/labs?theme=...</code> へ遷移できるようにした。実験一覧（<code>/labs</code>）にテーマフィルタを追加し、実験カード（ホーム・一覧・分野ページ共通）にテーマチップを表示した。テーマIDは URL クエリでも使うため kebab-case で固定し、<code>tests/themes.test.ts</code> で単体テストを固定した。</p>
+              <p class="log__effect">利用理由への効果: 「標本化・量子化・圧縮」のように分野をまたいで学びたい切り口で実験を一気に見つけられるため、興味のある話題から学習に入りやすくなる。</p>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-22-用語を34語に拡充" data-product="jouhou">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #22</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #22: 用語を34語に拡充</h3>
+              
+              <p class="log__sum">用語集（<code>src/content/terms.ts</code>）を計34語に拡充した（標本化・量子化・圧縮・解像度・個人情報・引用・バイト・16進数・プロトコル・DNS・NAT・認証・配列・関数・アルゴリズム・二分探索・計算量・相関・標準偏差・四分位・主キーなど）。各用語に図解IDと関連用語を付け、<code>tests/content.test.ts</code> の検証（ID重複なし・図解と関連用語の存在・計32語以上・各分野7語以上・必須用語の存在）を更新した。あわせて PM レビューの指摘を反映し、プロトコルの説明を「メールの送信にはSMTP」（SMTPは送信のみ）、NAT の説明に「厳密にはNAPT（IPマスカレード）と呼ばれる方式が広く使われる」の留保、標本化の説明を「標本化周波数が高い（取り出す間隔が細かい）ほど」と用語を整理した。</p>
+              <p class="log__effect">利用理由への効果: 用語の網羅性が上がり、演習で出てくる概念を用語ページから直接調べられるようになるため、解説を読んでいて知らない言葉が出てもその場で意味を確認できる。</p>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-23-実験一覧の検索・絞り込み" data-product="jouhou">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #23</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #23: 実験一覧の検索・絞り込み</h3>
+              
+              <p class="log__sum">実験一覧（<code>/labs</code>）にキーワード検索ボックスと分野・テーマ・体験済み/未体験のフィルタを追加した。検索はタイトル・概要・takeaway・テーマ名・分野名への部分一致で、空白（半角/全角）区切りの AND 条件。URL クエリ <code>?q= &amp; ?field= &amp; ?theme= &amp; ?status=done|undone</code> で直接開け、一覧の絞り込み状態を共有できる。解析・直列化・判定は <code>src/lib/labFilter.ts</code> の純粋関数（<code>parseLabFilter</code> / <code>serializeLabFilter</code> / <code>hasLabFilter</code> / <code>labsPath</code> / <code>queryTerms</code> / <code>labMatchesQuery</code> / <code>filterLabs</code>）に切り出し、field / theme / status はホワイトリスト検証（不正値は全件扱い）、<code>tests/labFilter.test.ts</code> で単体テストを固定した。あわせて PM レビューの指摘で、<code>parseLabFilter</code> の <code>q</code> に長さ上限（<code>LAB_QUERY_MAX</code> = 100文字、超過分は切り捨て）を設け、検索ボックスにも <code>maxLength</code> を付けた（テスト追加済み）。</p>
+              <p class="log__effect">利用理由への効果: 実験が増えても目的の実験をすぐ見つけられ、「未体験」だけに絞れば次に触る実験が一目でわかるため、学習の導線が短くなる。</p>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-24-運営者情報の明記" data-product="jouhou">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #24</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #24: 運営者情報の明記</h3>
+              
+              <p class="log__sum">サイト共通フッター（<code>src/components/AppLayout.tsx</code>）に「運営: branchead」（https://branchead.com への外部リンク、<code>target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;</code>）を追加し、既存の「本サイトは非公式の学習サイトです。大学入試センターとは関係ありません。」の注記はそのまま維持した。設定ページ（<code>/settings</code>）の「このサイトについて」に運営者情報として「jouhou は branchead の学習サイトであること」「branchead サイトへのリンク」「非公式であること（大学入試センター等とは関係ない）」を明記した。連絡先メール・住所・個人名など確認できない情報は記載していない。フッターは中央寄せのキャプション書体のままなのでモバイル幅でもレイアウトは崩れない。</p>
+              <p class="log__effect">利用理由への効果: サイトの運営者がどこか一目でわかるため、安心して学習記録を預けられる。</p>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-25-標本化実験の元の波形の視認性" data-product="jouhou">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #25</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #25: 標本化実験の元の波形の視認性</h3>
+              
+              <p class="log__sum">実験 <code>sampling-rate</code>（<code>src/labs/societyLabs.tsx</code> の <code>SamplingRateLab</code>）で、元の波を従来のヘアライン色（軸と同色）から <code>var(--color-secondary-label)</code>（灰色・文字と同等のコントラスト）の線幅2に変更し、軸はヘアラインの線幅1のままとした。標本点どうしを結ぶ線はアクセント色の線幅1・不透明度0.55と細く薄くし、元の波を隠さないようにした（標本点の円はアクセント色で維持）。viewBox を <code>0 0 320 112</code> に高くし、振幅を 36 として山谷がはっきり出るようにし、凡例の文字が波と重ならない位置（y=106）に置いた。凡例文言を実態に合わせて「灰色の線 = 元の波（1kHz） ／ 青い点 = 標本点（細い線で結んだ波）」とした。aria-label は実態のまま維持。演習図解 <code>q-soc-13</code>（<code>src/figures/society.tsx</code> の <code>SocFig13</code>）は元の波が MUTED（= <code>var(--color-secondary-label)</code>、文字として使われる濃さで軸のヘアラインと十分に区別できる）で描かれており読める状態のため変更しなかった。</p>
+              <p class="log__effect">利用理由への効果: 元の波・軸・標本点の3つがはっきり見分けられるため、「標本化が足りないと波形が崩れる」という標本化定理のポイントが視覚で納得できる。</p>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-37-41-404ページの整備-画像の軽量化と配信見直し-文字色のコ" data-product="branchead">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #37, #38, #39, #40, #41</span>
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #37〜#41: 404ページの整備、画像の軽量化と配信見直し、文字色のコントラスト改善、セキュリティヘッダー追加、メタ・サイトマップ・開発ログ生成の整備</h3>
+              <p class="log__name">機能名: 404ページの導線整備 / 画像の最適化と未参照ファイルの配信除外 / 系列トークンのライト側文字色改善 / セキュリティヘッダー（_headers） / OGP・Twitterメタ・sitemap・ライブリージョンの整備</p>
+              <p class="log__sum">(1) 404.html を favicon・CSS の絶対パス化と canonical 削除、トップ/プロダクト/開発ログ/連絡先への導線追加、スキップリンク＋main の tabindex=&quot;-1&quot; 付与で他ページと揃えた（noindex は維持）。(2) Cycload のスクリーンショットを WebP（q75）優先・PNG（192色に量子化）フォールバックの <code>&lt;picture&gt;</code> にし、配信ページから参照のない fabcon.svg / gemini-svg.png / 未使用スクリーンショット5枚 / docs/ を理由コメント付きで .assetsignore に追加した（ファイルは削除せず、docs/ は tools/build_dev_log.py が GitHub raw / ローカルから読むため配信不要）。(3) 系列トークン series/tokens.css のライト側 --bh-mid を #737373 から #666666 に変更し（#f5f5f5 上で約5.2:1、WCAG AA 4.5:1 以上）、series/DESIGN.md のライト側の記述も追従した（ダーク側 #a3a3a3 は変更なし）。(4) リポジトリ直下に _headers を新設し /* へ CSP（default-src &#x27;self&#x27; ほか全ディレクティブ）・nosniff・Referrer-Policy・Permissions-Policy・X-Frame-Options・COOP を設定した（HSTS と upgrade-insecure-requests は未設定）。(5) index.html と開発ログに og:image の実寸（1200x630・image/png・alt）と twitter:* メタを完備し、sitemap.xml の lastmod を更新、README に更新手順を追記、コピー完了をライブリージョン（aria-live=&quot;polite&quot;）へ通知する処理とフッター年号の data-year 自動更新を追加した。料金・受託可否・返信目安など未確定の事実は文言に含めていない。</p>
+              <p class="log__effect">利用理由への効果: 404 からでも目的のページへ迷わず戻れ、画像の軽量化で表示が速くなり、本文文字色のコントラスト向上で読みやすくなる。セキュリティヘッダーで配信の安全性が上がり、OGP/Twitter メタの完備で共有時の見え方が整い、コピー完了が読み上げでも伝わるようになる。</p>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-66・-67・-69・-70-使い方文言の平易化-規約導線-決定事項" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #66</span>
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #66・#67・#69・#70: 使い方文言の平易化、規約導線、決定事項削除、モバイル表示対策</h3>
+              
+              <p class="log__sum">(1) #66: /docs の利用者向け文言を内部用語 (環境変数名・API パス・権限キー・内部ステータス語) の混入がない平易な日本語に整え、<code>test/docs-internal-terms.test.ts</code> で docs.* 文言への内部情報混入を検出パターン限定で再発防止テストとして固定した。(2) #67: ログイン画面・登録画面の下部とアカウントメニューに、利用規約 (/terms) とプライバシーポリシー (/privacy) への導線を追加した。(3) #69: 決定事項の削除を「管理できるメンバー (manage) のみ」に明記し、<code>DELETE /api/decisions/:id</code> の認可 (権限キーによる 403) と監査ログ記録を <code>test/decision-delete.test.ts</code> で結合テスト化した。削除後も履歴から復元できることを確認ダイアログの文言に明示済み。(4) #70: モバイルでボタンラベルが 1 文字ずつ縦に折り返される問題と、タブ名が折り返されて切れる問題を対策した (ボタン/タブに <code>whiteSpace: nowrap</code>、タブ列を横スクロール化)。</p>
+              <p class="log__effect">利用理由への効果: /docs を読む見込み利用者が内部実装の匂いではなく製品の言葉で判断でき、登録前に規約・プライバシーへ届けることで安心してアカウントを作れる。決定事項は管理メンバーだけが削除でき、誤操作しても履歴から戻せることが明示される。モバイルでもボタン名・タブ名が読める形で表示され、操作の見落としが減る。</p>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-72・-73・-74・-54・-63-公開トップ是正-ErrorBo" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #72</span>
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #72・#73・#74・#54・#63: 公開トップ是正、ErrorBoundary、PWA 対応、空状態の価値文、タスク行のグループ名</h3>
+              
+              <p class="log__sum">(1) #72: ログイン前トップページのデモが現実離れしていたのを是正した。架空の英語名・固定日付・Notion 外部リンクを、日本語の担当者名・相対的な日付 (&quot;今週土曜&quot; など)・アプリ内で完結する議事録 (決定事項/タスクのチップ表示) に置き換え、アンケートのデモセクションを追加した。(2) #73: React ツリー全体を <code>src/client/ErrorBoundary.tsx</code> (新規) で囲み、レンダリング例外時にクラッシュ画面の代わりに「再読み込み」導線のあるエラー画面を表示するようにした。(3) #74: PWA 対応として <code>public/manifest.webmanifest</code> とアイコン (<code>public/icon-192.png</code>・<code>public/icon-512.png</code>) を追加し、<code>index.html</code> に manifest と theme-color のメタタグを挿入した。(4) #54 残件: 決定事項 / イベント / ファイル / 議事録の「〜はまだありません」だけの空状態に、その機能で何が嬉しいかの一文を添えた (権限に関わらず読める中立文言で、作成を促す表現にはしていない)。既に説明がある画面は未変更。(5) #63 残件: /home の「自分のタスク」各行に所属グループ名を小さく表示。既取得のグループ一覧から引くだけで新しい API はなく、グループが引けない場合は非表示。クリックでボードへ遷移する挙動は維持し、モバイル幅でも caption 1 行の追加なので折り返しで崩れない。</p>
+              <p class="log__effect">利用理由への効果: トップページのデモが「自分たちのチームでもこう見える」と想像できる具体例になり、導入判断の手応えが増す。アプリが予期せぬエラーで真っ白になる事故を減らし、インストール可能な PWA としてスマホのホーム画面からも開けるようになる。空の画面でも「ここに何を残せるか」が伝わることで、初回利用時の迷いが減る。ホームのタスク行にグループ名が添うことで、複数グループにまたがるタスクでも「どのグループの話か」が一目でわかる。</p>
+            </li>
+            <li class="log__item" id="log-20261227-Issue-57-カレンダー購読-iCal-フィード" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                <span class="log__issue">Issue #57</span>
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #57: カレンダー購読 (iCal) フィード</h3>
+              
+              <p class="log__sum">各ユーザーが自分の予定を iCal (RFC 5545) 形式の購読 URL で外部カレンダー (Google カレンダーなど) に取り込める機能を追加した。管理 API はログイン必須の自分の分のみで、発行 (POST) は平文トークンを一度だけ返し DB には SHA-256 ハッシュのみ保存、再生成すると旧 URL は 404 になり、無効化 (DELETE) で購読自体が止まる。フィード本体は認証不要だが、照合失敗は存在有無を漏らさないよう一律 404 で、返すのは自分が参加中 (active) のグループの未削除イベント (過去 30 日〜未来 1 年、最大 500 件) だけ。連携タブに「カレンダー購読（iCal）」セクションを追加し、状態表示 (未発行/発行済み+発行日)・発行/再生成・無効化 (確認ダイアログ) を実装。購読 URL は発行直後のみ表示・コピーでき、再表示不可・URL を知る人は予定を見られる旨・再生成で旧 URL が無効になる旨を明記した。iCal の UID ドメインは新サービス名の @oyster.branchead.com とした。あわせて /docs にアンケート分析の節と iCal 購読手順を追記した。</p>
+              <p class="log__effect">利用理由への効果: チームの予定を普段使いのカレンダーアプリからも確認できるようになり、「Oyster を開かないと予定が見えない」不便が減る。購読 URL はハッシュ保存・一度きりの表示・一律 404 で漏えいリスクを抑えつつ、URL を知る人だけが見られる仕組みを明示することで安心して共有できる。ガイドにアンケート分析と購読手順が加わることで、ログイン前の検討者にも機能の全体像が伝わる。</p>
+            </li>
+            <li class="log__item" id="log-20261227-ルート遅延読み込みによる初期バンドル削減" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">ルート遅延読み込みによる初期バンドル削減</h3>
+              
+              <p class="log__sum">ルート単位のページコンポーネント (Docs / GroupView / HomeHub / Legal / Login / Signup / Preview / Pricing) を <code>React.lazy</code> + 動的 <code>import()</code> で遅延読み込みにし、初期バンドルには公開トップ (<code>HomePage</code>) とアプリシェルだけを残すようにした。初期エントリ (<code>dist/client/assets/index-*.js</code>) は gzip 約 538kB → 約 131kB (410.75kB raw / gzip 130.71kB) に縮小。遅延チャンクの読み込み中は既存の <code>Loading</code> を Suspense フォールバックに表示し、チャンク取得失敗時は <code>main.tsx</code> の <code>ErrorBoundary</code> が復旧画面を表示する。</p>
+              <p class="log__effect">利用理由への効果: 初回表示に必要な転送量が約 4 分の 1 になり、公開トップを開くまでの待ち時間とモバイル回線の負担が減る。ログイン前の検討者が最初に触るトップページが軽いことが、第一印象と離脱率の改善につながる。</p>
+            </li>
             <li class="log__item" id="log-20261226-Issue-11-間隔反復の復習キュー-今日の復習" data-product="jouhou">
               <p class="log__meta">
                 <span class="tag">jouhou</span>
@@ -240,6 +369,18 @@
               <p class="log__sum">ルートプランナーに出発地点・目的地の地名入力欄を追加した。検索はメニューの「場所を探す」と同じ <code>PlaceSearchField</code>（<code>src/components/PlaceSearchField.tsx</code>）を再利用し、ジオコーディングは既存の <code>searchPlaces</code>（Worker の Nominatim プロキシ、回数制限つき）のみを通すため、ブラウザから直接ジオコーダを呼ばない。2点未満の選択時はシートに直接表示し、2点以上になると設定 <code>&lt;details&gt;</code> 内へ移動し、どの段階でも地名で出発地・目的地を変更できる。結果を選ぶと候補リストは閉じ（クエリ文字列は保持）、選択した地点は <code>src/lib/routeFill.ts</code> の <code>setRouteEndpoint</code> で反映される。start はユーザー点がなければ先頭に追加、あれば先頭のユーザー点を置換（経由点・目的地は不動）、end は start がないと拒否され、start のみなら追加、2点以上なら末尾のユーザー点を置換。auto filler の再展開（1km超の間隔の補完）・30m以内の重複拒否・50点上限はタップと同じ規約で、拒否時は元のリストが不変。<code>setRouteEndpoint</code> は <code>src/lib/routeFill.test.ts</code> でテスト。追加文言は i18n 辞書に ja/en 両方を追加。既存機能・データ・API・URL の互換性は維持し、「場所を探す」シートの選択で閉じる挙動は変更していない。</p>
               <p class="log__effect">利用理由への効果: 地図をポインタで探さなくても「自宅から○○公園まで」のような実生活の地名でルートを作れるため、ルート作成の最初の一歩の手間が減り、サイクリストが実際に走る区間の報告・確認に進みやすくなる。</p>
             </li>
+            <li class="log__item" id="log-20261226-Issue-72-68-73-74-投稿前確認カード-トップバー検索-検索結果の" data-product="cycload">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-26">2026-12-26</time>
+                <span class="log__issue">Issue #72</span>
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #72, #68, #73, #74: 投稿前確認カード／トップバー検索／検索結果の短縮／移動中ローディング表示</h3>
+              
+              <p class="log__sum">4つの改善をまとめて行った。(1) #72: 道路投稿フォーム（ReportModal）の見出しに「選んだ区間（地点）のプレビュー」確認カードを追加した。選んだ区間・地点をタイルなしの模式図 SVG（正規化した形状を一様スケールで描画し、北を上にした北印付き）と始点・終点の座標テキストで表示し、誤タップに投稿前に気づけるようにした。正規化ロジックは純粋関数として <code>src/lib/previewGeometry.ts</code>（<code>validLatLngs</code> / <code>previewShape</code> / <code>previewViewPoint</code> / <code>formatCoordPair</code>）に切り出し、<code>src/lib/previewGeometry.test.ts</code> でテストしている。カードは1行構成で、320px幅ではプレビューと余白を縮めてフォームのアクションが折り返されないようにした（index.css）。(2) #68: トップバー（float-bar）に「場所を探す」の検索ボタンを直接追加し、「…」メニュー以外からも開けるようにした。シートを閉じたときのフォーカスは、トップバーボタンから開いた場合はそのボタンへ、メニューから開いた場合はメニューボタンへ戻す（float-bar の再マウント後に effect でフォーカスする方式）。あわせて 400px 以下の幅でボタンを 44px・ワードマークを小さくして横溢れを防いだ。さらに初回案内カード（intro カード）にも「場所を探す」ボタンを副導線として追加し、トップバーのボタンやメニュー以外からも場所検索を開けるようにした。(3) #73: 場所検索（Worker の Nominatim プロキシ）の結果表示名を <code>shortenDisplayName</code>（<code>worker/geocode.ts</code>）で短縮した。郵便番号（〒付き含む）と国名（日本／Japan／Nippon）を除去し、重複パーツを畳み込み、5パーツを超える長い住所は先頭の施設名と末尾の市区町村・都道府県を残して中間を間引く。短縮で空になった場合のみ元の表示名をそのまま使う。<code>worker/geocode.test.ts</code> に短縮のテストを追加した。(4) #74: 地図の facade の flyTo（検索ジャンプなど）中に、地図上部へ小さなローディングチップ（初期ロードカードと同じ見た目・<code>role=&quot;status&quot;</code>・pointer-events none）を表示し、<code>idle</code> イベントまたは8秒タイマーで消す。手動パンでは出さず、タイマーとリスナーは次の flyTo・アンマウント時に確実に破棄する。追加文言はいずれも i18n 辞書（<code>form.previewRoad</code> / <code>form.previewPlace</code> / <code>form.previewEmpty</code> / <code>form.coordsStretch</code> / <code>form.coordsPlace</code> など）に ja/en 両方を追加。既存機能・データ・API・URL の互換性は維持。</p>
+              <p class="log__effect">利用理由への効果: (1) により投稿前に「本当にこの区間・地点か」を図と座標で確認できるため、誤タップのまま投稿してしまう不安が減り、安心して投稿できる。(2) により検索がトップバーから一発で開けるため、「近くの様子を確認する」最初の一手の手間が減る。(3) により検索結果の長い住所表示が短く読みやすくなり、候補の違いが一目でわかる。(4) により検索ジャンプ後のタイル待ちが「読み込み中」と可視化され、地図が固まったように見える時間への不安が減る。</p>
+            </li>
             <li class="log__item" id="log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加" data-product="jouhou">
               <p class="log__meta">
                 <span class="tag">jouhou</span>
@@ -295,14 +436,14 @@
           <h2 id="sources">このログについて<button class="anchor" type="button" data-anchor="sources" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <p>
             このページは <code>tools/build_dev_log.py</code> で生成した静的ページです
-            （生成日: 2026-12-26）。実行時に外部リポジトリを参照しません。
+            （生成日: 2026-12-27）。実行時に外部リポジトリを参照しません。
             取得元と取得方法は以下のとおりです。
           </p>
           <ul class="points">
-            <li>branchead — <a href="https://github.com/yf-1229/branchead/blob/main/docs/feature-log.md">yf-1229/branchead/docs/feature-log.md</a>（このリポジトリの docs/feature-log.md、取得日 2026-12-26）</li>
-            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（GitHub main (yf-1229/cycload)、取得日 2026-12-26）</li>
-            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（GitHub main (yf-1229/jouhou)、取得日 2026-12-26）</li>
-            <li>Oyster — <a href="https://github.com/yf-1229/oyster/blob/main/docs/feature-log.md">yf-1229/oyster/docs/feature-log.md</a>（GitHub main (yf-1229/oyster)、取得日 2026-12-26）</li>
+            <li>branchead — <a href="https://github.com/yf-1229/branchead/blob/main/docs/feature-log.md">yf-1229/branchead/docs/feature-log.md</a>（このリポジトリの docs/feature-log.md、取得日 2026-12-27）</li>
+            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（GitHub main (yf-1229/cycload)、取得日 2026-12-27）</li>
+            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（GitHub main (yf-1229/jouhou)、取得日 2026-12-27）</li>
+            <li>Oyster — <a href="https://github.com/yf-1229/oyster/blob/main/docs/feature-log.md">yf-1229/oyster/docs/feature-log.md</a>（GitHub main (yf-1229/oyster)、取得日 2026-12-27）</li>
           </ul>
           <p>
             最新の記録は各リポジトリの <code>docs/feature-log.md</code> が正です。
@@ -321,6 +462,16 @@
         <p class="toc__label" id="toc-label">このページ</p>
         <ul>
           <li><a href="#log">記録</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-21-テーマ分類-分野をまたぐ横断分類">12-27 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-22-用語を34語に拡充">12-27 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-23-実験一覧の検索・絞り込み">12-27 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-24-運営者情報の明記">12-27 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-25-標本化実験の元の波形の視認性">12-27 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-37-41-404ページの整備-画像の軽量化と配信見直し-文字色のコ">12-27 branchead</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-66・-67・-69・-70-使い方文言の平易化-規約導線-決定事項">12-27 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-72・-73・-74・-54・-63-公開トップ是正-ErrorBo">12-27 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Issue-57-カレンダー購読-iCal-フィード">12-27 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261227-ルート遅延読み込みによる初期バンドル削減">12-27 Oyster</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-11-間隔反復の復習キュー-今日の復習">12-26 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-16-実験の体験記録と-体験済み-バッジ">12-26 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-18-ホームに-今日やること-ブロックを集約">12-26 jouhou</a></li>
@@ -336,6 +487,7 @@
           <li class="toc__sub"><a href="#log-20261226-Issue-65-道路投稿フォームに選択区間の距離・点数を表示">12-26 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-67-走行後レポート-GPXから走行後の道路投稿へ">12-26 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-64-ルート作成で出発地点・目的地を地名で入力">12-26 Cycload</a></li>
+          <li class="toc__sub"><a href="#log-20261226-Issue-72-68-73-74-投稿前確認カード-トップバー検索-検索結果の">12-26 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261225-Issue-8-演習一覧に-未回答だけ-間違えた問題だけ-の絞り込みを追加">12-25 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261225-Issue-22-プロダクト紹介にスクリーンショットと-試してみる-CTAを追加">12-25 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261225-Issue-53-公開ページの言語判定とログイン後のタイトル-ヘッダーの統一">12-25 Oyster</a></li>
@@ -346,7 +498,7 @@
     </div>
 
     <footer class="foot">
-      <p>© 2026 branchead</p>
+      <p>© <span data-year>2026</span> branchead</p>
       <p>大阪</p>
     </footer>
   </div>
