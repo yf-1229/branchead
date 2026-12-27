@@ -43,7 +43,7 @@ expression.
 | `--bh-surface-alt` | `#fafafa` | Sidebar background, subtle card variant, input resting state |
 | `--bh-ink` | `#0a0a0a` | Primary text, headings, button labels, icon strokes |
 | `--bh-ink-soft` | `#171717` | Filled button backgrounds, secondary text on light surfaces |
-| `--bh-mid` | `#737373` | Muted body text, placeholder text, helper labels, icon fills at rest |
+| `--bh-mid` | `#666666` | Muted body text, placeholder text, helper labels, icon fills at rest |
 | `--bh-hairline` | `#e5e5e5` | Borders, input outlines, card edges, badge outlines |
 | `--bh-ember` | `#e7000b` | Decorative mark only (logo). Not a status color |
 
@@ -226,8 +226,8 @@ navigation reads as a distinct layer without a divider.
 
 ### Stat Block
 
-Label in 12–14px uppercase `#737373`, value in 30–48px weight 600 `#0a0a0a` with tight
-tracking. Comparison text in 14px `#737373`. Typographic scale alone establishes the metric.
+Label in 12–14px uppercase `#666666`, value in 30–48px weight 600 `#0a0a0a` with tight
+tracking. Comparison text in 14px `#666666`. Typographic scale alone establishes the metric.
 
 ### Destructive Action
 
@@ -250,7 +250,7 @@ Text or icon in `#e7000b`. UI error states may use an accessibility-tuned red in
 - Do not introduce chromatic brand colors beyond `#e7000b`.
 - Do not use radius values other than 6 / 10 / 18 / 24px.
 - Do not skip the 1px hairline border on cards.
-- Do not set body text below 14px or above `#737373` lightness.
+- Do not set body text below 14px or above `#666666` lightness.
 - Do not apply gradients, coloured shadows, or accent fills.
 - Do not use letter-spacing wider than 0.06em or tighter than -0.05em.
 
@@ -291,7 +291,7 @@ deviation test must list them explicitly instead of flagging them.
 
 Minimal imagery — the system is almost entirely UI. No hero photography, no illustrations,
 no decorative graphics. Icons are thin-stroke geometric marks at 1.5–2px stroke weight in
-`#0a0a0a` or `#737373`, used sparingly as functional cues.
+`#0a0a0a` or `#666666`, used sparingly as functional cues.
 
 ## Agent Prompt Guide
 
@@ -300,17 +300,17 @@ no decorative graphics. Icons are thin-stroke geometric marks at 1.5–2px strok
 - Canvas/background: `#f5f5f5`
 - Card/surface: `#ffffff`
 - Primary text: `#0a0a0a`
-- Muted text: `#737373`
+- Muted text: `#666666`
 - Border: `#e5e5e5`
 - Primary action: `#171717`
 - Destructive / mark: `#e7000b`
 
 **Example Component Prompts**
 
-1. Dashboard stat card: white (`#ffffff`), 24px radius, 1px solid `#e5e5e5`, `--bh-shadow-card`, 20px padding. Label 12px uppercase `#737373`, value 36px Geist weight 600 `#0a0a0a` with -0.025em tracking.
+1. Dashboard stat card: white (`#ffffff`), 24px radius, 1px solid `#e5e5e5`, `--bh-shadow-card`, 20px padding. Label 12px uppercase `#666666`, value 36px Geist weight 600 `#0a0a0a` with -0.025em tracking.
 2. Filled dark button: `#0a0a0a` background, `#fafafa` text, no border, 18px radius, padding 0 12px, 14px Geist weight 500, height 36px. No shadow.
 3. Ghost secondary button: `#f5f5f5` background, `#0a0a0a` text, no border, 18px radius, same dimensions as the filled button.
-4. Input field: `#f5f5f5` background, `#0a0a0a` text, placeholder `#737373`, no border at rest, 18px radius, padding 8px 10px, 14px weight 400. Focus: 1px solid `#e5e5e5`.
+4. Input field: `#f5f5f5` background, `#0a0a0a` text, placeholder `#666666`, no border at rest, 18px radius, padding 8px 10px, 14px weight 400. Focus: 1px solid `#e5e5e5`.
 5. Badge: `#171717` background, `#fafafa` text, 18px radius, padding 2px 8px, 12px Geist weight 500.
 
 ## Design Philosophy

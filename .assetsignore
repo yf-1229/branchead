@@ -17,3 +17,14 @@ wrangler.jsonc
 # Wranglerのキャッシュ・一時ファイル
 .wrangler
 node_modules
+# 未参照のブラウザ拡張用アイコン・外部サービスのマーク（配信ページからの参照なし）
+fabcon.svg
+gemini-svg.png
+# 未参照のスクリーンショット素材（index.html からは cycload-home.webp/.png・oclabo-icon.png・mask-icon.svg・jouhou-icon.svg のみ参照。再撮影時の差し替え用にファイルは残す）
+screenshots/home-home.png
+screenshots/home-icon.svg
+screenshots/cycload-icon.svg
+screenshots/mask-home.png
+screenshots/jouhou-home.png
+# 開発ログの生成元。tools/build_dev_log.py が GitHub raw / ローカルファイルから読むため、配信ページ（/docs/...）への参照・取得はなし
+docs

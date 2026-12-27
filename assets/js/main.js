@@ -42,16 +42,25 @@
 
   const doc = document;
 
+  /* スクリーンリーダーへのライブリージョン通知。
+     連続した通知を確実に読み上げさせるため、一度空にしてから設定する。 */
+  const live = doc.getElementById('live');
+  const announce = (message) => {
+    if (!live) return;
+    live.textContent = '';
+    window.setTimeout(() => { live.textContent = message; }, 50);
+  };
+
   const copyText = async (text) => {
     try {
       await navigator.clipboard.writeText(text);
       return true;
     } catch (_) {
+      // CSP style-src 'self' ではインライン style が使えないためクラスで隠す
       const temp = doc.createElement('textarea');
       temp.value = text;
       temp.setAttribute('readonly', '');
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
+      temp.classList.add('visually-hidden');
       doc.body.appendChild(temp);
       temp.select();
       try { doc.execCommand('copy'); } catch (__) { /* 無視 */ }
@@ -129,6 +138,7 @@
       if (!text) return;
       await copyText(text);
       flash(button, button.querySelector('span') || button);
+      announce('コピーしました');
     });
   });
 
@@ -141,6 +151,7 @@
       await copyText(url);
       button.classList.add('is-copied');
       window.setTimeout(() => button.classList.remove('is-copied'), 1200);
+      announce('セクションへのリンクをコピーしました');
     });
   });
 
@@ -176,6 +187,11 @@
       btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
     });
   }
+
+  /* ---------- フッターの年号を現在年に ---------- */
+  doc.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
 
   /* ---------- 問い合わせの種類に応じた mailto（index.html のみ） ---------- */
   const inqMail = doc.getElementById('inq-mail');

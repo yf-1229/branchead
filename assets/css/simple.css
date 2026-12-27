@@ -30,7 +30,9 @@
 :root {
   --paper: #f5f5f5;
   --ink: #171717;
-  --ink-mid: #737373;
+  /* --ink-mid は本文などの文字に使う（#f5f5f5 上で 5.27:1）。 */
+  --ink-mid: #666666;
+  /* --ink-faint は装飾専用（罫・マークなど）。文字には使わない（#f5f5f5 上で 2.32:1 のため）。 */
   --ink-faint: #a3a3a3;
   --line: #171717;
   --line-soft: #e5e5e5;
@@ -73,6 +75,21 @@ img, svg { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+/* スキップリンクで本文へ移ったときは大きなアウトラインを出さない */
+main:focus { outline: none; }
+
+/* 視覚的に隠す（読み上げ用ライブリージョン、コピーのフォールバック用） */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 .skip {
   position: absolute;
@@ -134,6 +151,8 @@ img, svg { display: block; max-width: 100%; }
   letter-spacing: .06em;
   color: var(--ink-mid);
 }
+/* タップ領域を約40px確保する（見た目のテキスト位置は中央揃えのまま） */
+.head__nav a { padding: 10px 0; }
 .head__nav a:hover { color: var(--ink); text-decoration: none; }
 
 /* 罫線の交点に打つ鋲。シェルが画面幅いっぱいのときは外へ出ないよう消す。 */
@@ -244,11 +263,11 @@ h2 {
 }
 
 .anchor {
-  margin-left: 8px;
-  padding: 0;
+  margin-left: 0;
+  padding: 6px 8px;
   border: 0;
   background: none;
-  color: var(--ink-faint);
+  color: var(--ink-mid);
   font-size: 15px;
   font-weight: 400;
   cursor: pointer;
@@ -337,21 +356,25 @@ main > section > p {
   font-size: 12px;
   letter-spacing: .01em;
 }
-.links a {
-  border-bottom: 1px solid var(--line-soft);
-  padding-bottom: 1px;
+/* タップ領域を約40px確保するため padding を付ける。下線は border ではなく
+   text-decoration にして、padding を付けても文字のすぐ下に留める。 */
+.links a:not(.try) {
+  padding: 9px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--line-soft);
+  text-underline-offset: .18em;
 }
-.links a:hover { border-bottom-color: var(--ink); text-decoration: none; }
+.links a:not(.try):hover { text-decoration-color: var(--ink); }
 .links__sub { color: var(--ink-mid); }
 .links .note {
   font-size: 11px;
   color: var(--ink-mid);
 }
 
-/* 「試してみる」導線。コピーボタンと同じモノクロの枠線。 */
+/* 「試してみる」導線。コピーボタンと同じモノクロの枠線。タップ領域約40px。 */
 .links .try {
   border: 1px solid var(--line);
-  padding: 3px 10px;
+  padding: 9px 12px;
   line-height: 1.6;
   transition: background-color .15s ease, color .15s ease;
 }
@@ -438,10 +461,12 @@ code {
 }
 .log__date { font-variant-numeric: tabular-nums; }
 .log__site {
-  border-bottom: 1px solid var(--line-soft);
-  padding-bottom: 1px;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--line-soft);
+  text-underline-offset: .18em;
 }
-.log__site:hover { border-bottom-color: var(--ink); text-decoration: none; }
+.log__site:hover { text-decoration-color: var(--ink); }
 
 /* 記録のプロダクト別絞り込み。選択状態は aria-pressed と見た目の両方で示す。 */
 .logfilter {
@@ -454,7 +479,7 @@ code {
 .logfilter__btn {
   border: 1px solid var(--line-soft);
   background: transparent;
-  padding: 4px 12px;
+  padding: 10px 12px;
   font-size: 12px;
   letter-spacing: .04em;
   line-height: 1.6;
@@ -518,6 +543,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 8px 4px 8px 0;
   font-size: 13px;
   color: var(--ink-mid);
   cursor: pointer;
@@ -557,7 +583,7 @@ code {
   margin-left: auto;
   border: 1px solid var(--line);
   background: transparent;
-  padding: 5px 12px;
+  padding: 10px 12px;
   font-size: 10px;
   letter-spacing: .1em;
   cursor: pointer;
@@ -582,16 +608,17 @@ code {
   padding-bottom: 10px;
   font-size: 10px;
   letter-spacing: .13em;
-  color: var(--ink-faint);
+  color: var(--ink-mid);
 }
 .toc ul {
   display: flex;
   flex-direction: column;
   border-left: 1px solid var(--line-soft);
 }
+/* タップ領域を約40px確保する */
 .toc a {
   display: block;
-  padding: 3px 0 3px 12px;
+  padding: 10px 0 10px 12px;
   margin-left: -1px;
   border-left: 1px solid transparent;
   color: var(--ink-mid);
@@ -639,12 +666,8 @@ code {
   font-size: 14px;
   color: var(--ink-mid);
 }
-.notfound__link {
-  display: inline-block;
-  margin-top: 24px;
-  font-size: 13px;
-  border-bottom: 1px solid var(--line-soft);
-}
+/* 404 の導線は既存の .links を使う（404専用の見た目は持たない） */
+.notfound .links { margin-top: 24px; }
 
 /* ---------- Reduced motion ---------- */
 

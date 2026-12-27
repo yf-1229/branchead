@@ -154,7 +154,7 @@ PAGE = """<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>開発ログ — branchead</title>
-  <meta name="description" content="branchead の各プロダクト（Oyster / Cycload / mask / jouhou）の開発ログを日付の新しい順にまとめたページ。各プロダクトのリポジトリの docs/feature-log.md から生成しています。">
+  <meta name="description" content="branchead と各プロダクト（Oyster / Cycload / jouhou）の開発ログを日付の新しい順にまとめたページ。各プロダクトのリポジトリの docs/feature-log.md から生成しています。">
   <link rel="canonical" href="https://branchead.com/dev-log.html">
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:type" content="website">
@@ -163,8 +163,16 @@ PAGE = """<!doctype html>
   <meta property="og:description" content="各プロダクトの開発ログを日付の新しい順にまとめたページ。">
   <meta property="og:url" content="https://branchead.com/dev-log.html">
   <meta property="og:image" content="https://branchead.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="branchead — Engineering Studio / Osaka">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="開発ログ — branchead">
+  <meta name="twitter:description" content="各プロダクトの開発ログを日付の新しい順にまとめたページ。">
+  <meta name="twitter:image" content="https://branchead.com/assets/img/og.png">
+  <meta name="twitter:image:alt" content="branchead — Engineering Studio / Osaka">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -175,6 +183,7 @@ PAGE = """<!doctype html>
 </head>
 <body>
   <a class="skip" href="#content">本文へ</a>
+  <p class="visually-hidden" id="live" aria-live="polite"></p>
 
   <div class="shell">
     <header class="head">
@@ -192,7 +201,7 @@ PAGE = """<!doctype html>
     </header>
 
     <div class="layout">
-      <main id="content">
+      <main id="content" tabindex="-1">
         <h1 class="title">開発ログ</h1>
         <p class="lede">
           各プロダクトの開発記録を、日付の新しい順にまとめています。
@@ -235,7 +244,7 @@ PAGE = """<!doctype html>
     </div>
 
     <footer class="foot">
-      <p>© 2026 branchead</p>
+      <p>© <span data-year>2026</span> branchead</p>
       <p>大阪</p>
     </footer>
   </div>

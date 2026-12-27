@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 — branchead</title>
   <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://branchead.com/">
   <meta name="theme-color" content="#f5f5f5">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/simple.css">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/simple.css">
 </head>
 <body>
+  <a class="skip" href="#content">本文へ</a>
+
   <div class="shell">
     <header class="head">
       <div class="head__inner">
@@ -19,10 +20,15 @@
         <i class="rivet rivet--br" aria-hidden="true"></i>
       </div>
     </header>
-    <main class="notfound">
+    <main class="notfound" id="content" tabindex="-1">
       <h1 class="notfound__head">404</h1>
       <p class="notfound__text">ページが見つかりません。URL をご確認ください。</p>
       <p><a class="notfound__link" href="/">branchead.com へ戻る</a></p>
+      <p class="links">
+        <a href="/#products">プロダクト</a>
+        <a href="/dev-log.html">開発ログ</a>
+        <a href="/#contact">連絡先</a>
+      </p>
     </main>
   </div>
 </body>
