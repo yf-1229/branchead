@@ -1,6 +1,8 @@
 /* =========================================================
    branchead — docs sheet
-   罫線・モノクロのみ。角丸・影・色なし。
+   罫線3段階（strong / line / faint）・モノクロのみ。影・色なし。
+   角丸は 面8 / 操作6 / 小4（:root の --r-surface / --r-control / --r-small
+   で一元管理。直書きしない。円形が意味を持つものは対象外）。
    系列トークン: #f5f5f5 / ヘアライン / Geist セルフホスト
    構成: 固定ヘッダー + 縦罫線のシェル + 本文 / 右に「このページ」
    ========================================================= */
@@ -34,8 +36,17 @@
   --ink-mid: #666666;
   /* --ink-faint は装飾専用（罫・マークなど）。文字には使わない（#f5f5f5 上で 2.32:1 のため）。 */
   --ink-faint: #a3a3a3;
+  /* 罫線3段階（series/tokens.css の --bh-border-* と同じライト値）。 */
+  --border-strong: #171717;                 /* 構造の骨格（旧 --line と同値） */
+  --border-line: #e5e5e5;                   /* 内部の区切り（旧 --line-soft と同値） */
+  --border-faint: rgba(23, 23, 23, 0.06);    /* 気配（既存 ink のアルファ。新色相なし） */
+  /* --line / --line-soft は互換のため残す（--border-strong / --border-line と同値）。 */
   --line: #171717;
   --line-soft: #e5e5e5;
+  /* 角丸スケール（面 / 操作 / 小）。このページ内の直書きを避け一元管理する。 */
+  --r-surface: 8px;
+  --r-control: 6px;
+  --r-small: 4px;
   --gutter: clamp(20px, 4vw, 40px);
   --head-h: 56px;
   --font-display: "Geist", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
@@ -100,6 +111,7 @@ main:focus { outline: none; }
   background: var(--ink);
   color: var(--paper);
   font-size: 12px;
+  border-radius: var(--r-control);
 }
 .skip:focus { top: 8px; }
 
@@ -112,7 +124,8 @@ main:focus { outline: none; }
   width: min(100%, 1200px);
   margin-inline: auto;
   background: var(--paper);
-  border-inline: 1px solid var(--line-soft);
+  /* シェルの縦罫線は気配だけなので最も弱い faint にする。 */
+  border-inline: 1px solid var(--border-faint);
 }
 
 /* ヘッダーは固定。中身はシェルの罫線に合わせて内側に一段引く。 */
@@ -120,7 +133,8 @@ main:focus { outline: none; }
   position: sticky;
   top: 0;
   z-index: 40;
-  border-bottom: 1px solid var(--line-soft);
+  /* ヘッダー下線も気配だけの faint にする。 */
+  border-bottom: 1px solid var(--border-faint);
   background: rgba(245, 245, 245, .82);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   backdrop-filter: blur(14px) saturate(150%);
@@ -200,11 +214,11 @@ main:focus { outline: none; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   margin-top: 32px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border-strong);
 }
 .facts > div {
   padding: 12px 16px 18px 0;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--border-line);
 }
 .facts dt {
   font-size: 10px;
@@ -223,7 +237,8 @@ main:focus { outline: none; }
 }
 .cta__btn {
   display: inline-block;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-control);
   padding: 8px 18px;
   font-size: 13px;
   letter-spacing: .04em;
@@ -236,13 +251,13 @@ main:focus { outline: none; }
   text-decoration: none;
 }
 .cta__btn--ghost {
-  border-color: var(--line-soft);
+  border-color: var(--border-line);
   color: var(--ink-mid);
 }
 .cta__btn--ghost:hover {
   background: transparent;
   color: var(--ink);
-  border-color: var(--line);
+  border-color: var(--border-strong);
 }
 
 /* ---------- セクション ---------- */
@@ -250,7 +265,7 @@ main:focus { outline: none; }
 main > section {
   margin-top: clamp(40px, 6vw, 64px);
   padding-top: clamp(28px, 4vw, 40px);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border-strong);
 }
 
 h2 {
@@ -290,7 +305,7 @@ main > section > p {
 .product {
   padding-top: 22px;
   margin-top: 22px;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--border-line);
   scroll-margin-top: calc(var(--head-h) + 24px);
 }
 .product h3 {
@@ -314,7 +329,8 @@ main > section > p {
   font-size: 10px;
   letter-spacing: .1em;
   color: var(--ink-mid);
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--border-line);
+  border-radius: var(--r-small);
   padding: 1px 7px;
   line-height: 1.6;
 }
@@ -361,7 +377,7 @@ main > section > p {
 .links a:not(.try) {
   padding: 9px 0;
   text-decoration: underline;
-  text-decoration-color: var(--line-soft);
+  text-decoration-color: var(--border-line);
   text-underline-offset: .18em;
 }
 .links a:not(.try):hover { text-decoration-color: var(--ink); }
@@ -373,7 +389,8 @@ main > section > p {
 
 /* 「試してみる」導線。コピーボタンと同じモノクロの枠線。タップ領域約40px。 */
 .links .try {
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-control);
   padding: 9px 12px;
   line-height: 1.6;
   transition: background-color .15s ease, color .15s ease;
@@ -381,7 +398,7 @@ main > section > p {
 .links .try:hover {
   background: var(--ink);
   color: var(--paper);
-  border-color: var(--line);
+  border-color: var(--border-strong);
   text-decoration: none;
 }
 
@@ -392,10 +409,13 @@ main > section > p {
 }
 .shot a {
   display: block;
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--border-line);
+  border-radius: var(--r-surface);
+  /* 角丸の内側に画像・カードがはみ出さないようにする。 */
+  overflow: hidden;
   transition: border-color .15s ease;
 }
-.shot a:hover { border-color: var(--line); }
+.shot a:hover { border-color: var(--border-strong); }
 .shot img {
   width: 100%;
   height: auto;
@@ -437,17 +457,18 @@ main > section > p {
 code {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: .92em;
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--border-line);
+  border-radius: var(--r-small);
   padding: 0 4px;
 }
 
 .log {
   margin-top: 24px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border-strong);
 }
 .log__item {
   padding: 18px 0 20px;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--border-line);
   scroll-margin-top: calc(var(--head-h) + 24px);
 }
 .log__meta {
@@ -463,7 +484,7 @@ code {
 .log__site {
   padding: 10px 0;
   text-decoration: underline;
-  text-decoration-color: var(--line-soft);
+  text-decoration-color: var(--border-line);
   text-underline-offset: .18em;
 }
 .log__site:hover { text-decoration-color: var(--ink); }
@@ -477,7 +498,8 @@ code {
   margin-top: 20px;
 }
 .logfilter__btn {
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--border-line);
+  border-radius: var(--r-control);
   background: transparent;
   padding: 10px 12px;
   font-size: 12px;
@@ -486,11 +508,11 @@ code {
   cursor: pointer;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.logfilter__btn:hover { border-color: var(--line); }
+.logfilter__btn:hover { border-color: var(--border-strong); }
 .logfilter__btn[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
-  border-color: var(--line);
+  border-color: var(--border-strong);
 }
 .logfilter__count {
   flex-basis: 100%;
@@ -581,7 +603,7 @@ code {
 
 .contact {
   margin-top: 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border-strong);
 }
 .contact li {
   display: flex;
@@ -589,7 +611,7 @@ code {
   align-items: baseline;
   gap: 6px 16px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--border-line);
 }
 .contact__label {
   width: 4em;
@@ -606,7 +628,8 @@ code {
 }
 .copy {
   margin-left: auto;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-control);
   background: transparent;
   padding: 10px 12px;
   font-size: 10px;
@@ -638,7 +661,7 @@ code {
 .toc ul {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--line-soft);
+  border-left: 1px solid var(--border-line);
 }
 /* タップ領域を約40px確保する */
 .toc a {
@@ -666,7 +689,7 @@ code {
   justify-content: space-between;
   gap: 6px 24px;
   padding: 20px var(--gutter) clamp(28px, 5vw, 44px);
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--border-line);
   font-size: 10px;
   letter-spacing: .1em;
   color: var(--ink-mid);

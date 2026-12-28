@@ -1,5 +1,11 @@
 # 機能ログ
 
+## 2026-12-28 — oyster 新デザイン言語への統一（系列トークン正本の改訂と branchead 自身への角丸適用）
+
+- **機能名**: 系列トークン正本 series/tokens.css の改訂と、branchead 自身（assets/css/simple.css）への角丸スケール適用
+- **概要**: UI を oyster の新デザイン言語に統一した。正本である series/tokens.css の角丸トークンを新スケール（面 8px / 操作要素 6px / 小要素 4px）へ改訂し（--bh-r-card 24→8、--bh-r-pill 18→6、--bh-r-nested 10→4、--bh-r-sm 6→4。トークン名はコピー先互換のため全て残し、値だけ変更）、意味名エイリアス（--bh-r-surface: 8px / --bh-r-control: 6px / --bh-r-small: 4px）を追加した。--bh-r-pill はもうピル形状ではないことをコメントで明記。罫線3段階のトークン（--bh-border-strong / --bh-border-line / --bh-border-faint、ライトと :root[data-theme="dark"] の両方）も正本に追加し、既存 --bh-hairline は互換のため残して line と同値であることをコメントした。新しい色相は追加していない（faint は既存 ink のアルファ）。series/DESIGN.md も正本と食い違わないよう同期した（Border Radius 表、Components の radius 記述、罫線3段階の説明追加）。branchead 自身の見た目には assets/css/simple.css で角丸スケールを限定的に適用した（面 8px: .shot a（overflow:hidden で画像のはみ出し防止）／操作要素 6px: .cta__btn・.links .try・.logfilter__btn・.copy・.skip／小要素 4px: .tag・code。角丸値は :root のローカル変数 --r-surface / --r-control / --r-small で一元管理し直書きしていない）。罫線も simple.css に3段階を定義し（--border-strong / --border-line / --border-faint）、既存の --line / --line-soft の参照は全て置き換え（旧変数は互換のため定義だけ残す）、シェルの縦罫線とヘッダー下線だけを最も弱い faint に寄せた。構造線（セクション区切り等）は strong のまま。シェルの縦罫線・ヘッダー・セクション区切りの罫線そのものや鋲（.rivet）には角丸を適用していない（構造線は直角のまま）。LiquidGlass質感・背景グラデーション壁紙は oyster 固有のため持ち込んでいない（既存ヘッダーの backdrop-filter は現状維持）。フォントは既存の Geist 系スタックのまま。色の役割（primary=ink モノクロ、赤は装飾のみ）は現状どおりで、新しい色相・コントラストを下げる変更はしていない。URL・コンテンツ・文言・リンク先・HTML構造は変更なし（CSS と docs のみ）。コピー先（cycload / jouhou 等）のトークン同期は別担当が並行しており、このリポジトリ内では他リポジトリのファイルを触っていないため、正本改訂後はコピー先との一時的な差分が生じる。
+- **利用理由への効果**: 系列全体で角丸と罫線の「段階の考え方」が oyster の新デザイン言語と共通になり、今後プロダクト間を行き来しても一貫した操作感で使える。branchead 自身も面 / 操作 / 小要素の角丸がそろうことで、直角一辺倒だった印象に抑制がかかり、ボタンや囲みが押しやすく見える。コピー先との差分は運用ルールどおり branchead の PR → 各リポジトリの PR の順で解消される。なお、dev-log.html の再生成はマージ後に別途行う（このブランチでは dev-log.html を変更していない）。
+
 ## 2026-12-28 — Issue #26: プロダクト紹介に最終更新日を表示
 
 - **機能名**: トップページ（index.html）のプロダクト紹介への最終更新日の表示
