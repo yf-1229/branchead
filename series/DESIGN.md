@@ -44,8 +44,20 @@ expression.
 | `--bh-ink` | `#0a0a0a` | Primary text, headings, button labels, icon strokes |
 | `--bh-ink-soft` | `#171717` | Filled button backgrounds, secondary text on light surfaces |
 | `--bh-mid` | `#666666` | Muted body text, placeholder text, helper labels, icon fills at rest |
-| `--bh-hairline` | `#e5e5e5` | Borders, input outlines, card edges, badge outlines |
+| `--bh-hairline` | `#e5e5e5` | Legacy alias of `--bh-border-line` (kept for copied files). Borders, input outlines, card edges, badge outlines |
 | `--bh-ember` | `#e7000b` | Decorative mark only (logo). Not a status color |
+
+### Borders — strong / line / faint
+
+罫線は「強さの3段階」で役割を分ける: **strong**（構造の骨格） / **line**（内部の区切り） / **faint**（気配だけ）。
+フラット面（branchead / cycload）向けの値。oyster はガラス面向けに半透明の strong を使うが、
+それは面の性質による値の違いで、段階の考え方は共通。新しい色相は追加しない（faint は既存 ink のアルファ）。
+
+| Token | 値 (light) | 値 (dark) | 役割 |
+| --- | --- | --- | --- |
+| `--bh-border-strong` | `#171717` (= `--bh-ink-soft`) | `rgba(255, 255, 255, 0.42)` | 構造の骨格（カード・表ヘッダ・シェルの枠など） |
+| `--bh-border-line` | `#e5e5e5` (= `--bh-hairline`) | `rgba(255, 255, 255, 0.2)` (= `--bh-hairline`) | 内部の区切り（リスト行・見出し下・囲みの枠など） |
+| `--bh-border-faint` | `rgba(23, 23, 23, 0.06)` | `rgba(255, 255, 255, 0.1)` | 気配だけ（シェルの縦罫線・ヘッダー下線など） |
 
 ### Dark
 
@@ -61,7 +73,7 @@ each repository (`:root[data-theme="dark"]` here, `.dark` in Cycload).
 | `--bh-ink` | `#fafafa` | Primary text |
 | `--bh-ink-soft` | `#ededed` | Filled labels on dark surfaces |
 | `--bh-mid` | `#a3a3a3` | Muted body text |
-| `--bh-hairline` | `rgba(255, 255, 255, 0.2)` | Borders, dividers |
+| `--bh-hairline` | `rgba(255, 255, 255, 0.2)` | Legacy alias of `--bh-border-line`. Borders, dividers |
 
 ## Tokens — Typography
 
@@ -134,24 +146,32 @@ Line-height and tracking tokens:
 
 ### Border Radius
 
-Radius encodes hierarchy: 18px for interactive elements, 24px for containers, 10px for a
-nested surface inside a card, 6px for a small inline control. Nothing else.
+Radius encodes role in a 3-step scale (oyster 新デザイン言語と共通): **8px for surfaces** (cards,
+dialogs, menus), **6px for controls** (buttons, inputs, tabs), **4px for small elements** (chips,
+badges, menu items, nested surfaces inside a card). Nothing else. Items where a circle carries
+meaning (avatars, status dots, slider thumbs) stay round and are outside this scale.
+
+意味名（surface / control / small）が正規の参照名。旧名（card / pill / nested / sm）はコピー先互換のため
+tokens.css に残すが、値は新スケールへ更新済みで、新規参照は意味名を使う。
 
 | Element | 値 | Token |
 | --- | --- | --- |
-| cards | `24px` | `--bh-r-card` |
-| small | `6px` | `--bh-r-sm` |
-| badges | `18px` | `--bh-r-pill` |
-| inputs | `18px` | `--bh-r-pill` |
-| nested | `10px` | `--bh-r-nested` |
-| buttons | `18px` | `--bh-r-pill` |
+| cards / surfaces | `8px` | `--bh-r-surface`（旧 `--bh-r-card` と同値） |
+| buttons | `6px` | `--bh-r-control`（旧 `--bh-r-pill` と同値。もうピル形状ではない） |
+| inputs | `6px` | `--bh-r-control`（旧 `--bh-r-pill` と同値） |
+| badges | `4px` | `--bh-r-small`（旧名では `--bh-r-pill` が使われていたが、新スケールでは小要素として small に移る） |
+| nested | `4px` | `--bh-r-small`（旧 `--bh-r-nested` と同値） |
+| small | `4px` | `--bh-r-small`（旧 `--bh-r-sm` と同値） |
 
 | Token | 値 | 役割 |
 | --- | --- | --- |
-| `--bh-r-sm` | `6px` | Small inline control |
-| `--bh-r-nested` | `10px` | Surface nested inside a card |
-| `--bh-r-pill` | `18px` | Buttons, inputs, badges |
-| `--bh-r-card` | `24px` | Cards and containers |
+| `--bh-r-surface` | `8px` | Surfaces: cards, dialogs, menus |
+| `--bh-r-control` | `6px` | Controls: buttons, inputs, tabs |
+| `--bh-r-small` | `4px` | Small elements: chips, badges, menu items, nested surfaces |
+| `--bh-r-card` | `8px` | Legacy name for `--bh-r-surface` (kept for copied files) |
+| `--bh-r-pill` | `6px` | Legacy name for `--bh-r-control`; no longer a pill shape |
+| `--bh-r-nested` | `4px` | Legacy name for `--bh-r-small` |
+| `--bh-r-sm` | `4px` | Legacy name for `--bh-r-small` |
 
 ### Shadows
 
@@ -175,48 +195,49 @@ Section gaps run 48–80px; the exact clamp is per site. App content columns use
 
 ### Primary Filled Button
 
-Background `#0a0a0a`, text `#fafafa`, border none, radius 18px, padding 0 12px (compact) or
-8px 16px (comfortable), font 14px Geist weight 500. Height ≈ 36–40px. The dark-on-light
-inversion is the only chromatic interaction in the system; the fully rounded radius produces
-perfect pill geometry.
+Background `#0a0a0a`, text `#fafafa`, border none, radius 6px (`--bh-r-control`), padding 0 12px
+(compact) or 8px 16px (comfortable), font 14px Geist weight 500. Height ≈ 36–40px. The
+dark-on-light inversion is the only chromatic interaction in the system.
 
 ### Secondary Ghost Button
 
-Background `#f5f5f5`, text `#0a0a0a`, no border, radius 18px, padding 0 12px or 8px 16px,
+Background `#f5f5f5`, text `#0a0a0a`, no border, radius 6px, padding 0 12px or 8px 16px,
 font 14px weight 500. A tonal sibling to the primary, not a muted alternative.
 
 ### Outline Button
 
-Background transparent, text `#0a0a0a`, border 1px solid `#e5e5e5`, radius 18px, padding
+Background transparent, text `#0a0a0a`, border 1px solid `#e5e5e5`, radius 6px, padding
 0 12px or 8px 10px. The hairline defines the shape without weight.
 
 ### Card
 
-Background `#ffffff`, radius 24px, border 1px solid `#e5e5e5`, shadow `--bh-shadow-card`,
-padding 20px. The hairline stacks with a faint elevation layer: raised but flat.
+Background `#ffffff`, radius 8px (`--bh-r-surface`), border 1px solid `#e5e5e5`, shadow
+`--bh-shadow-card`, padding 20px. The hairline stacks with a faint elevation layer: raised but flat.
 
 ### Nested Card Header/Footer
 
-Asymmetric radius — top corners 24px on header, bottom corners 24px on footer. Padding 20px
+Asymmetric radius — top corners 8px on header, bottom corners 8px on footer (`--bh-r-surface`;
+matched to the card's outer corners). The nested surface inside the card itself stays 4px
+(`--bh-r-small`). Padding 20px
 horizontal, transparent fill. A subtle tonal band inside card boundaries.
 
 ### Input Field
 
 Background `#f5f5f5` (resting) or transparent (inline), text `#0a0a0a`, no border at rest,
-1px `#e5e5e5` on focus, radius 18px, padding 8px 10px, font 14px weight 400. Focus replaces
+1px `#e5e5e5` on focus, radius 6px, padding 8px 10px, font 14px weight 400. Focus replaces
 the fill with a 1px ring.
 
 ### Badge — Solid
 
-Background `#171717`, text `#fafafa`, radius 18px, padding 2px 8px, font 12px weight 500.
+Background `#171717`, text `#fafafa`, radius 4px (`--bh-r-small`), padding 2px 8px, font 12px weight 500.
 
 ### Badge — Soft
 
-Background `#f5f5f5`, text `#171717`, radius 18px, padding 2px 8px, font 12px weight 500.
+Background `#f5f5f5`, text `#171717`, radius 4px, padding 2px 8px, font 12px weight 500.
 
 ### Badge — Outline
 
-Transparent background, text `#0a0a0a`, radius 18px, padding 2px 8px. For informational
+Transparent background, text `#0a0a0a`, radius 4px, padding 2px 8px. For informational
 labels rather than categorical ones.
 
 ### Sidebar Surface
@@ -239,7 +260,7 @@ Text or icon in `#e7000b`. UI error states may use an accessibility-tuned red in
 ### Do
 
 - Use `#0a0a0a` on `#ffffff` for filled buttons — the dark inversion is the only primary action treatment.
-- Keep 18px radius on buttons, inputs, and badges; use 24px only on cards.
+- Keep 6px radius on buttons and inputs (control); use 8px only on cards and surfaces, 4px on badges and nested elements.
 - Set display headlines at 48px/600 with -0.05em tracking.
 - Reserve `#e7000b` for the logo mark and destructive states; never for decoration.
 - Stack card shadows as 1px hairline + 1px + 2px offset.
@@ -248,7 +269,7 @@ Text or icon in `#e7000b`. UI error states may use an accessibility-tuned red in
 ### Don't
 
 - Do not introduce chromatic brand colors beyond `#e7000b`.
-- Do not use radius values other than 6 / 10 / 18 / 24px.
+- Do not use radius values other than 4 / 6 / 8px (円形が意味を持つものを除く).
 - Do not skip the 1px hairline border on cards.
 - Do not set body text below 14px or above `#666666` lightness.
 - Do not apply gradients, coloured shadows, or accent fills.
@@ -307,18 +328,20 @@ no decorative graphics. Icons are thin-stroke geometric marks at 1.5–2px strok
 
 **Example Component Prompts**
 
-1. Dashboard stat card: white (`#ffffff`), 24px radius, 1px solid `#e5e5e5`, `--bh-shadow-card`, 20px padding. Label 12px uppercase `#666666`, value 36px Geist weight 600 `#0a0a0a` with -0.025em tracking.
-2. Filled dark button: `#0a0a0a` background, `#fafafa` text, no border, 18px radius, padding 0 12px, 14px Geist weight 500, height 36px. No shadow.
-3. Ghost secondary button: `#f5f5f5` background, `#0a0a0a` text, no border, 18px radius, same dimensions as the filled button.
-4. Input field: `#f5f5f5` background, `#0a0a0a` text, placeholder `#666666`, no border at rest, 18px radius, padding 8px 10px, 14px weight 400. Focus: 1px solid `#e5e5e5`.
-5. Badge: `#171717` background, `#fafafa` text, 18px radius, padding 2px 8px, 12px Geist weight 500.
+1. Dashboard stat card: white (`#ffffff`), 8px radius, 1px solid `#e5e5e5`, `--bh-shadow-card`, 20px padding. Label 12px uppercase `#666666`, value 36px Geist weight 600 `#0a0a0a` with -0.025em tracking.
+2. Filled dark button: `#0a0a0a` background, `#fafafa` text, no border, 6px radius, padding 0 12px, 14px Geist weight 500, height 36px. No shadow.
+3. Ghost secondary button: `#f5f5f5` background, `#0a0a0a` text, no border, 6px radius, same dimensions as the filled button.
+4. Input field: `#f5f5f5` background, `#0a0a0a` text, placeholder `#666666`, no border at rest, 6px radius, padding 8px 10px, 14px weight 400. Focus: 1px solid `#e5e5e5`.
+5. Badge: `#171717` background, `#fafafa` text, 4px radius, padding 2px 8px, 12px Geist weight 500.
 
 ## Design Philosophy
 
 Three principles are visible in every token: (1) achromatic by default — color is absence,
-not expression; (2) radius defines hierarchy — 18px interactive, 24px containers, nothing
-in between; (3) elevation is whisper-quiet — hairlines and tonal contrast, not dramatic
-shadows. The system is explicit and copyable; nothing is locked behind abstraction.
+not expression; (2) radius defines role — 8px surfaces, 6px controls, 4px small elements,
+with circles reserved for elements where roundness carries meaning; (3) elevation is
+whisper-quiet — hairlines in three strengths (strong / line / faint) and tonal contrast,
+not dramatic shadows. The system is explicit and copyable; nothing is locked behind
+abstraction.
 
 ## Similar Brands
 

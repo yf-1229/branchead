@@ -33,7 +33,15 @@
   --bh-ink-soft: #171717;
   /* --bh-mid は本文などの文字に使う。#f5f5f5 上で約5.2:1（WCAG AA の 4.5:1 以上）を確保するため #666666 とする（#737373 では約4.3:1）。 */
   --bh-mid: #666666;
+  /* --bh-hairline はコピー先互換のため残す。--bh-border-line と同値。 */
   --bh-hairline: #e5e5e5;
+  /* Border — 罫線3段階: strong（構造の骨格）/ line（内部の区切り）/ faint（気配）。
+     ここはフラット面（branchead / cycload）向けの値。oyster はガラス面向けに半透明の
+     strong を使うが、それは面の性質による値の違いで、段階の考え方は共通。
+     新しい色相は追加しない（faint は既存 ink のアルファ）。 */
+  --bh-border-strong: #171717;               /* = --bh-ink-soft（構造） */
+  --bh-border-line: #e5e5e5;                   /* = --bh-hairline（区切り） */
+  --bh-border-faint: rgba(23, 23, 23, 0.06);   /* 気配 */
   /* 装飾用の赤。ステータス色ではない（エラー・地図の難易度は各アプリが
      情報を運ぶ色として別に持つ）。 */
   --bh-ember: #e7000b;
@@ -86,11 +94,18 @@
   --bh-card-padding: 20px;
   --bh-element-gap: 8px;
 
-  /* Shape — radius が階層を表す。interactive は 18px、container は 24px。 */
-  --bh-r-sm: 6px;
-  --bh-r-nested: 10px;
-  --bh-r-pill: 18px;
-  --bh-r-card: 24px;
+  /* Shape — 角丸スケール（oyster 新デザイン言語に統一）: 面 8px / 操作要素 6px / 小要素 4px。
+     意味名（surface / control / small）が正規の参照名で、新規参照は意味名を推奨する。
+     旧名（card / pill / nested / sm）はコピー先互換のため残すが、値は新スケールへ更新済み。
+     円形が意味を持つもの（アバター・ドット・つまみ等）はスケール対象外で丸のまま。 */
+  --bh-r-surface: 8px;   /* 面（カード・ダイアログ・メニュー等） */
+  --bh-r-control: 6px;   /* 操作要素（ボタン・入力・タブ等） */
+  --bh-r-small: 4px;     /* 小要素（チップ・バッジ・メニュー項目等） */
+  /* 旧名（コピー先互換のため残す） */
+  --bh-r-card: 8px;      /* 旧 --bh-r-card → surface と同値。新規参照は --bh-r-surface */
+  --bh-r-pill: 6px;      /* 旧 --bh-r-pill → control と同値。もうピル形状ではない。新規参照は --bh-r-control */
+  --bh-r-nested: 4px;    /* 旧 --bh-r-nested → small と同値（カード内側の面もこの段）。新規参照は --bh-r-small */
+  --bh-r-sm: 4px;        /* 旧 --bh-r-sm → small と同値。新規参照は --bh-r-small */
 
   /* Elevation — ヘアライン + ごく薄いオフセット。色付き・大きな影は使わない。 */
   --bh-shadow-card: 0 0 0 1px rgba(23, 23, 23, 0.05),
@@ -111,5 +126,10 @@
   --bh-ink: #fafafa;
   --bh-ink-soft: #ededed;
   --bh-mid: #a3a3a3;
+  /* --bh-hairline はコピー先互換のため残す。--bh-border-line と同値。 */
   --bh-hairline: rgba(255, 255, 255, 0.2);
+  /* Border — 罫線3段階（ダーク）。ライトと同じく strong / line / faint の3段。 */
+  --bh-border-strong: rgba(255, 255, 255, 0.42);
+  --bh-border-line: rgba(255, 255, 255, 0.2);   /* = --bh-hairline */
+  --bh-border-faint: rgba(255, 255, 255, 0.1);
 }
