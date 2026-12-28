@@ -61,14 +61,44 @@
         <section aria-labelledby="log">
           <h2 id="log">記録<button class="anchor" type="button" data-anchor="log" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <div class="logfilter" role="group" aria-label="プロダクトで絞り込む">
-            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（39）</button>
-            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（9）</button>
-            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（8）</button>
-            <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（13）</button>
-            <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（9）</button>
-            <p class="logfilter__count" aria-live="polite">全 39 件を表示中</p>
+            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（48）</button>
+            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（10）</button>
+            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（11）</button>
+            <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（14）</button>
+            <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（13）</button>
+            <p class="logfilter__count" aria-live="polite">全 48 件を表示中</p>
           </div>
           <ol class="log">
+            <li class="log__item" id="log-20261228-Issue-26-プロダクト紹介に最終更新日を表示" data-product="branchead">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-28">2026-12-28</time>
+                <span class="log__issue">Issue #26</span>
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #26: プロダクト紹介に最終更新日を表示</h3>
+              <p class="log__name">機能名: トップページ（index.html）のプロダクト紹介への最終更新日の表示</p>
+              <p class="log__effect">利用理由への効果: 各プロダクトが「今も更新されている」ことがトップページの紹介から一目で分かり、訪問者が試す・問い合わせるかどうかの判断材料になる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">index.html の各プロダクト紹介（article.product）のリンク行に、既存クラス <code>note</code> を再利用して「最終更新 &lt;time datetime=&quot;2026-12-27&quot;&gt;2026-12-27&lt;/time&gt;（開発ログ）」を表示した（開発ログ部分は dev-log.html へのリンク）。表示した日付は dev-log.html（tools/build_dev_log.py が各リポジトリの docs/feature-log.md を集約した生成物）上の各プロダクトの最新記録日付であり、dev-log.html を解析して oyster と jouhou は 2026-12-27、cycload は 2026-12-28 であることを確認した（2026-12-28 に dev-log.html を再生成した時点の最新記録日付）。mask は build_dev_log.py の SOURCES の集約対象外でこのリポジトリ内で日付を確認できないため、日付は表示していない。静的表示とし、tools/build_dev_log.py は変更していない。更新手順: dev-log.html を再生成したら、その時点の各プロダクトの最新記録日付を dev-log.html から確認し、index.html の各「最終更新」の日付を合わせて更新する。新規CSSは追加せず、デザイン（モノクロ・ヘアライン、既存トークン）・アンカー・既存リンクは変えていない。料金・受託可否・返信目安など未確定の事実や、「稼働中」等の新たな稼働状況の断定は文言に含めていない。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261228-env-無しでも本番デプロイできるビルド-本番デフォルトエンドポイント-hCap" data-product="cycload">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-28">2026-12-28</time>
+                
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">.env 無しでも本番デプロイできるビルド（本番デフォルトエンドポイント + hCaptcha サイトキーの実行時取得）</h3>
+              
+              <p class="log__effect">利用理由への効果: デプロイ手順から <code>.env</code> の前提が外れ、ヒューマンエラーでデモモードのバンドルが本番を上書きされる事故が起きなくなる。サイトキーをローテーションしてもフロントの再ビルドが不要になり、運用時の事故対応が軽くなる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">ビルド時環境変数への依存を無くし、<code>.env</code> 無しの <code>npm run build</code> が本番を壊さないようにした。(1) API エンドポイントの解決を <code>src/lib/apiEndpoint.ts</code> に共通化した（<code>resolveApiEndpoint</code> / <code>configuredApiEndpoint</code>）。<code>VITE_API_ENDPOINT</code> 未設定の本番ビルドは <code>https://cycload.branchead.com</code>（Worker と同一オリジン）をデフォルトとし、開発サーバーでは従来どおりデモモード（localStorage のみ）。<code>VITE_API_ENDPOINT=demo</code> を設定すると本番ビルドでも明示的にデモモードになる。従来は <code>.env</code> 無しのビルドがデモモードのバンドルを本番へ上書きする事故があった。<code>storage.ts</code> / <code>bicycleRouting.ts</code> / <code>cycleReference.ts</code> はこの共通実装を使う。(2) hCaptcha のサイトキー（公開値）をビルド時定数から実行時のリモート設定へ移した。Worker の <code>GET /api/health</code> が <code>features.hcaptcha_site_key</code>（未設定時は <code>null</code>）を返し、クライアントは <code>getHcaptchaSiteKey()</code>（<code>src/lib/storage.ts</code>）で取得する（<code>VITE_HCAPTCHA_SITE_KEY</code> が設定されていればそれを優先）。<code>ReportModal.tsx</code> と <code>MapView.tsx</code> はキーを非同期に受け取り、未取得・取得失敗時は fail-closed（投稿を止める／「キーがない」表示）でキャプチャをスキップしない。デモモードではキー不要。テストは <code>src/lib/apiEndpoint.test.ts</code> と <code>worker/index.test.ts</code>（health のサイトキー有無）に追加し、<code>npm run typecheck</code> / <code>npm test</code> は全件合格。ドキュメント（README.md / AGENTS.md / .env.example）も「.env は任意・本番ビルドのデフォルト・サイトキーは /api/health から」の新仕様に更新した。</p>
+              </details>
+            </li>
             <li class="log__item" id="log-20261227-Issue-21-テーマ分類-分野をまたぐ横断分類" data-product="jouhou">
               <p class="log__meta">
                 <span class="tag">jouhou</span>
@@ -187,6 +217,21 @@
               <details class="log__details">
                 <summary>技術的な概要</summary>
                 <p class="log__sum">実験 <code>survey-design</code>（<code>/labs/survey-design</code>、<code>SurveyDesignLab</code>）に、真の値（例: 支持率50%）に対して表示結果（%とバー）が不足チェックの分だけずれるシミュレーション表示を追加した。既存の4チェックはそのままに、チェックを満たすたびにずれが減り、4つそろうと表示結果は真の値と一致する。どのチェックがどれだけずらしたかが一覧（チェック名と「±Nポイント」、合計のずれ）でわかり、「※ここでの数値は説明用の例です」の文言で教育的に誤った断定をしない形にした。計算は <code>src/labs/sim.ts</code> の純粋関数（<code>SURVEY_CHECK_BIASES</code> / <code>SURVEY_TRUE_RATE</code> / <code>simulateSurveyResult</code>）に切り出し、<code>tests/labs.test.ts</code> で単体テスト（4つそろえば一致・不足分だけずれる・0〜100に収まること・SSR描画と例示文言）を固定した。バーとラベルは flex の別アイテムとして配置し、モバイル幅でも重ならない。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261227-Google-AdSense-広告枠-ホームへの手動配置-ID未設定時はPR枠" data-product="jouhou">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Google AdSense 広告枠（ホームへの手動配置。ID未設定時はPR枠）</h3>
+              
+              <p class="log__effect">利用理由への効果: 学習体験を邪魔しない位置に限定した広告枠により、サイト運営の継続資金を確保できる。ID未設定時でもPR枠で自然に自社サービスへ誘導でき、壊れた広告表示で学習の邪魔になることがない。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">ホーム/トップページ（<code>/</code>）にのみ Google AdSense の手動広告枠を最大2つ配置した（<code>src/components/AdSlot.tsx</code> を <code>src/pages/HomePage.tsx</code> に配置: 1枠目は先頭セクション直後の上部付近、2枠目はページ最下部。学習操作の直前には置かない）。自動広告（enable_page_level_ads 等）は使わず、枠の直上に小さく「広告」とだけ表示（ステマ規制対応）。枠コンテナはテーマのCSS変数（<code>--color-card</code> / <code>--color-border</code> / <code>--color-secondary-label</code>）に連動しダークモード対応、<code>min-height</code> で高さを事前予約して広告未読込・フォールバック時もレイアウトシフトしない。AdSense スクリプトは IntersectionObserver で枠が画面に近づいてから1回だけ読み込み adsbygoogle.push する（初期表示非ブロック）。設定は環境変数 <code>VITE_ADSENSE_PUBLISHER_ID</code>（ca-pub-形式）と <code>VITE_ADSENSE_SLOT_HOME_1</code> / <code>VITE_ADSENSE_SLOT_HOME_2</code>（数字）で行い、形式不正・未設定の枠は広告スクリプトを一切読まず branchead 系列の自社プロモーション（PR表示付き: cycload.branchead.com / oyster.branchead.com / branchead.com）にフォールバックする。検証ロジックは <code>src/lib/adsense.ts</code> に純粋関数として切り出し、<code>tests/adsense.test.ts</code> で形式チェック・枠ごとのフォールバック判定・配置（ホームのみ2枠、演習/問題画面には非表示）を固定した。環境変数の型定義は <code>src/vite-env.d.ts</code>、サンプルは <code>.env.example</code> に記載。CSP は <code>public/_headers</code> でホーム（/）に限定して広告配信に必要な最小ドメインのみ追加し、他ページは従来の厳格な CSP のまま。未成年配慮として <code>VITE_ADSENSE_NON_PERSONALIZED=true</code> で requestNonPersonalizedAds=1 を設定でき（デフォルト通常動作、最終判断は運営者）、AdSense 管理画面でのカテゴリブロック設定は docs/adsense.md に記載。運用手順（申込〜ads.txt配置・自動広告OFF）は docs/adsense.md に集約した。</p>
               </details>
             </li>
             <li class="log__item" id="log-20261227-Oyster-の自由登録化に合わせて先着制限の表記を撤去" data-product="branchead">
@@ -324,6 +369,66 @@
                 <p class="log__sum">グループ画面の「このグループはあなた 1 人です」バナーで、招待コードを既定でマスク表示 (••••••••) するようにした。「表示」ボタンで明示的に開いたときだけ平文表示し、「隠す」で再度マスクできる (表示/非表示トグル)。コピーボタンはマスク中でも従来どおり実際の招待コードをコピーする。設定＞メンバーの招待コード表示・再発行、承認制、認可・API・データ形式は一切変更していない。</p>
               </details>
             </li>
+            <li class="log__item" id="log-20261227-自由登録化-決定事項削除の作成者許可-可変式コスト上限-唯一管理者の退会は現行維" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">自由登録化、決定事項削除の作成者許可、可変式コスト上限、唯一管理者の退会は現行維持</h3>
+              
+              <p class="log__effect">利用理由への効果: (a) 登録の心理的ハードルが下がり、検討者がすぐ試せる。(b) 自分が作った決定事項を自分で取り消せるようになり、誤登録時の管理者依存が減る。監査ログは残るため透明性は保たれる。(c) 外部コストと濫用を運用方針に合わせて制御でき、AI はフォールバックで機能を継続しつつ他は 429 で明確に止まる。設定は環境変数で一元管理でき、ミス設定は既定値に落ちて上限が無効化されることがない。(d) 唯一管理者の退会をどう扱うかの判断を「現行維持・記録のみ」として明示したことで、後から仕様を確認する際の根拠が残る。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">(a) ユーザー登録を自由登録に戻した (「先着 5 組織」の表示を撤廃。登録制限のコードは元々なく表示のみだったため、表示撤廃のみで制限そのものは変わらない)。(b) 決定事項の削除を「edit 段階以上の作成者本人と manage」に許可した (view 段階の作成者と非メンバーは不可)。削除時の監査ログ記録は維持し、UI の削除ボタンも同じ条件で表示する。(c) 濫用・外部コストの上限を環境変数で可変にした。6 設定 (AI リクエスト ユーザーごと 100/日・全体 1000/日、OTP メール全体 300/日、アップロード 250MB/ユーザー/日、グループ作成 20、ダイジェストテスト送信 5/ユーザー/日) で、超過時は AI がキーワード等のフォールバックに切替、それ以外 (OTP/アップロード/グループ作成/ダイジェストテスト) は 429。設定方法は README と docs/deploy.md の「コスト上限」節に記載。(d) 唯一管理者 (manage) の退会については特別扱いを入れず現行維持とした。グループ退出では最後の manage を 409 <code>last_manager</code> で止めるが、アカウント削除 <code>DELETE /api/me</code> には最後の管理者チェックがなく owner 以外は削除でき、所属も消えるため管理者不在のグループが残りうる。判断「無し」により変更せず記録のみ。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261227-トラッキング-Cookie-廃止と退会時データ削除選択に伴う規約・プライバシーポ" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">トラッキング Cookie 廃止と退会時データ削除選択に伴う規約・プライバシーポリシー改定</h3>
+              
+              <p class="log__effect">利用理由への効果: プライバシー実態 (Cookieなし集計、AI送信の範囲、退会時の選択肢、保存期間、委託先) と規約 (無料βの範囲、終了時のエクスポート範囲、準拠法) が文面と一致することで、導入検討者が安心して同意でき、後からの説明責任も果たせる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">(1) トラッキング Cookie (<code>oclabo_anon</code>) を廃止し、利用状況の集計は Cookie・識別子なしの集計のみで行う方針を規約・プライバシーポリシーに明記した。必須 Cookie はセッションと招待保持のみとした。(2) 退会 (アカウント削除) 時に dataDeletion の 3 選択 (keep / delete_own / delete_groups) を選べる実装に合わせ、自己退会 (設定画面・メール確認)・3 選択肢の内容・アカウントの匿名化・監査ログは完全性のため残ること・keep では作成物がグループに残ることをプライバシーポリシーに明記した。(3) プライバシーポリシーに AI 送信の開示 (手動操作時のみ Cloudflare Workers AI @cf/cloudflare/clef-flash へ送信、ラベル提案=ファイル名+本文先頭2000字、AI検索=クエリ+本文チャンク、議事録抽出=タイトル/日付/本文一部、自動送信なし、個人設定でオフ可、運営者設定の外部 AI への送信の可能性)、収集情報の追加 (IPアドレス、プッシュ購読情報、カレンダーフィードトークン、集計イベント件数)、委託先の列挙 (Cloudflare / Resend / Web Push ブラウザ提供元) と「第三者提供しない」文面の整合、保存期間の具体値 (セッション30日、OTP5分、検索キャッシュ24時間、ファネル識別子30日で匿名化、コンテンツは削除まで、監査ログは必要な期間)、問い合わせ先 branchead@zohomail.jp を追記した。(4) 利用規約に無料β (2027年12月末まで全機能無料) と将来の有料化・変更の可能性、サービス終了時のエクスポート範囲 (タスク/決定/イベント/議事録のみ、ファイル対象外) を追記し、準拠法を日本法とする第9条を新設した。管轄裁判所・運営者名/住所は未確定のため記載していない。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261227-公開トップへの-Google-AdSense-手動広告枠-最大-2-枠・PR-フ" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">公開トップへの Google AdSense 手動広告枠 (最大 2 枠・PR フォールバック付き)</h3>
+              
+              <p class="log__effect">利用理由への効果: 未ログインの検討者にだけ自然な位置 (登録導線の直下とページ末尾) で広告を出せるようになり、運営コストを広告収益で賄える見通しが立つ。未設定時は自社 PR 枠になるため、審査前や設定ミスでも壊れた広告枠や空白が出ず、ステマ規制に沿った「広告」/「PR」表記で透明性を保てる。ログイン後の業務画面には一切出ないことと CSP を緩めないことで、日常業務の安全性とプライバシー実態と文面の一致 (第三者 Cookie・無効化方法の明記) が維持される。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">未ログインの公開トップ (<code>/</code>) にだけ手動配置の広告枠を最大 2 枠 (ヒーロー直後の <code>home-1</code>、フッター手前の <code>home-2</code>) 表示する。ログイン後の業務画面およびログイン/新規登録/エラー画面では <code>{!authenticated &amp;&amp; ...}</code> で枠自体を描画しない。自動広告・アンカー・全画面広告は一切使わない。枠の直上には小さく「広告」とだけ表示し (ステマ規制対応)、設定未済/不正時は自社 PR 枠 (cycload.branchead.com / jouhou.branchead.com / branchead.com) に「PR」表示でフォールバックし AdSense スクリプトを読み込まない。設定はビルド時環境変数 <code>VITE_ADSENSE_PUBLISHER_ID</code> / <code>VITE_ADSENSE_SLOT_HOME_1</code> / <code>VITE_ADSENSE_SLOT_HOME_2</code> で行い、形式検証 (publisher ID は <code>ca-pub-</code>+16 桁数字、slot ID は数字のみ) は <code>src/shared/adsense.ts</code> の純粋関数で行う (publisher 無効なら全枠 PR、slot のみ無効ならその枠だけ PR)。枠の高さは <code>min-height</code> で事前予約して CLS を防止し、ダークモードはテーマ CSS 変数に連動。<code>adsbygoogle.js</code> は IntersectionObserver (rootMargin 600px) で画面に近づいてから 1 回だけ読み込み (2 枠でもスクリプト 1 本)、読み込み失敗時も例外を握りつぶして枠は予約高さのまま。プライバシーポリシーに新設の「10. 広告 (Google AdSense)」節 (第三者 Cookie・パーソナライズド広告・無効化方法 https://adssettings.google.com と https://policies.google.com/technologies/ads を ja/en で明記) を追加し、「6. Cookie」節は「本サービス自身は広告目的 Cookie を使わない」と修正して整合させた。CSP (<code>public/_headers</code>) は変更なし: 本アプリは全パス同一ドキュメントの SPA で、パス別に <code>/</code> だけ緩めるとログイン済みが <code>/</code> を直開きしたセッションの業務画面まで緩い CSP になるため分離できず、また AdSense は script-src 以外 (frame-src・img-src 等) の広い許可も要するため「業務画面の厳格さ最優先・広い許可禁止」に従い不変とし、必要な CSP 変更と理由は <code>docs/adsense.md</code> に記録 (現状は CSP により広告スクリプトがブロックされ枠は空欄のまま)。ads.txt はダミー禁止で、実 publisher ID 発行後に <code>public/ads.txt</code> へ実 ID 1 行を置く手順を <code>docs/adsense.md</code> に記載 (申込→審査→ID取得→環境変数→ads.txt、自動広告 OFF、カテゴリブロックの手順も同ドキュメント)。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261227-ユーザー決定の反映-ラベリング以外の-AI-を既定オフ-退会は-2-択-訪問計測" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">ユーザー決定の反映: ラベリング以外の AI を既定オフ、退会は 2 択、訪問計測の IP 日次ハッシュ化</h3>
+              
+              <p class="log__effect">利用理由への効果: (1) AI がいきなり本文を外部に送る機能が既定で動かなくなるため、導入検討者がプライバシー面で安心して試せ、使いたい人だけが明示的にオンにする形になる。ラベリングは従来どおり既定オンで、既存のラベル提案の体験は変わらない。(2) 退会時に「他人のデータまで消える」選択肢がなくなるため、退会の意思決定が怖くなくなり、誤って共有グループを消す事故も起きない。監査ログが残ることで透明性は保たれる。(3) トラッキング Cookie なしで訪問の水増しだけを防げるため、プライバシーポリシーの「トラッキングなし」の約束と実態が一致し、生 IP を保存しないことで漏えい時のリスクも小さい。日次ハッシュなので日をまたいだ個人追跡はできない。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">(1) AI の既定を機能ごとに分けた。ラベリング (<code>ai_enabled</code>) は既定オンで現行維持とし、AI検索 (go-with-me の clef スコアリング) と議事録抽出 (LLM) は新設の <code>ai_features_enabled</code> (既定オフ、明示オプトイン) で制御する。既存ユーザーも含め全員いったんオフになり、マイ設定でオンにしたユーザーだけが AI検索・議事録抽出を使える (オフのユーザーは API を直接叩いても clef/LLM は呼ばれず、キーワード検索・キーワード抽出にフォールバックする)。マイ設定には「ラベリングでAIを使う」(既定オン) と「AI検索・議事録抽出を使う」(既定オフ) の 2 スイッチを併設した。(2) 退会 (アカウント削除) のデータ削除を 2 択 (keep / delete_own) に絞った。グループごと消す <code>delete_groups</code> モードとその追加確認 <code>confirmGroups</code> は廃止し、旧仕様のリクエストは検証で拒否される。delete_own は自分の作成物 (コメントと、自分のコメントへのリアクションに加え他人のコメントへの自分のリアクションも含む) を全所属グループから消し、他人の作成物と共有グループ自体は消えない。唯一メンバーのグループだけはグループごと削除する。監査ログは削除しない。(3) 訪問計測 (site_visit) の重複排除をトラッキング Cookie なしの IP 日次 HMAC ハッシュで行う。CF-Connecting-IP のみを信用し (X-Forwarded-For 等は使わない)、<code>BETTER_AUTH_SECRET</code> を鍵に <code>funnel:site_visit:ip:v1|JST日付|IP</code> を HMAC-SHA-256 化した値を <code>funnel_events.subject_id</code> に入れ、(event_key, subject_id) の一意制約で同一 IP・同一日 (JST) は 1 回だけ数える。日付が変わるとハッシュも変わるため日をまたいだ追跡はできず、生 IP は保存されない。IP が取れない場合は記録しない (水増し防止優先)。既存の <code>oclabo_anon</code> Cookie は見つけ次第失効させる。プライバシーポリシー (6. Cookie と類似技術 / 7. 保存期間と削除) の文面も実態に合わせて改定した。(4) 運営者 (owner) の表示は追加しない (現行維持)。</p>
+              </details>
+            </li>
             <li class="log__item" id="log-20261227-Issue-76-近くの報告が0件のとき最寄りの報告までの距離と導線を表示" data-product="cycload">
               <p class="log__meta">
                 <span class="tag">Cycload</span>
@@ -352,6 +457,36 @@
               <details class="log__details">
                 <summary>技術的な概要</summary>
                 <p class="log__sum">ルートプランナー（<code>src/components/RoutePlanner.tsx</code>）の距離・所要時間表示の近くに、ルート始点の座標から計算した「日没 HH:MM（市民薄明終了 HH:MM）」と「到着見込み HH:MM」（現在時刻＋既存の距離/ペース推定）の1行を追加した。ルート点が2点以上あるときに描画中・完成パネルの両方で表示される。到着見込みが日没後なら「ライトの準備をおすすめします」、市民薄明終了後なら「ライトと反射材の準備をおすすめします」という注意を文言で表示する（色のみの表現にしない。安全を保証する言い回しにはしない）。計算は NOAA の太陽位置計算（太陽赤緯・均時差・時角）を純粋関数 <code>src/lib/sunTimes.ts</code>（<code>computeSunTimes</code>。日の出・日没は太陽高度 -0.833°、市民薄明は -6°）として端末内で完結させ、外部API・サーバー送信は一切なし（白夜・極夜は null、不正入力は all-null で安全側）。<code>src/lib/sunTimes.test.ts</code> で東京・大阪の冬至・夏至付近の既知値（国立天文台公開値、許容±4分）ほか白夜/極夜・不正入力をテスト。現在時刻は1分ごとに更新し、interval はアンマウント時に破棄。時刻は i18n の Intl ヘルパーに <code>formatTime</code> を追加して言語別にフォーマット。文言は i18n 辞書（<code>route.sunInfo</code> / <code>route.sunWarnSunset</code> / <code>route.sunWarnCivil</code>）に ja/en 両方を追加し <code>useI18n().t</code> 経由で描画。モバイル幅では既存の <code>.route-stats</code> / <code>.route-figure</code> / <code>.route-compact-hint</code> の折り返しルールに乗るため新規CSSは色指定のみ（<code>.route-sun-warn</code>）。**天気・風は未実装**（外部API選定が必要なため別Issueで扱う）。既存機能・データ・API・URL の互換性は維持し、表示は追加のみ。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261227-ホーム-トップページへの-Google-AdSense-手動広告枠" data-product="cycload">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">ホーム/トップページへの Google AdSense 手動広告枠</h3>
+              
+              <p class="log__effect">利用理由への効果: 広告収益で運営を継続しつつ、未設定時でも PR 枠で姉妹サービスへの導線が保たれる。地図操作を邪魔しない位置に置くことで、広告が走行前の確認・投稿の導線を奪わない。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">公開トップ/ホーム画面（<code>/</code> と <code>/en/</code>）に Google AdSense の手動広告枠を最大2枠追加した。環境変数 <code>VITE_ADSENSE_PUBLISHER_ID</code>（ca-pub-…形式）と <code>VITE_ADSENSE_SLOT_HOME_1</code> / <code>VITE_ADSENSE_SLOT_HOME_2</code>（数字）を設定してビルドするとその枠が広告表示になり、未設定・形式不正の枠は「PR」表示付きの自社プロモーション枠（jouhou.branchead.com / oyster.branchead.com / branchead.com へのリンク）にフォールバックする。publisher ID が無効な場合は AdSense スクリプトを一切読み込まず、壊れた ins タグも出さない。検証ロジックは純粋関数 <code>src/lib/adsense.ts</code> に切り出し、<code>src/lib/adsense.test.ts</code> で形式チェックとフォールバック判定をユニットテスト済み。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261227-良い道への-通れない道への-リアクション-第1段階・並行運用" data-product="cycload">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-27">2026-12-27</time>
+                
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">良い道への👍/通れない道への✗リアクション（第1段階・並行運用）</h3>
+              
+              <p class="log__effect">利用理由への効果: フォームを開かずに「ここは良かった／通れない」をその場で表明できるため、走行直後の記憶が新しいうちに軽い貢献ができ、「走行後に投稿したくなる理由」を補完する。👍が集まる道が「近くの人気の道」として見える化されることで、初見の利用者でも「通れる道」を素早く見つけられる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">地図上の道路区間に👍（いい道）／✗（通れない）のリアクションを付ける機能の第1段階を実装した。操作は「道路を長押し→ドラッグで範囲を決め→ピッカーで👍または✗」（キーボード操作時はクロスヘアで同等に実行可能）で、1人1区間1票・同じ絵文字の再押下で取り消し・もう一方で付け替え。投稿は <code>POST /api/reactions</code>（日本国内のみ、段階的hCaptcha・レート制限つき）、削除は <code>DELETE /api/reactions/:segmentKey</code>、集計は <code>GET /api/reactions</code>（bounds内の👍/✗分離集計）と <code>GET /api/reactions/popular</code>。地図には区間ごとの集計ポップアップ・自分のリアクションバッジ・長押しドラッグ中の範囲プレビューを表示し、凡例の「詳しく」に👍/✗の説明を追加。地図左下には「近くの人気の道」パネル（👍のみ・半径5km・最大20件・現在地または地図中心基準）を新設し、初回案内カードの最初の一手を「気に入った道を長押し→ドラッグして👍、通れない道は✗」に変更（従来の3ステップと情報報告への導線は副導線として維持）。文言は i18n 辞書に ja/en 両方を追加。既存の報告（5色の線）・投稿・確認・ルート作成の挙動は変更せず、👍/✗は既存報告と並行して運用する別系統。</p>
               </details>
             </li>
             <li class="log__item" id="log-20261226-Issue-11-間隔反復の復習キュー-今日の復習" data-product="jouhou">
@@ -657,14 +792,14 @@
           <h2 id="sources">このログについて<button class="anchor" type="button" data-anchor="sources" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <p>
             このページは <code>tools/build_dev_log.py</code> で生成した静的ページです
-            （生成日: 2026-12-27）。実行時に外部リポジトリを参照しません。
+            （生成日: 2026-12-28）。実行時に外部リポジトリを参照しません。
             取得元と取得方法は以下のとおりです。
           </p>
           <ul class="points">
-            <li>branchead — <a href="https://github.com/yf-1229/branchead/blob/main/docs/feature-log.md">yf-1229/branchead/docs/feature-log.md</a>（このリポジトリの docs/feature-log.md、取得日 2026-12-27）</li>
-            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（GitHub main (yf-1229/cycload)、取得日 2026-12-27）</li>
-            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（GitHub main (yf-1229/jouhou)、取得日 2026-12-27）</li>
-            <li>Oyster — <a href="https://github.com/yf-1229/oyster/blob/main/docs/feature-log.md">yf-1229/oyster/docs/feature-log.md</a>（GitHub main (yf-1229/oyster)、取得日 2026-12-27）</li>
+            <li>branchead — <a href="https://github.com/yf-1229/branchead/blob/main/docs/feature-log.md">yf-1229/branchead/docs/feature-log.md</a>（このリポジトリの docs/feature-log.md、取得日 2026-12-28）</li>
+            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（GitHub main (yf-1229/cycload)、取得日 2026-12-28）</li>
+            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（GitHub main (yf-1229/jouhou)、取得日 2026-12-28）</li>
+            <li>Oyster — <a href="https://github.com/yf-1229/oyster/blob/main/docs/feature-log.md">yf-1229/oyster/docs/feature-log.md</a>（GitHub main (yf-1229/oyster)、取得日 2026-12-28）</li>
           </ul>
           <p>
             最新の記録は各リポジトリの <code>docs/feature-log.md</code> が正です。
@@ -683,6 +818,8 @@
         <p class="toc__label" id="toc-label">このページ</p>
         <ul>
           <li><a href="#log">記録</a></li>
+          <li class="toc__sub"><a href="#log-20261228-Issue-26-プロダクト紹介に最終更新日を表示">12-28 branchead</a></li>
+          <li class="toc__sub"><a href="#log-20261228-env-無しでも本番デプロイできるビルド-本番デフォルトエンドポイント-hCap">12-28 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-21-テーマ分類-分野をまたぐ横断分類">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-22-用語を34語に拡充">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-23-実験一覧の検索・絞り込み">12-27 jouhou</a></li>
@@ -691,6 +828,7 @@
           <li class="toc__sub"><a href="#log-20261227-Issue-12-誤答パターン診断">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-品質修正-Issue-30-33">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-27-アンケート設計実験に-偏りで結果がゆがむ-シミュレーション表示">12-27 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261227-Google-AdSense-広告枠-ホームへの手動配置-ID未設定時はPR枠">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-Oyster-の自由登録化に合わせて先着制限の表記を撤去">12-27 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-43-料金とサポート範囲の判断をトップページに明記">12-27 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-42-開発ログの各記録を-利用理由への効果-が先頭に来る読み物に再構">12-27 branchead</a></li>
@@ -700,8 +838,14 @@
           <li class="toc__sub"><a href="#log-20261227-Issue-57-カレンダー購読-iCal-フィード">12-27 Oyster</a></li>
           <li class="toc__sub"><a href="#log-20261227-ルート遅延読み込みによる初期バンドル削減">12-27 Oyster</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-79-1人だけのグループの招待コードを既定でマスク表示">12-27 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261227-自由登録化-決定事項削除の作成者許可-可変式コスト上限-唯一管理者の退会は現行維">12-27 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261227-トラッキング-Cookie-廃止と退会時データ削除選択に伴う規約・プライバシーポ">12-27 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261227-公開トップへの-Google-AdSense-手動広告枠-最大-2-枠・PR-フ">12-27 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261227-ユーザー決定の反映-ラベリング以外の-AI-を既定オフ-退会は-2-択-訪問計測">12-27 Oyster</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-76-近くの報告が0件のとき最寄りの報告までの距離と導線を表示">12-27 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-61-一部-ルートに日没・市民薄明を重ねて表示">12-27 Cycload</a></li>
+          <li class="toc__sub"><a href="#log-20261227-ホーム-トップページへの-Google-AdSense-手動広告枠">12-27 Cycload</a></li>
+          <li class="toc__sub"><a href="#log-20261227-良い道への-通れない道への-リアクション-第1段階・並行運用">12-27 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-11-間隔反復の復習キュー-今日の復習">12-26 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-16-実験の体験記録と-体験済み-バッジ">12-26 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261226-Issue-18-ホームに-今日やること-ブロックを集約">12-26 jouhou</a></li>
