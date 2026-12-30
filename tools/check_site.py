@@ -22,6 +22,31 @@ OK を出して終了コード 0 を返す。
   8. 3ページの main#content に tabindex="-1" があり、index / dev-log に aria-live があること。
   9. インライン style= ・<style>・イベントハンドラ属性・外部オリジン読み込み
      （script / link / img / source の src / href / srcset）がないこと。
+  10. アンカー整合: 3ページの <a href> の #fragment（同一ページ・相対ページ#fragment・
+      https://branchead.com/...#fragment・/#fragment）が対象ページに実在する id を指すこと。
+      fragment はパーセントエンコード済み（日本語 id 等）でもデコードしてから比較する。
+      対象ページは PAGES 外の実在 HTML でも parse して id を取得する。
+      各ページ内の id 重複がないこと。mailto:/tel:/外部URLの fragment は対象外。
+      プロトコル相対（//host/...#fragment）は検査11で FAIL とするためここでは対象外。
+      空 fragment（# のみ）は壊れたアンカーとして問題とする（現状には存在しない）。
+  11. 外部リンク安全: <a href> が http:// で始まるもの・プロトコル相対（// で始まるもの）が
+      ないこと（https 明示のみ許可）。target="_blank" のリンクに rel に noopener か
+      noreferrer が含まれること。
+  12. 配信面監査: リポジトリ内の全ファイル（.git・__pycache__・node_modules・.wrangler 等の
+      一時ファイルを除く）が .assetsignore で除外されているか、公開許可リスト
+      （PUBLIC_FILES に明示した公開ファイルのみ）のどちらかであること。
+      どちらでもない内部ファイル（新規 .md/.py/.jsonc/.env 等）は FAIL。
+      _headers は Cloudflare が消費する設定として明示的に許可する。
+  13. トークン同期: series/tokens.css（正本）の角丸スケール --bh-r-surface / --bh-r-control /
+      --bh-r-small と assets/css/simple.css の --r-surface / --r-control / --r-small が一致すること。
+      罫線3段階（--bh-border-* と --border-*）も空白除去と小文字化をして比較できるため
+      同期を確認する（16進カラーの大文字小文字の差は吸収）。
+      色・影・タイポグラフィ・スペーシング等、形式が直接比較できないトークンは対象外。
+  14. メタ・基本構造整合: index / dev-log の canonical が sitemap.xml の loc に対応すること
+      （対応表 CANONICAL_SITEMAP で明示、双方向に一致）。3ページ全てに lang・title があり、
+      index / dev-log に meta description があること（404 は noindex のため description
+      要求から除外）。各ページの h1 がちょうど1つであること。全 <img> に alt 属性があること
+      （空 alt は装飾画像として許容。現状のアイコン画像は空 alt で装飾扱い）。
 """
 
 from __future__ import annotations
@@ -33,7 +58,7 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "dev-log.html", "404.html"]
@@ -46,6 +71,33 @@ SITEMAP = "sitemap.xml"
 
 BRANCHEAD_HOSTS = {"branchead.com", "www.branchead.com"}
 SKIP_SCHEMES = ("mailto:", "tel:", "data:", "javascript:", "blob:")
+
+# 検査12 で明示的に公開を許可するファイル（これ以外の非除外ファイルは配信事故とみなす。
+# ディレクトリのワイルドカードは使わず、公開ファイルを1件ずつ列挙する。
+# _headers は Cloudflare Pages/Workers が消費するセキュリティヘッダー設定であり、
+# ブラウザには本文としては返らず配信して安全な設定ファイルのため許可する）
+PUBLIC_FILES = {
+    "index.html", "dev-log.html", "404.html",
+    "robots.txt", "sitemap.xml", "site.webmanifest", "_headers",
+    "assets/css/simple.css", "assets/js/main.js",
+    "assets/fonts/geist-400.woff2", "assets/fonts/geist-500.woff2",
+    "assets/fonts/geist-600.woff2",
+    "assets/img/favicon.svg", "assets/img/apple-touch-icon.png",
+    "assets/img/icon-192.png", "assets/img/icon-512.png",
+    "assets/img/icon-maskable-512.png", "assets/img/og.png",
+    "screenshots/cycload-home.png", "screenshots/cycload-home.webp",
+    "screenshots/oclabo-icon.png", "screenshots/mask-icon.svg",
+    "screenshots/jouhou-icon.svg",
+}
+
+# 検査12 でファイル探索から除く一時ディレクトリ（.git と検査実行時に生じるキャッシュ等）
+SKIP_DIRS = {".git", "__pycache__", "node_modules", ".wrangler"}
+
+# 検査14 の canonical と sitemap.xml の loc の対応表（双方向に一致すること）
+CANONICAL_SITEMAP = {
+    "index.html": "https://branchead.com/",
+    "dev-log.html": "https://branchead.com/dev-log.html",
+}
 
 
 # ---------------------------------------------------------------- HTML 解析
@@ -60,12 +112,20 @@ class PageParser(HTMLParser):
         self.links = []          # (行, attrs)
         self.mains = []          # (行, attrs)
         self.aria_live = []      # (行, attrs)
+        self.a_tags = []         # (行, attrs) <a> の全属性（アンカー・外部リンク検査用）
+        self.ids = []            # (行, id値)
+        self.imgs = []           # (行, attrs)
+        self.html_attrs = {}     # <html> の属性（lang 検査用）
+        self.titles = []         # (行, テキスト)
+        self.h1_count = 0
         self.style_tag_count = 0
         self.inline_styles = []  # (行, tag)
         self.event_handlers = []  # (行, tag, 属性名)
         self.ldjson = []         # (行, テキスト)
         self._ldjson_buf = None
         self._ldjson_line = 0
+        self._title_buf = None
+        self._title_line = 0
 
     def handle_starttag(self, tag, attrs):
         self._common(tag, attrs)
@@ -74,6 +134,13 @@ class PageParser(HTMLParser):
         if tag == "script" and dict(attrs).get("type", "").lower() == "application/ld+json":
             self._ldjson_buf = []
             self._ldjson_line = self.getpos()[0]
+        if tag == "html" and not self.html_attrs:
+            self.html_attrs = dict(attrs)
+        if tag == "title":
+            self._title_buf = []
+            self._title_line = self.getpos()[0]
+        if tag == "h1":
+            self.h1_count += 1
 
     def _common(self, tag, attrs):
         line = self.getpos()[0]
@@ -93,7 +160,13 @@ class PageParser(HTMLParser):
                 self.event_handlers.append((line, tag, name))
         if "aria-live" in d:
             self.aria_live.append((line, d))
-        if tag == "meta":
+        if "id" in d and d["id"]:
+            self.ids.append((line, d["id"]))
+        if tag == "a":
+            self.a_tags.append((line, d))
+        elif tag == "img":
+            self.imgs.append((line, d))
+        elif tag == "meta":
             self.metas.append((line, d))
         elif tag == "link":
             self.links.append((line, d))
@@ -103,11 +176,16 @@ class PageParser(HTMLParser):
     def handle_data(self, data):
         if self._ldjson_buf is not None:
             self._ldjson_buf.append(data)
+        if self._title_buf is not None:
+            self._title_buf.append(data)
 
     def handle_endtag(self, tag):
         if tag == "script" and self._ldjson_buf is not None:
             self.ldjson.append((self._ldjson_line, "".join(self._ldjson_buf)))
             self._ldjson_buf = None
+        if tag == "title" and self._title_buf is not None:
+            self.titles.append((self._title_line, "".join(self._title_buf).strip()))
+            self._title_buf = None
 
 
 def parse_page(rel):
@@ -431,6 +509,241 @@ def check_hygiene():
     return problems, "3ページで style= / <style> / on* / 外部オリジン src・href を検査"
 
 
+# ---------------------------------------------------------------- 追加検査 10-14
+
+def _id_set_loader():
+    """対象ページの id 集合を遅延取得する関数を返す（PAGES 外の実在 HTML も parse する）。"""
+    cache = {}
+
+    def ids_of(rel):
+        if rel not in cache:
+            _, p = parse_page(rel)
+            cache[rel] = {i for _, i in p.ids}
+        return cache[rel]
+
+    return ids_of
+
+
+def _anchor_target(raw, page):
+    """href のうちアンカー検査の対象となるものについて (対象ページ, fragment, 生のhref) を返す。
+
+    対象外（外部URL・mailto: 等・fragment なし）は None。
+    同一ページの fragment（#foo）は対象ページを現在の page とする。
+    プロトコル相対（//host/...#fragment）は検査11で FAIL にするためここでは対象外とする。
+    """
+    v = raw.strip()
+    if "#" not in v:
+        return None
+    if v.startswith("//"):
+        # プロトコル相対URL（//host/...#frag）は検査11で FAIL とするためアンカー検査対象外
+        return None
+    low = v.lower()
+    if low.startswith(SKIP_SCHEMES):
+        return None
+    if "://" in v:
+        p = urlsplit(v)
+        if p.scheme not in ("http", "https"):
+            return None
+        if p.netloc.lower() not in BRANCHEAD_HOSTS:
+            return None
+        path, frag = p.path, p.fragment
+    else:
+        path, frag = v.split("#", 1)
+    if not frag:
+        # 空 fragment（# のみ）は壊れたアンカーとして問題にする
+        return (None, "", raw)
+    base_dir = posixpath.dirname(page)
+    path = path.split("?", 1)[0]
+    if not path:
+        rel = page
+    elif path.startswith("/"):
+        rel = path.lstrip("/")
+    else:
+        rel = posixpath.normpath(posixpath.join(base_dir, path))
+    if rel in ("", "."):
+        rel = "index.html"
+    if rel.endswith("/"):
+        rel += "index.html"
+    return (rel, frag, raw)
+
+
+def check_anchors():
+    """10. #fragment の実在と id 重複。"""
+    problems = []
+    ids_of = _id_set_loader()
+    n_checked = 0
+    for page in PAGES:
+        _, p = parse_page(page)
+        seen = {}
+        for line, i in p.ids:
+            seen.setdefault(i, []).append(line)
+        for i, lines in seen.items():
+            if len(lines) > 1:
+                problems.append(f"{page}: id '{i}' が重複（行 {', '.join(map(str, lines))}）")
+        for line, d in p.a_tags:
+            href = d.get("href", "")
+            tgt = _anchor_target(href, page)
+            if tgt is None:
+                continue
+            rel, frag, raw = tgt
+            n_checked += 1
+            if rel is None:
+                problems.append(f'{page}:{line} <a href="{raw}"> は空 fragment（# のみ）でアンカー先がない')
+                continue
+            if not rel.endswith(".html"):
+                continue
+            if not (ROOT / rel).is_file():
+                continue  # ページ自体の不存在は検査1の担当
+            ids = ids_of(rel)
+            # パーセントエンコード済み fragment（日本語 id 等）はデコードしてから比較
+            if frag not in ids and unquote(frag) not in ids:
+                problems.append(f'{page}:{line} <a href="{raw}"> の fragment #{frag} が {rel} に存在しない')
+    return problems, f"{n_checked} 件の fragment を検査、id 重複なし"
+
+
+def check_external_links():
+    """11. http:// ・プロトコル相対リンク禁止と target=_blank の rel。"""
+    problems = []
+    n_ext = 0
+    n_blank = 0
+    for page in PAGES:
+        _, p = parse_page(page)
+        for line, d in p.a_tags:
+            href = d.get("href", "")
+            if href.lower().startswith("http://"):
+                problems.append(f'{page}:{line} <a href="{href}"> が http:// で始まる（https のみ許可）')
+            if href.startswith("//"):
+                problems.append(f'{page}:{line} <a href="{href}"> がプロトコル相対（// で始まる）ため https 明示が必要')
+            if href.startswith("https://") or href.startswith("http://"):
+                host = urlsplit(href).netloc.lower()
+                if host not in BRANCHEAD_HOSTS:
+                    n_ext += 1
+            if (d.get("target") or "").lower() == "_blank":
+                n_blank += 1
+                rel = (d.get("rel") or "").lower().split()
+                if not any(r in ("noopener", "noreferrer") for r in rel):
+                    problems.append(f'{page}:{line} <a href="{href}" target="_blank"> に rel="noopener"（または noreferrer）がない')
+    return problems, f"外部リンク {n_ext} 件、target=_blank {n_blank} 件を検査"
+
+
+def check_delivery_surface():
+    """12. 全ファイルが .assetsignore 除外か公開許可リストのどちらかであること。"""
+    excluded = _load_assetsignore()
+
+    def is_excluded(rel):
+        for entry in excluded:
+            if rel == entry or rel.startswith(entry + "/"):
+                return True
+        return False
+
+    problems = []
+    n_public = 0
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        if any(part in SKIP_DIRS for part in rel.split("/")):
+            continue
+        if is_excluded(rel):
+            continue
+        if rel in PUBLIC_FILES:
+            n_public += 1
+            continue
+        problems.append(f"{rel} は .assetsignore で除外されておらず公開許可リストにもない（内部ファイルの配信事故の恐れ）")
+    return problems, f"公開許可 {n_public} ファイル + .assetsignore 除外で全ファイルをカバー"
+
+
+def _root_tokens(css_text):
+    """:root ブロック（先頭のもの）のカスタムプロパティを返す。"""
+    nocom = re.sub(r"/\*.*?\*/", "", css_text, flags=re.S)
+    m = re.search(r":root\s*\{(.*?)\}", nocom, re.S)
+    tokens = {}
+    if m:
+        for t in re.finditer(r"--([\w-]+)\s*:\s*([^;]+);", m.group(1)):
+            tokens[t.group(1)] = t.group(2).strip()
+    return tokens
+
+
+def check_token_sync():
+    """13. series/tokens.css と assets/css/simple.css の角丸（と罫線）トークン同期。"""
+    tokens = _root_tokens((ROOT / "series/tokens.css").read_text(encoding="utf-8"))
+    local = _root_tokens((ROOT / CSS).read_text(encoding="utf-8"))
+    # (正本のトークン名, simple.css のローカル変数名) の対応
+    pairs = [
+        ("bh-r-surface", "r-surface"),
+        ("bh-r-control", "r-control"),
+        ("bh-r-small", "r-small"),
+        # 罫線3段階も値の形式が同じ（rgba は空白差のみ）なので空白除去で比較できる
+        ("bh-border-strong", "border-strong"),
+        ("bh-border-line", "border-line"),
+        ("bh-border-faint", "border-faint"),
+    ]
+    problems = []
+    detail = []
+    for canon, loc in pairs:
+        cv = tokens.get(canon)
+        lv = local.get(loc)
+        if cv is None or lv is None:
+            problems.append(f"トークン同期: --{canon} または --{loc} が読めない（正本: {cv}, local: {lv}）")
+            continue
+        # 空白を除去し小文字化して比較（rgba(23, 23, 23, 0.06) 等の表記ゆれと
+        # 16進カラーの大文字小文字の差（#E5E5E5 / #e5e5e5）を吸収）
+        if re.sub(r"\s+", "", cv).lower() != re.sub(r"\s+", "", lv).lower():
+            problems.append(f"トークン不一致: series/tokens.css --{canon}: {cv} と simple.css --{loc}: {lv}")
+        else:
+            detail.append(f"--{canon}=--{loc}={cv}")
+    return problems, "; ".join(detail)
+
+
+def check_meta_structure():
+    """14. canonical/sitemap 対応・lang/title/description・h1・img alt。"""
+    problems = []
+    detail = []
+    # canonical と sitemap の対応（双方向）
+    try:
+        tree = ET.parse(ROOT / SITEMAP)
+        ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        locs = {loc.text.strip() for loc in tree.getroot().findall(f".//{ns}loc") if loc.text}
+    except ET.ParseError as e:
+        locs = set()
+        problems.append(f"sitemap.xml の XML パース失敗: {e}")
+    for page, canon_url in CANONICAL_SITEMAP.items():
+        _, p = parse_page(page)
+        canonicals = [d.get("href", "") for _, d in p.links if d.get("rel") == "canonical"]
+        if not canonicals:
+            problems.append(f"{page}: canonical がない（対応表では {canon_url}）")
+        elif canonicals[0] != canon_url:
+            problems.append(f"{page}: canonical {canonicals[0]} が対応表の {canon_url} と違う")
+        elif canon_url not in locs:
+            problems.append(f"{page}: canonical {canon_url} が sitemap.xml の loc にない")
+    extra = locs - set(CANONICAL_SITEMAP.values())
+    if extra:
+        problems.append(f"sitemap.xml に canonical 対応表にない loc がある: {sorted(extra)}")
+    detail.append(f"canonical/sitemap 対応 {len(CANONICAL_SITEMAP)} 件")
+
+    for page in PAGES:
+        text, p = parse_page(page)
+        if not (p.html_attrs.get("lang") or "").strip():
+            problems.append(f"{page}: <html> に lang 属性がない")
+        titles = [t for _, t in p.titles if t]
+        if len(titles) != 1:
+            problems.append(f"{page}: <title> がちょうど1つでない（{len(titles)} 件）")
+        if page != "404.html":
+            # 404 は noindex のため検索結果に description が出ない。現状のままとし
+            # description 要求からは除外する（追加しても効果がなく最小変更を優先）
+            descs = [d.get("content", "") for _, d in p.metas
+                     if d.get("name") == "description" and d.get("content", "").strip()]
+            if not descs:
+                problems.append(f"{page}: meta description がない")
+        if p.h1_count != 1:
+            problems.append(f"{page}: h1 が {p.h1_count} 個（ちょうど1つにすべき）")
+        for line, d in p.imgs:
+            if "alt" not in d:
+                problems.append(f'{page}:{line} <img src="{d.get("src", "")}"> に alt 属性がない（空 alt は装飾として許容）')
+        detail.append(f"{page}: lang/title/h1/img alt OK")
+    return problems, "; ".join(detail)
+
+
 # ---------------------------------------------------------------- 実行
 
 def main():
@@ -444,6 +757,11 @@ def main():
         ("7. 404.html の canonical なし / noindex / 絶対パス参照", check_404),
         ("8. main#content tabindex=-1 と aria-live", check_structure),
         ("9. インラインstyle・<style>・on*・外部オリジン読み込みなし", check_hygiene),
+        ("10. #fragment の実在と id 重複なし", check_anchors),
+        ("11. 外部リンクは https 明示のみ（http://・プロトコル相対禁止）・target=_blank に rel=noopener/noreferrer", check_external_links),
+        ("12. 配信面監査: 全ファイルが除外か公開許可リスト", check_delivery_surface),
+        ("13. series/tokens.css と simple.css の角丸・罫線トークン同期", check_token_sync),
+        ("14. canonical/sitemap・lang/title/description・h1・img alt", check_meta_structure),
     ]
     failed = 0
     for name, fn in checks:
