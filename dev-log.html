@@ -28,6 +28,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/simple.css">
 </head>
@@ -61,14 +62,74 @@
         <section aria-labelledby="log">
           <h2 id="log">記録<button class="anchor" type="button" data-anchor="log" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <div class="logfilter" role="group" aria-label="プロダクトで絞り込む">
-            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（48）</button>
-            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（10）</button>
-            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（11）</button>
-            <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（14）</button>
-            <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（13）</button>
-            <p class="logfilter__count" aria-live="polite">全 48 件を表示中</p>
+            <button class="logfilter__btn" type="button" data-filter="all" aria-pressed="true">すべて（55）</button>
+            <button class="logfilter__btn" type="button" data-filter="branchead" aria-pressed="false">branchead（12）</button>
+            <button class="logfilter__btn" type="button" data-filter="cycload" aria-pressed="false">Cycload（12）</button>
+            <button class="logfilter__btn" type="button" data-filter="jouhou" aria-pressed="false">jouhou（16）</button>
+            <button class="logfilter__btn" type="button" data-filter="oyster" aria-pressed="false">Oyster（15）</button>
+            <p class="logfilter__count" aria-live="polite">全 55 件を表示中</p>
           </div>
           <ol class="log">
+            <li class="log__item" id="log-20261230-配信面・整合性の監査と-tools-check-site-py-への検査追加-検" data-product="branchead">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-30">2026-12-30</time>
+                
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
+              </p>
+              <h3 class="log__title">配信面・整合性の監査と tools/check_site.py への検査追加（検査10〜14）・README 整備</h3>
+              <p class="log__name">機能名: サイト静的検査の強化（tools/check_site.py に検査10〜14を追加）と README.md の現状追従</p>
+              <p class="log__effect">利用理由への効果: 内部ドキュメント等の意図しない公開や、リンク切れ・トークン正本とのずれ・メタ不整合が起きてもローカルの1コマンドで検知できるようになり、静かな再発を防げる。README が現状と一致するため、運用手順の誤りも減る。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">静的配信サイトの事故を未然に検知するため、tools/check_site.py（標準ライブラリのみ、既存9項目はそのまま）に検査10〜14を追加した。検査10: 3ページの #アンカー（同一ページ・相対ページ#fragment・https://branchead.com/...#fragment・/#fragment）の対象 id 実在とページ内 id 重複の検査（fragment はパーセントエンコード済みでもデコードして比較し、対象ページは PAGES 外の実在 HTML も parse して id を取得。空 fragment は現状に存在せず壊れたアンカーとして FAIL とする方針）。検査11: 外部リンクの http:// およびプロトコル相対（// で始まるもの）の禁止（https 明示のみ）と target=&quot;_blank&quot; への rel=&quot;noopener/noreferrer&quot; 付与の検査。検査12: 配信面監査 — リポジトリ内の全ファイル（.git・__pycache__ 等の一時ファイルを除く）が .assetsignore で除外されているか、PUBLIC_FILES に明示した公開許可リスト（ワイルドカードなしの全23ファイル列挙。_headers は Cloudflare が消費する設定として明示的に許可）のどちらかであることを検査し、新規の内部ファイル（.md/.py/.jsonc/.env 等）の配信混入を FAIL にする。検査13: series/tokens.css（正本）の角丸スケール --bh-r-surface / --bh-r-control / --bh-r-small と assets/css/simple.css の --r-surface / --r-control / --r-small の同期、および罫線3段階（--bh-border-* と --border-*、空白差と大文字小文字差は吸収して比較）。色・影・タイポグラフィ等の形式が直接比較できないトークンは対象外とした。検査14: index / dev-log の canonical と sitemap.xml の loc の対応（対応表で明示し双方向に一致）、3ページの lang / title、index / dev-log の meta description（404 は noindex のため description 要求から除外）、各ページ h1 ちょうど1つ、全 img の alt 属性（空 alt は装飾として許容）の整合。現状では全14項目が OK で実在の不整合はなかったため index.html / dev-log.html / 404.html は変更しておらず、sitemap.xml の lastmod 更新も不要。README.md は構成表に tools/check_site.py を追加し、「ローカルで確認する」に <code>python3 tools/check_site.py</code> の実行方法と全14項目の検査概要を追記し、simple.css の説明を UI統一後の現状（影・色なし、角丸スケールあり）に合わせて是正した。dev-log.html の再生成は別途行う（このブランチでは dev-log.html を変更していない）。本番未反映（未マージ・未デプロイ）。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261228-Issue-28-目標日-試験日-の設定と残り日数・今日の分量の逆算" data-product="jouhou">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-28">2026-12-28</time>
+                <span class="log__issue">Issue #28</span>
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #28: 目標日（試験日）の設定と残り日数・今日の分量の逆算</h3>
+              
+              <p class="log__effect">利用理由への効果: 競合の情報Iアプリと同じように、目標日から逆算して「今日は○問ペース」が毎日自動で決まるため、「今日やる分量がわかる」ことがサイトを毎日開いて演習を続ける理由になる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">設定画面（<code>/settings</code>）に「目標日（試験日）」セクションを追加し、日付入力で目標日を登録・変更でき、専用の「解除する」ボタンまたは日付を空にすることで解除できるようにした。保存は端末内 localStorage のみで、既存キー <code>jouhou.store.v1</code>（schemaVersion 1）に <code>targetDate</code>（YYYY-MM-DD）の optional 追加のみを行い、移行は不要。過去の記録（<code>targetDate</code> なし）はそのまま読み書きでき、未設定時はキー自体を持たないため記録の形式が変わらない。ホーム画面の「今日やること」ブロックに、目標日設定時のみ「試験まであと○日／未回答○問／今日は○問ペース」のカードを表示する。未設定・不正な日付のときは何も表示せず従来表示のまま。日数は JST の日付境界（暦日）で計算し、当日は「あと0日」、過去日は負数の日数を見せず「あと0日」＋ペースは残り未回答すべてという安全な表示にする。未回答数は既存の集計ロジック（<code>latestAttemptMap</code> / <code>statusCounts</code>）をそのまま再利用して全問題から数える。日数・ペース計算は <code>src/lib/targetDate.ts</code> の純粋関数（<code>parseTargetDate</code> / <code>daysUntilTarget</code> / <code>pacePerDay</code> / <code>targetDatePlan</code> / <code>formatTargetPlan</code>）に切り出し、当日・過去日・不正値・未回答0・ペース切り上げなどの単体テストを <code>tests/targetDate.test.ts</code> に、後方互換のテストを <code>tests/store.test.ts</code> に追加した。通知・アカウント同期は範囲外。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261228-UI-角丸スケールを-oyster-のデザイン言語-面8-操作6-小4-に統一" data-product="jouhou">
+              <p class="log__meta">
+                <span class="tag">jouhou</span>
+                <time class="log__date" datetime="2026-12-28">2026-12-28</time>
+                
+                <a class="log__site" href="https://jouhou.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">UI: 角丸スケールを oyster のデザイン言語（面8 / 操作6 / 小4）に統一</h3>
+              
+              <p class="log__effect">利用理由への効果: 面・操作・小要素の角丸が一貫したスケールになるため、どの画面でも「これは触れる要素か、ただの表示か」が形で直感的に読み取れ、学習画面に落ち着いた一貫性が生まれる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">角丸を3段スケールに統一した。正準トークンとして <code>src/styles/tokens.css</code> に <code>--radius-surface: 8px</code>（面: カード・ダイアログ・メニュー・アラート・パネル）／<code>--radius-control: 6px</code>（操作要素: ボタン・入力・セレクト・タブ）／<code>--radius-small: 4px</code>（小要素: チップ・バッジ・タグ・メニュー項目・ツールチップ）を定義し、既存エイリアスは互換のため残して正準トークンへ向けた（<code>--radius-card</code>→surface、<code>--radius-chip</code>→small、<code>--radius-nested</code>→small、<code>--radius-sm</code>→control。sm は支配的な用途がセグメント項目等の操作要素のため control で、値は 6px のまま変わらない）。系列コピーの <code>--bh-r-*</code>（6/10/18/24px）は正本一致テストの対象なので定義を変更せず、jouhou 側のエイリアスで上書きする形にした。各 module.css の直書き角丸（7/8/10/12px、3px、5px）は役割に応じて 8/6/4 のトークン参照に置き換え（面: visual・packet・cipherBox・preview・feedback・misconception・figSkeleton・pattern・report・note/info・各カード等、操作: 各ボタン・入力・検索・選択肢・セグメント・セル等、小: チップ相当・readoutItem・codeLine・凡例スウォッチ等）。円形が意味を持つものは例外として現状維持した（アバター/ロゴ丸・分野ドット・ステップドット・後で解くボタン等の <code>--radius-round: 50%</code>、高さ14pxに対して 7px のプログレスバー/メーターの丸端 8箇所）。ピル型のボタン（旧 <code>--radius-chip</code> 参照の primaryBtn / subtleBtn / rowLink）は 6px（control）へ re-point した。高さ・padding・44px タッチターゲットは一切変更していない。<code>src/styles/designTokens.test.ts</code> の角丸許可リストはスケール変更に合わせて <code>8/6/4px と円形のみ</code> に更新した（厳格な許可リストのまま。許可色一覧・コントラスト検証は無変更）。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261228-oyster-新デザイン言語への統一-系列トークン正本の改訂と-branchea" data-product="branchead">
+              <p class="log__meta">
+                <span class="tag">branchead</span>
+                <time class="log__date" datetime="2026-12-28">2026-12-28</time>
+                
+                <a class="log__site" href="https://branchead.com/">サイトを見る</a>
+              </p>
+              <h3 class="log__title">oyster 新デザイン言語への統一（系列トークン正本の改訂と branchead 自身への角丸適用）</h3>
+              <p class="log__name">機能名: 系列トークン正本 series/tokens.css の改訂と、branchead 自身（assets/css/simple.css）への角丸スケール適用</p>
+              <p class="log__effect">利用理由への効果: 系列全体で角丸と罫線の「段階の考え方」が oyster の新デザイン言語と共通になり、今後プロダクト間を行き来しても一貫した操作感で使える。branchead 自身も面 / 操作 / 小要素の角丸がそろうことで、直角一辺倒だった印象に抑制がかかり、ボタンや囲みが押しやすく見える。コピー先との差分は運用ルールどおり branchead の PR → 各リポジトリの PR の順で解消される。なお、dev-log.html の再生成はマージ後に別途行う（このブランチでは dev-log.html を変更していない）。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">UI を oyster の新デザイン言語に統一した。正本である series/tokens.css の角丸トークンを新スケール（面 8px / 操作要素 6px / 小要素 4px）へ改訂し（--bh-r-card 24→8、--bh-r-pill 18→6、--bh-r-nested 10→4、--bh-r-sm 6→4。トークン名はコピー先互換のため全て残し、値だけ変更）、意味名エイリアス（--bh-r-surface: 8px / --bh-r-control: 6px / --bh-r-small: 4px）を追加した。--bh-r-pill はもうピル形状ではないことをコメントで明記。罫線3段階のトークン（--bh-border-strong / --bh-border-line / --bh-border-faint、ライトと :root[data-theme=&quot;dark&quot;] の両方）も正本に追加し、既存 --bh-hairline は互換のため残して line と同値であることをコメントした。新しい色相は追加していない（faint は既存 ink のアルファ）。series/DESIGN.md も正本と食い違わないよう同期した（Border Radius 表、Components の radius 記述、罫線3段階の説明追加）。branchead 自身の見た目には assets/css/simple.css で角丸スケールを限定的に適用した（面 8px: .shot a（overflow:hidden で画像のはみ出し防止）／操作要素 6px: .cta__btn・.links .try・.logfilter__btn・.copy・.skip／小要素 4px: .tag・code。角丸値は :root のローカル変数 --r-surface / --r-control / --r-small で一元管理し直書きしていない）。罫線も simple.css に3段階を定義し（--border-strong / --border-line / --border-faint）、既存の --line / --line-soft の参照は全て置き換え（旧変数は互換のため定義だけ残す）、シェルの縦罫線とヘッダー下線だけを最も弱い faint に寄せた。構造線（セクション区切り等）は strong のまま。シェルの縦罫線・ヘッダー・セクション区切りの罫線そのものや鋲（.rivet）には角丸を適用していない（構造線は直角のまま）。LiquidGlass質感・背景グラデーション壁紙は oyster 固有のため持ち込んでいない（既存ヘッダーの backdrop-filter は現状維持）。フォントは既存の Geist 系スタックのまま。色の役割（primary=ink モノクロ、赤は装飾のみ）は現状どおりで、新しい色相・コントラストを下げる変更はしていない。URL・コンテンツ・文言・リンク先・HTML構造は変更なし（CSS と docs のみ）。コピー先（cycload / jouhou 等）のトークン同期は別担当が並行しており、このリポジトリ内では他リポジトリのファイルを触っていないため、正本改訂後はコピー先との一時的な差分が生じる。</p>
+              </details>
+            </li>
             <li class="log__item" id="log-20261228-Issue-26-プロダクト紹介に最終更新日を表示" data-product="branchead">
               <p class="log__meta">
                 <span class="tag">branchead</span>
@@ -84,6 +145,36 @@
                 <p class="log__sum">index.html の各プロダクト紹介（article.product）のリンク行に、既存クラス <code>note</code> を再利用して「最終更新 &lt;time datetime=&quot;2026-12-27&quot;&gt;2026-12-27&lt;/time&gt;（開発ログ）」を表示した（開発ログ部分は dev-log.html へのリンク）。表示した日付は dev-log.html（tools/build_dev_log.py が各リポジトリの docs/feature-log.md を集約した生成物）上の各プロダクトの最新記録日付であり、dev-log.html を解析して oyster と jouhou は 2026-12-27、cycload は 2026-12-28 であることを確認した（2026-12-28 に dev-log.html を再生成した時点の最新記録日付）。mask は build_dev_log.py の SOURCES の集約対象外でこのリポジトリ内で日付を確認できないため、日付は表示していない。静的表示とし、tools/build_dev_log.py は変更していない。更新手順: dev-log.html を再生成したら、その時点の各プロダクトの最新記録日付を dev-log.html から確認し、index.html の各「最終更新」の日付を合わせて更新する。新規CSSは追加せず、デザイン（モノクロ・ヘアライン、既存トークン）・アンカー・既存リンクは変えていない。料金・受託可否・返信目安など未確定の事実や、「稼働中」等の新たな稼働状況の断定は文言に含めていない。</p>
               </details>
             </li>
+            <li class="log__item" id="log-20261228-Issue-63-残件-groupId-の無いタスク行を非クリックに戻す" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-28">2026-12-28</time>
+                <span class="log__issue">Issue #63</span>
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #63 残件: groupId の無いタスク行を非クリックに戻す</h3>
+              
+              <p class="log__effect">利用理由への効果: 押せない行が押せるように見える誤解をなくし、ホームの導線の信頼性を保つ。ボタンとして機能する行だけがボタンらしく見えることで、ユーザーは実際に遷移できる行を迷わず選べる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">/home の「自分のタスク」各行のボタン化・ボードのタスク詳細への遷移・所属グループ名の表示は、既に 2026-12-26 / 2026-12-27 のエントリで main に実装済みであり、今回はその残件修正のみを行った。groupId を持たないタスク (型上 null の場合) の行はボタン化せず非クリックのままとし、ポインタカーソル・hover / focus-visible 効果・行末の Chevron も出さない。groupId を持つタスク行のボタン化・遷移 (<code>/groups/&lt;groupId&gt;?task=&lt;taskId&gt;</code> の既存ディープリンク)・グループ名表示の挙動は維持する。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261228-角ばったデザインへの変更-角丸スケールの統一-面-8px-操作-6px-小-4p" data-product="oyster">
+              <p class="log__meta">
+                <span class="tag">Oyster</span>
+                <time class="log__date" datetime="2026-12-28">2026-12-28</time>
+                
+                <a class="log__site" href="https://oyster.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">角ばったデザインへの変更: 角丸スケールの統一 (面 8px / 操作 6px / 小 4px)</h3>
+              
+              <p class="log__effect">利用理由への効果: 面と操作要素の角の大きさが揃うことで画面の見通しが良くなり、「どこが押せるか」が形で直感的に伝わる。丸は意味のある円 (状態ドット・進捗) だけに残るので、丸＝ボタンの学習が壊れない。ガラスの質感は維持したままなので、見た目の高級感を落とさずに操作のしやすさだけを上げられる。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">UI 全体の角丸を「丸 (999px)」優先から角ばった3段階スケールに変えた。面 (カード・パネル・ダイアログ・一覧の行) は <code>surface</code> 8px、操作要素 (ボタン・チップ・タブ・入力・バッジ・カレンダーの予定チップ) は <code>control</code> 6px、小要素は <code>small</code> 4px に統一し、<code>theme.ts</code> の <code>radiusTokens</code> と <code>glass.css</code> の <code>--oc-radius-*</code>、<code>theme.shape.borderRadius</code> の土台 8px を単一の基準に揃えた。例外として円形が意味を持つもの (優先度ドット・ローディングの明滅ドット・ステータスドット・プログレスバーと見出しアクセントバーの丸端) は <code>&quot;999px&quot;</code> / <code>&quot;50%&quot;</code> のまま残す。Liquid Glass の質感と <code>.oc-wallpaper</code> の背景グラデーションは維持し、ガラス面のぼかし・縁・影もそのまま。</p>
+              </details>
+            </li>
             <li class="log__item" id="log-20261228-env-無しでも本番デプロイできるビルド-本番デフォルトエンドポイント-hCap" data-product="cycload">
               <p class="log__meta">
                 <span class="tag">Cycload</span>
@@ -97,6 +188,21 @@
               <details class="log__details">
                 <summary>技術的な概要</summary>
                 <p class="log__sum">ビルド時環境変数への依存を無くし、<code>.env</code> 無しの <code>npm run build</code> が本番を壊さないようにした。(1) API エンドポイントの解決を <code>src/lib/apiEndpoint.ts</code> に共通化した（<code>resolveApiEndpoint</code> / <code>configuredApiEndpoint</code>）。<code>VITE_API_ENDPOINT</code> 未設定の本番ビルドは <code>https://cycload.branchead.com</code>（Worker と同一オリジン）をデフォルトとし、開発サーバーでは従来どおりデモモード（localStorage のみ）。<code>VITE_API_ENDPOINT=demo</code> を設定すると本番ビルドでも明示的にデモモードになる。従来は <code>.env</code> 無しのビルドがデモモードのバンドルを本番へ上書きする事故があった。<code>storage.ts</code> / <code>bicycleRouting.ts</code> / <code>cycleReference.ts</code> はこの共通実装を使う。(2) hCaptcha のサイトキー（公開値）をビルド時定数から実行時のリモート設定へ移した。Worker の <code>GET /api/health</code> が <code>features.hcaptcha_site_key</code>（未設定時は <code>null</code>）を返し、クライアントは <code>getHcaptchaSiteKey()</code>（<code>src/lib/storage.ts</code>）で取得する（<code>VITE_HCAPTCHA_SITE_KEY</code> が設定されていればそれを優先）。<code>ReportModal.tsx</code> と <code>MapView.tsx</code> はキーを非同期に受け取り、未取得・取得失敗時は fail-closed（投稿を止める／「キーがない」表示）でキャプチャをスキップしない。デモモードではキー不要。テストは <code>src/lib/apiEndpoint.test.ts</code> と <code>worker/index.test.ts</code>（health のサイトキー有無）に追加し、<code>npm run typecheck</code> / <code>npm test</code> は全件合格。ドキュメント（README.md / AGENTS.md / .env.example）も「.env は任意・本番ビルドのデフォルト・サイトキーは /api/health から」の新仕様に更新した。</p>
+              </details>
+            </li>
+            <li class="log__item" id="log-20261228-Issue-77-場所検索結果から-出発地-目的地にしてルート作成" data-product="cycload">
+              <p class="log__meta">
+                <span class="tag">Cycload</span>
+                <time class="log__date" datetime="2026-12-28">2026-12-28</time>
+                <span class="log__issue">Issue #77</span>
+                <a class="log__site" href="https://cycload.branchead.com">サイトを見る</a>
+              </p>
+              <h3 class="log__title">Issue #77: 場所検索結果から「出発地／目的地にしてルート作成」</h3>
+              
+              <p class="log__effect">利用理由への効果: 「○○まで走りたい」を検索結果の一手でルート作成に直結できるため、出発前の「この道でよいか」確認が地図を探す手間なく始められ、走行後にその区間へ投稿したくなる流れが作りやすくなる。目的地だけ先に選んでも捨てられず、出発地を決めた時点でルートが完成するため、計画の途中で離脱しにくい。</p>
+              <details class="log__details">
+                <summary>技術的な概要</summary>
+                <p class="log__sum">「場所を探す」シートの各検索結果に「ここを出発地にしてルート作成」「ここを目的地にしてルート作成」の2つのアクションを追加し（モバイル幅では「出発地」「目的地」の短縮表記。文言は i18n 辞書 <code>search.routeFromHere</code> / <code>search.routeToHere</code> ほか ja/en 両方）、選ぶとルート作成がその地点を抱えた状態で開く。出発地を選んだ場合は従来どおり即座にルートの先頭へ入り、プランナーの notice に「出発地点を{name}にしました」。目的地を選んだ場合は（出発地がまだ無いため <code>setRouteEndpoint</code> なら no-start 拒否になるところを）目的地（座標+名前）を pending として保持し、ルート作成を開いたうえで notice に「目的地を{name}にしました。出発地を選んでください」（<code>route.pendingDestinationSet</code>、ja/en）を表示し、地図をその地点へ寄せる。その後出発地が設定されると（プランナーの出発地の地名検索・地図タップ・現在地のいずれでも）、保持した目的地が既存の <code>setRouteEndpoint(points, &#x27;end&#x27;, pending)</code> の規約（30m重複拒否・50点上限・filler展開）で自動的に末尾へ入る。重複・上限で拒否された場合は既存の notice 文言（<code>route.duplicateTap</code>／<code>route.tooLong</code>）で知らせ、保持は維持して出発地を選び直せる（成功時のみ保持を解除）。リセット・キャンセル・検索の開き直し・ルート取込/復元などプランナーを白紙化・置換する操作では保持を解除し、古い目的地が後から勝手に入らないようにした。保持から末尾への投入ロジックは純粋関数 <code>appendPendingDestination</code>（<code>src/lib/routeFill.ts</code>。<code>routeEndpointFromSearch</code> = <code>setRouteEndpoint</code> + notice 分類経由で再利用し、並行する端点追加ロジックは作らない）として切り出し、<code>src/lib/routeFill.test.ts</code> で出発地が入る／重複拒否／名前の引き継ぎ／目的地保持→出発地設定で末尾に入る／重複・上限拒否をテストで固定。既存URL・API・投稿フロー・既存機能の互換性は維持。</p>
               </details>
             </li>
             <li class="log__item" id="log-20261227-Issue-21-テーマ分類-分野をまたぐ横断分類" data-product="jouhou">
@@ -792,14 +898,14 @@
           <h2 id="sources">このログについて<button class="anchor" type="button" data-anchor="sources" aria-label="このセクションへのリンクをコピー">#</button></h2>
           <p>
             このページは <code>tools/build_dev_log.py</code> で生成した静的ページです
-            （生成日: 2026-12-28）。実行時に外部リポジトリを参照しません。
+            （生成日: 2026-12-30）。実行時に外部リポジトリを参照しません。
             取得元と取得方法は以下のとおりです。
           </p>
           <ul class="points">
-            <li>branchead — <a href="https://github.com/yf-1229/branchead/blob/main/docs/feature-log.md">yf-1229/branchead/docs/feature-log.md</a>（このリポジトリの docs/feature-log.md、取得日 2026-12-28）</li>
-            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（GitHub main (yf-1229/cycload)、取得日 2026-12-28）</li>
-            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（GitHub main (yf-1229/jouhou)、取得日 2026-12-28）</li>
-            <li>Oyster — <a href="https://github.com/yf-1229/oyster/blob/main/docs/feature-log.md">yf-1229/oyster/docs/feature-log.md</a>（GitHub main (yf-1229/oyster)、取得日 2026-12-28）</li>
+            <li>branchead — <a href="https://github.com/yf-1229/branchead/blob/main/docs/feature-log.md">yf-1229/branchead/docs/feature-log.md</a>（このリポジトリの docs/feature-log.md、取得日 2026-12-30）</li>
+            <li>Cycload — <a href="https://github.com/yf-1229/cycload/blob/main/docs/feature-log.md">yf-1229/cycload/docs/feature-log.md</a>（GitHub main (yf-1229/cycload)、取得日 2026-12-30）</li>
+            <li>jouhou — <a href="https://github.com/yf-1229/jouhou/blob/main/docs/feature-log.md">yf-1229/jouhou/docs/feature-log.md</a>（GitHub main (yf-1229/jouhou)、取得日 2026-12-30）</li>
+            <li>Oyster — <a href="https://github.com/yf-1229/oyster/blob/main/docs/feature-log.md">yf-1229/oyster/docs/feature-log.md</a>（GitHub main (yf-1229/oyster)、取得日 2026-12-30）</li>
           </ul>
           <p>
             最新の記録は各リポジトリの <code>docs/feature-log.md</code> が正です。
@@ -818,8 +924,15 @@
         <p class="toc__label" id="toc-label">このページ</p>
         <ul>
           <li><a href="#log">記録</a></li>
+          <li class="toc__sub"><a href="#log-20261230-配信面・整合性の監査と-tools-check-site-py-への検査追加-検">12-30 branchead</a></li>
+          <li class="toc__sub"><a href="#log-20261228-Issue-28-目標日-試験日-の設定と残り日数・今日の分量の逆算">12-28 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261228-UI-角丸スケールを-oyster-のデザイン言語-面8-操作6-小4-に統一">12-28 jouhou</a></li>
+          <li class="toc__sub"><a href="#log-20261228-oyster-新デザイン言語への統一-系列トークン正本の改訂と-branchea">12-28 branchead</a></li>
           <li class="toc__sub"><a href="#log-20261228-Issue-26-プロダクト紹介に最終更新日を表示">12-28 branchead</a></li>
+          <li class="toc__sub"><a href="#log-20261228-Issue-63-残件-groupId-の無いタスク行を非クリックに戻す">12-28 Oyster</a></li>
+          <li class="toc__sub"><a href="#log-20261228-角ばったデザインへの変更-角丸スケールの統一-面-8px-操作-6px-小-4p">12-28 Oyster</a></li>
           <li class="toc__sub"><a href="#log-20261228-env-無しでも本番デプロイできるビルド-本番デフォルトエンドポイント-hCap">12-28 Cycload</a></li>
+          <li class="toc__sub"><a href="#log-20261228-Issue-77-場所検索結果から-出発地-目的地にしてルート作成">12-28 Cycload</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-21-テーマ分類-分野をまたぐ横断分類">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-22-用語を34語に拡充">12-27 jouhou</a></li>
           <li class="toc__sub"><a href="#log-20261227-Issue-23-実験一覧の検索・絞り込み">12-27 jouhou</a></li>

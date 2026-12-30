@@ -47,6 +47,19 @@ OK を出して終了コード 0 を返す。
       index / dev-log に meta description があること（404 は noindex のため description
       要求から除外）。各ページの h1 がちょうど1つであること。全 <img> に alt 属性があること
       （空 alt は装飾画像として許容。現状のアイコン画像は空 alt で装飾扱い）。
+  15. キャッシュ方針: Workers 静的アセットの _headers はマッチした複数ルールのヘッダーを
+      結合する（同名ヘッダーはカンマ連結）ため、公開パスごとにシミュレートして
+      「適用される Cache-Control がちょうど1つ」であることを検査する。
+      HTML（/・/*.html）とルート直下メタ（robots.txt 等）は no-cache、
+      /assets/* は public かつ上限つきの max-age（604800 秒以下）で immutable・no-cache 禁止
+      （アセットのファイル名にハッシュを含まないため長期キャッシュは禁止）。
+  16. フォント preload の妥当性: index / dev-log の <link rel="preload" as="font"> が実在する
+      ファイルを指し crossorigin を持ち、simple.css の @font-face で宣言された全フォントと
+      一致すること（逆に preload されていても @font-face にないものも不可）。
+  17. a11y 基盤: simple.css に :focus-visible・prefers-reduced-motion・.skip:focus のルールが
+      あり、各ページのスキップリンクがちょうど1つで飛び先 id が実在すること。
+  18. JS の DOM シンク非使用: assets/js/main.js に innerHTML / outerHTML /
+      insertAdjacentHTML / document.write / eval( / new Function( がないこと。
 """
 
 from __future__ import annotations
@@ -744,6 +757,177 @@ def check_meta_structure():
     return problems, "; ".join(detail)
 
 
+# ---------------------------------------------------------------- 追加検査 15-18
+
+def _parse_headers_blocks():
+    """_headers を (パス, {ヘッダー名lower: 値}) のブロック列に分解する。コメント行は無視。"""
+    blocks = []
+    path = None
+    headers = {}
+    for line in (ROOT / HEADERS).read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if not line.startswith((" ", "\t")):
+            if path is not None:
+                blocks.append((path, headers))
+            path = s
+            headers = {}
+        elif ":" in s:
+            name, _, value = s.partition(":")
+            headers[name.strip().lower()] = value.strip()
+    if path is not None:
+        blocks.append((path, headers))
+    return blocks
+
+
+def _headers_pattern_match(pattern, path):
+    """Cloudflare _headers のパスパターンマッチを模倣する（splat * は任意文字列にマッチ）。"""
+    regex = "^" + ".*".join(re.escape(part) for part in pattern.split("*")) + "$"
+    return re.match(regex, path) is not None
+
+
+def _cache_controls_for(path, blocks):
+    """要求パスにマッチする全ブロックが適用する Cache-Control 値のリスト（結合動作の模倣）。"""
+    return [
+        headers["cache-control"]
+        for pattern, headers in blocks
+        if _headers_pattern_match(pattern, path) and "cache-control" in headers
+    ]
+
+
+def check_cache_headers():
+    """15. キャッシュ方針: 公開パスごとに適用される Cache-Control がちょうど1つであること。
+
+    Workers 静的アセットの _headers はマッチした複数ルールのヘッダーを結合する
+    （同名ヘッダーはカンマ連結される）ため、/* と /assets/* の両方に Cache-Control が
+    あるとアセット応答に no-cache と max-age が重複適用される。パス別ルール分割で
+    応答クラスごとに1つだけマッチする構造を強制する。
+    """
+    blocks = _parse_headers_blocks()
+    problems = []
+    detail = []
+    if not any(pattern == "/*" for pattern, _ in blocks):
+        problems.append("_headers に /* ブロックがない（セキュリティヘッダーの全パス適用のため必須）")
+
+    # 検査対象の要求パス: 公開許可リストの全ファイル + ルート "/"
+    test_paths = ["/"] + ["/" + f for f in sorted(PUBLIC_FILES) if f != HEADERS]
+    n_asset = 0
+    for path in test_paths:
+        ccs = _cache_controls_for(path, blocks)
+        if len(ccs) == 0:
+            problems.append(f"{path}: マッチする Cache-Control ルールが0件（キャッシュ方針が不定）")
+            continue
+        if len(ccs) > 1:
+            problems.append(f"{path}: Cache-Control が {len(ccs)} 件マッチして重複適用される（値: {ccs}）。結合で no-cache 等が混入する恐れがある")
+            continue
+        cc = ccs[0]
+        low = cc.lower()
+        if path == "/" or path.endswith(".html"):
+            if "no-cache" not in low:
+                problems.append(f"{path} (HTML) の Cache-Control に no-cache がない: {cc}")
+        elif path.startswith("/assets/"):
+            n_asset += 1
+            if "no-cache" in low:
+                problems.append(f"{path} (アセット) の Cache-Control に no-cache が含まれる: {cc}")
+            if "public" not in low:
+                problems.append(f"{path} (アセット) の Cache-Control に public がない: {cc}")
+            m = re.search(r"max-age=(\d+)", cc, re.I)
+            if not m:
+                problems.append(f"{path} (アセット) の Cache-Control に max-age がない: {cc}")
+            elif int(m.group(1)) > 604800:
+                problems.append(f"{path} (アセット) の max-age={m.group(1)} が長すぎる（上限 604800 秒。ファイル名にハッシュがないため長期キャッシュは不可）")
+            if "immutable" in low:
+                problems.append(f"{path} (アセット) の Cache-Control に immutable がある（ファイル名にハッシュがないため禁止）: {cc}")
+        else:
+            # ルート直下のメタファイル（robots.txt / sitemap.xml / site.webmanifest）と
+            # /screenshots/* は更新を即座に反映させるため no-cache を意図する
+            if "no-cache" not in low:
+                problems.append(f"{path} (メタ/スクリーンショット) の Cache-Control に no-cache がない: {cc}")
+    detail.append(f"{len(test_paths)} 公開パスをシミュレートし各1件のみマッチ（アセット {n_asset} 件は public max-age・no-cache/immutable なし）")
+    return problems, "; ".join(detail)
+
+
+def check_font_preload():
+    """16. フォント preload の実在・crossorigin・@font-face 宣言との一致。"""
+    css = (ROOT / CSS).read_text(encoding="utf-8")
+    fontface_files = set()
+    for m in re.finditer(r"@font-face\s*\{[^}]*?url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", css, re.S):
+        rel = local_ref(m.group(1), posixpath.dirname(CSS))
+        if rel:
+            fontface_files.add(rel)
+    problems = []
+    detail = []
+    for page in ("index.html", "dev-log.html"):
+        _, p = parse_page(page)
+        preloaded = []
+        for line, d in p.links:
+            rel_attr = (d.get("rel") or "").lower().split()
+            if "preload" in rel_attr and (d.get("as") or "").lower() == "font":
+                href = d.get("href", "")
+                rel = local_ref(href, posixpath.dirname(page))
+                preloaded.append((line, href, rel, d))
+                if rel is None or not (ROOT / rel).is_file():
+                    problems.append(f"{page}:{line} preload のフォント {href} が実在しない")
+                    continue
+                if "crossorigin" not in d:
+                    problems.append(f"{page}:{line} preload のフォント {href} に crossorigin がない（フォントは CORS モードが必須）")
+                if rel not in fontface_files:
+                    problems.append(f"{page}:{line} preload の {rel} が simple.css の @font-face で宣言されていない")
+        pre_set = {rel for _, _, rel, _ in preloaded if rel}
+        missing = fontface_files - pre_set
+        if missing:
+            problems.append(f"{page}: @font-face 宣言フォントで preload されていないものがある: {sorted(missing)}")
+        detail.append(f"{page}: preload {len(preloaded)} 件 / @font-face {len(fontface_files)} 件")
+    return problems, "; ".join(detail)
+
+
+def check_a11y_basics():
+    """17. a11y 基盤: focus-visible / reduced-motion / スキップリンクの実在。"""
+    css = (ROOT / CSS).read_text(encoding="utf-8")
+    problems = []
+    detail = []
+    if not re.search(r":focus-visible\s*\{", css):
+        problems.append("simple.css に :focus-visible のルールがない（フォーカス可視性）")
+    if not re.search(r"@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)", css):
+        problems.append("simple.css に prefers-reduced-motion の media ブロックがない")
+    if not re.search(r"\.skip\s*\{", css) or not re.search(r"\.skip:focus", css):
+        problems.append("simple.css に .skip と .skip:focus のルールがない（スキップリンクをフォーカスで出現させるため）")
+    detail.append("focus-visible / reduced-motion / .skip:focus を確認")
+    for page in PAGES:
+        _, p = parse_page(page)
+        skips = [(line, d) for line, d in p.a_tags if "skip" in (d.get("class") or "").split()]
+        if len(skips) != 1:
+            problems.append(f"{page}: スキップリンクがちょうど1つでない（{len(skips)} 件）")
+            continue
+        line, d = skips[0]
+        href = d.get("href", "")
+        if not href.startswith("#") or len(href) < 2:
+            problems.append(f"{page}:{line} スキップリンクの href が #id でない: {href}")
+            continue
+        ids = {i for _, i in p.ids}
+        if href[1:] not in ids:
+            problems.append(f"{page}:{line} スキップリンクの飛び先 {href} がページ内に存在しない")
+        else:
+            detail.append(f"{page}: skip -> {href} OK")
+    return problems, "; ".join(detail)
+
+
+def check_js_sinks():
+    """18. main.js に DOM XSS シンクがないこと。"""
+    js = (ROOT / JS).read_text(encoding="utf-8")
+    sinks = (
+        r"\binnerHTML\b", r"\bouterHTML\b", r"\binsertAdjacentHTML\b",
+        r"\bdocument\.write(?:ln)?\b", r"\beval\s*\(", r"\bnew\s+Function\s*\(",
+    )
+    problems = []
+    for pat in sinks:
+        for m in re.finditer(pat, js):
+            line = js.count("\n", 0, m.start()) + 1
+            problems.append(f"main.js:{line} にシンク {m.group(0)!r} がある")
+    return problems, f"{len(sinks)} 種のシンクパターンを走査し検出なし"
+
+
 # ---------------------------------------------------------------- 実行
 
 def main():
@@ -762,6 +946,10 @@ def main():
         ("12. 配信面監査: 全ファイルが除外か公開許可リスト", check_delivery_surface),
         ("13. series/tokens.css と simple.css の角丸・罫線トークン同期", check_token_sync),
         ("14. canonical/sitemap・lang/title/description・h1・img alt", check_meta_structure),
+        ("15. キャッシュ方針: 公開パスごとに Cache-Control がちょうど1つ（HTML/メタは no-cache、/assets/* は短期 max-age のみで immutable・no-cache 禁止）", check_cache_headers),
+        ("16. フォント preload の実在・crossorigin・@font-face との一致", check_font_preload),
+        ("17. a11y 基盤: focus-visible / reduced-motion / スキップリンク", check_a11y_basics),
+        ("18. main.js の DOM シンク非使用", check_js_sinks),
     ]
     failed = 0
     for name, fn in checks:
