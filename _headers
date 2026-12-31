@@ -5,3 +5,33 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin
+
+# Workers 静的アセットの _headers は「マッチした複数ルールのヘッダーをすべて結合する」
+# （同名ヘッダーはカンマで連結される）仕様のため、Cache-Control は /* に置かない。
+# かわりに応答クラスごとにちょうど1つの Cache-Control ルールだけがマッチするよう
+# パス別に分割する（detach の「! Cache-Control」はルール適用順に依存し、
+# 本番でファイル順と異なる動作が報告されているため使用しない）
+
+# HTML は常に最新を取得させる（no-cache）
+/
+  Cache-Control: no-cache
+/*.html
+  Cache-Control: no-cache
+
+# ルート直下のメタファイルも no-cache（robots / sitemap / manifest の更新を
+# クローラーやブラウザへ即座に反映させるため）
+/robots.txt
+  Cache-Control: no-cache
+/sitemap.xml
+  Cache-Control: no-cache
+/site.webmanifest
+  Cache-Control: no-cache
+
+# 静的アセットはファイル名にハッシュを含まないため長期 immutable は付けず、
+# 短期の max-age のみで再訪時の再取得を抑える（古いアセットが残る事故の防止）。
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# OGP 等で外部からも参照されるスクリーンショットは再撮影で差し替えるため no-cache
+/screenshots/*
+  Cache-Control: no-cache
