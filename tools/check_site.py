@@ -36,6 +36,8 @@ OK を出して終了コード 0 を返す。
       一時ファイルを除く）が .assetsignore で除外されているか、公開許可リスト
       （PUBLIC_FILES に明示した公開ファイルのみ）のどちらかであること。
       どちらでもない内部ファイル（新規 .md/.py/.jsonc/.env 等）は FAIL。
+      シンボリックリンクはリンク自体を FAIL とする（配信時にリンク先の内容が
+      公開される恐れがあるため。rglob はリンク先ディレクトリに潜らないことに注意）。
       _headers は Cloudflare が消費する設定として明示的に許可する。
   13. トークン同期: series/tokens.css（正本）の角丸スケール --bh-r-surface / --bh-r-control /
       --bh-r-small と assets/css/simple.css の --r-surface / --r-control / --r-small が一致すること。
@@ -652,10 +654,15 @@ def check_delivery_surface():
     problems = []
     n_public = 0
     for path in sorted(ROOT.rglob("*")):
-        if not path.is_file():
-            continue
         rel = path.relative_to(ROOT).as_posix()
         if any(part in SKIP_DIRS for part in rel.split("/")):
+            continue
+        # シンボリックリンクは配信時に中身が展開されるため、リンク自体を検出する
+        # （rglob はリンク先ディレクトリに潜らないため、ここで止める）
+        if path.is_symlink():
+            problems.append(f"{rel} はシンボリックリンク（配信時にリンク先の内容が公開される恐れ）")
+            continue
+        if not path.is_file():
             continue
         if is_excluded(rel):
             continue

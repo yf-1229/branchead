@@ -80,6 +80,11 @@ python3 tools/build_dev_log.py \
 # 静的検査（全18項目。問題があればその一覧を出して終了コード 1）
 python3 tools/check_site.py
 
+# 敵対的テスト（正の検査13件＋故障注入の負のテスト45件。一時ディレクトリに
+# サイトを複製して欠陥を注入し、各検査が確実に FAIL になることを確認する。
+# 標準ライブラリのみ・ネットワーク不要。問題があれば終了コード 1）
+python3 tools/adversarial_test.py
+
 # 目視確認
 python3 -m http.server 4173
 # http://localhost:4173/
