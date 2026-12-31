@@ -17,6 +17,7 @@ wrangler.jsonc
 # Wranglerのキャッシュ・一時ファイル
 .wrangler
 node_modules
+__pycache__
 # 未参照のブラウザ拡張用アイコン・外部サービスのマーク（配信ページからの参照なし）
 fabcon.svg
 gemini-svg.png
