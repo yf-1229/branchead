@@ -1,5 +1,11 @@
 # 機能ログ
 
+## 2026-12-30 — 配信面・整合性の監査と tools/check_site.py への検査追加（検査10〜14）・README 整備
+
+- **機能名**: サイト静的検査の強化（tools/check_site.py に検査10〜14を追加）と README.md の現状追従
+- **概要**: 静的配信サイトの事故を未然に検知するため、tools/check_site.py（標準ライブラリのみ、既存9項目はそのまま）に検査10〜14を追加した。検査10: 3ページの #アンカー（同一ページ・相対ページ#fragment・https://branchead.com/...#fragment・/#fragment）の対象 id 実在とページ内 id 重複の検査（fragment はパーセントエンコード済みでもデコードして比較し、対象ページは PAGES 外の実在 HTML も parse して id を取得。空 fragment は現状に存在せず壊れたアンカーとして FAIL とする方針）。検査11: 外部リンクの http:// およびプロトコル相対（// で始まるもの）の禁止（https 明示のみ）と target="_blank" への rel="noopener/noreferrer" 付与の検査。検査12: 配信面監査 — リポジトリ内の全ファイル（.git・__pycache__ 等の一時ファイルを除く）が .assetsignore で除外されているか、PUBLIC_FILES に明示した公開許可リスト（ワイルドカードなしの全23ファイル列挙。_headers は Cloudflare が消費する設定として明示的に許可）のどちらかであることを検査し、新規の内部ファイル（.md/.py/.jsonc/.env 等）の配信混入を FAIL にする。検査13: series/tokens.css（正本）の角丸スケール --bh-r-surface / --bh-r-control / --bh-r-small と assets/css/simple.css の --r-surface / --r-control / --r-small の同期、および罫線3段階（--bh-border-* と --border-*、空白差と大文字小文字差は吸収して比較）。色・影・タイポグラフィ等の形式が直接比較できないトークンは対象外とした。検査14: index / dev-log の canonical と sitemap.xml の loc の対応（対応表で明示し双方向に一致）、3ページの lang / title、index / dev-log の meta description（404 は noindex のため description 要求から除外）、各ページ h1 ちょうど1つ、全 img の alt 属性（空 alt は装飾として許容）の整合。現状では全14項目が OK で実在の不整合はなかったため index.html / dev-log.html / 404.html は変更しておらず、sitemap.xml の lastmod 更新も不要。README.md は構成表に tools/check_site.py を追加し、「ローカルで確認する」に `python3 tools/check_site.py` の実行方法と全14項目の検査概要を追記し、simple.css の説明を UI統一後の現状（影・色なし、角丸スケールあり）に合わせて是正した。dev-log.html の再生成は別途行う（このブランチでは dev-log.html を変更していない）。本番未反映（未マージ・未デプロイ）。
+- **利用理由への効果**: 内部ドキュメント等の意図しない公開や、リンク切れ・トークン正本とのずれ・メタ不整合が起きてもローカルの1コマンドで検知できるようになり、静かな再発を防げる。README が現状と一致するため、運用手順の誤りも減る。
+
 ## 2026-12-28 — oyster 新デザイン言語への統一（系列トークン正本の改訂と branchead 自身への角丸適用）
 
 - **機能名**: 系列トークン正本 series/tokens.css の改訂と、branchead 自身（assets/css/simple.css）への角丸スケール適用

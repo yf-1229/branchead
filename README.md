@@ -1,7 +1,7 @@
 # branchead
 
 大阪のひとり会社 branchead の公式サイト。
-罫線のみのモノクロ1ページを、ドキュメント風の構成（固定ヘッダー / 本文 / 右の「このページ」）で
+罫線を骨格にしたモノクロのページ群を、ドキュメント風の構成（固定ヘッダー / 本文 / 右の「このページ」）で
 `branchead.com` に公開しています。
 
 ## 構成
@@ -11,8 +11,9 @@
 | `index.html` | トップページ。概要・数値 / プロダクト4件 / スタジオ / 連絡先（種類選択つきメール・X） |
 | `dev-log.html` | 開発ログページ。各プロダクトの `docs/feature-log.md` を日付順に集約した静的ページ（生成物） |
 | `tools/build_dev_log.py` | 開発ログページの生成スクリプト（後述） |
+| `tools/check_site.py` | サイトの静的検査スクリプト（後述）。全14項目をローカルで検査 |
 | `404.html` | 404 ページ |
-| `assets/css/simple.css` | モノクロ罫線のスタイル（角丸・影・色なし）。固定ヘッダーと2カラム |
+| `assets/css/simple.css` | モノクロ罫線のスタイル（影・色なし。角丸は面8px / 操作6px / 小4px のスケールを `:root` の `--r-surface` / `--r-control` / `--r-small` で一元管理）。固定ヘッダーと2カラム |
 | `assets/js/main.js` | 「このページ」の現在地表示、開発ログのプロダクト別絞り込み、問い合わせ種別に応じた mailto 切替、連絡先・見出しリンクのコピー |
 | `series/NAMING.md` | スタジオ名・プロダクト表示名・技術識別子の対応表 |
 | `series/AUTH.md` | 系列各サイトの認証方針と、系列 SSO を作らない理由 |
@@ -76,9 +77,21 @@ python3 tools/build_dev_log.py \
 ## ローカルで確認する
 
 ```sh
+# 静的検査（全14項目。問題があればその一覧を出して終了コード 1）
+python3 tools/check_site.py
+
+# 目視確認
 python3 -m http.server 4173
 # http://localhost:4173/
 ```
+
+`tools/check_site.py`（標準ライブラリのみ）はリポジトリルートで実行する静的検査で、
+配信ページの参照の実在確認・`.assetsignore` 除外ファイルの非参照・文字色コントラスト・
+`_headers` のセキュリティヘッダー・sitemap / JSON-LD / manifest の妥当性・OGP/Twitter メタ・
+404 ページの整備・main / aria-live の構造・インライン記述禁止・#アンカーの実在と id 重複・
+外部リンクの https / rel 安全・全ファイルの配信面監査（除外か公開許可リストか）・
+series/tokens.css と simple.css の角丸・罫線トークン同期・canonical/sitemap・lang/title/description・
+h1 と img alt の整合を、全14項目で検査します。
 
 ## 公開する（Cloudflare Workers 静的アセット）
 
